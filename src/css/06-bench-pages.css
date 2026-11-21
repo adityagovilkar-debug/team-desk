@@ -1,0 +1,87 @@
+  /* ---------------- Bench pages: headers, readouts, bands, panels, rows, timelines ---------------- */
+  :root[data-theme="bench"] .detail-head{padding:18px 26px 0}
+  :root[data-theme="bench"] .detail-body{padding:18px 26px 40px}
+  :root[data-theme="bench"] .capture{padding:20px 26px 40px}
+  .bhead .bh-top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .bh-l{min-width:0;flex:1 1 360px}
+  .bh-no{font-family:var(--mono);font-size:11px;color:var(--pen);letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .bh-no a{color:var(--accent2);cursor:pointer;text-decoration:none}
+  .bh-no a:hover{text-decoration:underline}
+  .bh-no .teampill{letter-spacing:.08em}
+  .bhead h1{margin:5px 0 0;font-size:24px;font-weight:600;letter-spacing:-.015em;line-height:1.2;color:var(--ink);cursor:text}
+  .bh-sub{font-size:12px;color:var(--ink-3);margin-top:5px}
+  .bh-acts{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+  .bh-btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+  .bro{display:flex;flex-wrap:wrap;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:14px}
+  .bro-i{flex:1 1 98px;background:var(--paper);padding:8px 8px 9px;min-width:0}
+  .bro-i .k{display:block;font-size:8.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3);margin-bottom:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+  .bro-i .v{display:block;font-family:var(--mono);font-size:13.5px;font-variant-numeric:tabular-nums;line-height:1.15;white-space:normal;overflow-wrap:normal;color:var(--ink)}
+  .bro-i .v small{white-space:nowrap}
+  .bro-i .v small{font-size:9.5px;color:var(--ink-3);margin-left:4px;font-weight:400}
+  .bro-i.bad .v{color:var(--bad)} .bro-i.warn .v{color:var(--watch)} .bro-i.good .v{color:var(--good)}
+  .bband{--pen:var(--ink-3);position:relative;display:flex;align-items:center;gap:12px;margin-top:12px;padding:7px 10px 7px 12px;border:1px solid var(--rule);border-radius:3px;font-size:12px;color:var(--ink-2);background:var(--paper)}
+  .bband::before,.bband::after{content:"";position:absolute;width:12px;height:12px;border:solid var(--pen);pointer-events:none}
+  .bband::before{top:-1px;left:-1px;border-width:1px 0 0 1px} .bband::after{bottom:-1px;right:-1px;border-width:0 1px 1px 0}
+  .bband.watch{--pen:var(--watch)} .bband.alert{--pen:var(--bad)} .bband.good{--pen:var(--good)} .bband.note{--pen:var(--accent2)}
+  .bband .k{font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--pen);white-space:nowrap}
+  .bband .tx{flex:1;min-width:0;line-height:1.5}
+  .bband .tx b{color:var(--ink);font-weight:600}
+  .bband canvas{width:34px;height:30px;flex:none}
+  .bband.hl .tx{font-size:13.5px;color:var(--ink);cursor:text}
+  .bhead .tabs{margin-top:14px}
+  /* other workspaces keep their header markup; Bench gives it the same voice */
+  :root[data-theme="bench"] .detail-head:not(.bhead) .dh-top{padding-bottom:4px}
+  :root[data-theme="bench"] .detail-head:not(.bhead) h1{font-size:24px;font-weight:600;letter-spacing:-.015em}
+  :root[data-theme="bench"] .capture-head h2{font-size:21px;font-weight:600;letter-spacing:-.015em}
+  :root[data-theme="bench"] .dh-id{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+  :root[data-theme="bench"] .dh-dates{gap:16px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);align-items:center}
+  :root[data-theme="bench"] .tabs:has(>.tab:only-child){display:none}
+  :root[data-theme="bench"] .tab .count{border:0;padding:0 0 0 2px}
+  /* panels */
+  :root[data-theme="bench"] .bsec{position:relative;background:var(--paper);border:1px solid var(--rule);border-radius:3px;padding:12px 15px 14px;margin-bottom:14px;min-width:0}
+  :root[data-theme="bench"] .bsec::before,:root[data-theme="bench"] .bsec::after{content:"";position:absolute;width:7px;height:7px;border:solid var(--rule-strong);pointer-events:none;transition:width .3s,height .3s,border-color .3s}
+  :root[data-theme="bench"] .bsec::before{top:-1px;left:-1px;border-width:1px 0 0 1px}
+  :root[data-theme="bench"] .bsec::after{bottom:-1px;right:-1px;border-width:0 1px 1px 0}
+  :root[data-theme="bench"] .bsec:hover::before,:root[data-theme="bench"] .bsec:hover::after{width:14px;height:14px;border-color:var(--ink-3)}
+  :root[data-theme="bench"] .bsec>.sec-title{margin:0 0 10px;padding-bottom:9px;border-bottom:1px solid var(--rule);gap:8px}
+  :root[data-theme="bench"] .bsec>.sec-title .ln{height:0;background:none;border:0}
+  :root[data-theme="bench"] .sec-title h3{font-family:var(--label);font-size:10px;letter-spacing:.2em;font-weight:600;color:var(--ink)}
+  :root[data-theme="bench"] .sec-title .ln{height:0;background:none;border-top:1px dotted var(--rule-strong)}
+  :root[data-theme="bench"] .bsec .tbl-wrap{border:0;margin-bottom:4px}
+  :root[data-theme="bench"] :is(.detail-body,.capture) .field:has(>textarea):not(.bsec .field):not(.modal .field):not(.grid2 .field):not(.grid3 .field){position:relative;border:1px solid var(--rule);border-radius:3px;padding:11px 14px 12px;background:var(--paper)}
+  :root[data-theme="bench"] :is(.detail-body,.capture) .field:has(>textarea):not(.bsec .field):not(.modal .field):not(.grid2 .field):not(.grid3 .field)>label{font-family:var(--label);font-size:10px;letter-spacing:.2em;color:var(--ink);padding-bottom:8px;margin-bottom:9px;border-bottom:1px solid var(--rule)}
+  :root[data-theme="bench"] :is(.detail-body,.capture) .field:has(>textarea):not(.bsec .field):not(.modal .field):not(.grid2 .field):not(.grid3 .field)>textarea{border:0;padding:0;background:transparent;min-height:84px;font-size:13px}
+  /* rows: dotted rules, dot checkboxes */
+  :root[data-theme="bench"] :is(.actitem,.subrow,.point,.tprow,.decrow){background:transparent;border:0;border-top:1px dotted var(--rule-strong);border-radius:0;margin:0;padding:7px 4px}
+  :root[data-theme="bench"] :is(.actitem,.subrow,.point,.tprow,.decrow):hover{background:var(--paper-2)}
+  :root[data-theme="bench"] :is(.actitem,.subrow,.tprow) .chk{width:14px!important;height:14px!important;flex:0 0 14px!important;border-radius:50%!important;border:1px solid var(--ink-3)!important;font-size:0!important;background:transparent!important;display:flex;align-items:center;justify-content:center}
+  :root[data-theme="bench"] :is(.actitem,.subrow,.tprow) .chk::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--good);transform:scale(0);transition:transform .3s cubic-bezier(.2,1.6,.4,1)}
+  :root[data-theme="bench"] :is(.actitem,.subrow,.tprow) .chk.done{border-color:var(--good)!important}
+  :root[data-theme="bench"] :is(.actitem,.subrow,.tprow) .chk.done::after{transform:scale(1)}
+  :root[data-theme="bench"] .hurdle,:root[data-theme="bench"] .obs,:root[data-theme="bench"] .evrow{border-radius:3px}
+  /* timelines: a ticket's Updates as a drawn spine with a pen dot per event */
+  :root[data-theme="bench"] .btl{position:relative;padding-left:24px}
+  :root[data-theme="bench"] .btl::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;border-left:1px solid var(--rule-strong);transform-origin:top}
+  :root[data-theme="bench"] #app[class*="enter-"] .btl::before{animation:spine 1.1s cubic-bezier(.3,.6,.2,1) both}
+  @keyframes spine{from{transform:scaleY(0)}to{transform:none}}
+  :root[data-theme="bench"] .btl .upd{border:0;padding:6px 0 8px;position:relative}
+  :root[data-theme="bench"] .btl .upd::before{content:"";position:absolute;left:-20px;top:12px;width:7px;height:7px;border-radius:50%;background:var(--pen,var(--ink-3));box-shadow:0 0 0 3px var(--paper)}
+  .btl-mo{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin:14px 0 3px}
+  .btl-mo:first-child{margin-top:0}
+  :root[data-theme="bench"] #app[class*="enter-"] .btl>*{animation:rise .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:360ms}
+  :root[data-theme="bench"] #app[class*="enter-"] .btl>*:nth-child(-n+8){animation-delay:140ms}
+  /* epic page: tickets and the chain on the left, what's in the way beside it */
+  .ep2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr);gap:14px;align-items:start}
+  .ep-side{min-width:0}
+  .dem2{display:grid;grid-template-columns:7px 104px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 2px;border-top:1px dotted var(--rule-strong);font-size:12px;cursor:pointer}
+  .sec-title+.dem2,.dem2-team+.dem2{border-top:0}
+  .dem2:hover{background:var(--paper-2)}
+  .dem2 i{width:7px;height:7px;border-radius:50%;background:var(--pen)}
+  .dem2 .di{font-size:10.5px;color:var(--pen);letter-spacing:.04em;font-family:var(--mono)}
+  .dem2 .dt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+  .dem2 .dd{font-size:10.5px;color:var(--ink-3);font-family:var(--mono);white-space:nowrap}
+  .dem2 .dd.bad{color:var(--bad)} .dem2 .dd.warn{color:var(--watch)}
+  .dem2-team{display:flex;align-items:center;gap:8px;margin:12px 0 4px}
+  .dem2-team:first-of-type{margin-top:0}
+  .bempty{font-size:11.5px;color:var(--ink-3);padding:10px 0;text-align:center;line-height:1.6}
+  .dbar{display:block;flex:none}

@@ -1,0 +1,14 @@
+  /* ---------------- the self-test panel (TeamDesk.html?selftest) ---------------- */
+  #stPanel{position:fixed;top:12px;right:12px;bottom:12px;width:min(460px,calc(100vw - 24px));z-index:80;overflow:auto;padding:14px 16px;border-radius:10px;
+    background:var(--panel,#fff);color:var(--ink,var(--text,#222));border:2px solid var(--line2,#999);box-shadow:0 8px 30px #0005;font-size:13px}
+  #stPanel.good{border-color:var(--green,#2a8a4a)}#stPanel.bad{border-color:var(--red,#c0392b)}
+  #stPanel.min{bottom:auto;height:auto;max-height:44px;overflow:hidden;cursor:pointer}
+  #stPanel.min>:not(.st-head){display:none}
+  .st-head{display:flex;align-items:center;gap:10px}.st-head b{font-size:15px}.st-head span{flex:1;color:var(--muted,#777);font-size:12px}
+  .st-sum{font-size:18px;font-weight:650;margin:10px 0 2px}#stPanel.good .st-sum{color:var(--green,#2a8a4a)}#stPanel.bad .st-sum{color:var(--red,#c0392b)}
+  .st-note{font-size:11.5px;color:var(--muted,#777);margin:4px 0 10px}
+  .st-acts{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+  .st-sec h4{margin:14px 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase}.st-sec h4 span{font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted,#777)}
+  .st-row{display:flex;gap:8px;padding:3px 0;font-size:12.5px;line-height:1.4}.st-row i{font-style:normal;width:14px;flex:none}
+  .st-row.ok i{color:var(--green,#2a8a4a)}.st-row.no i,.st-row.no{color:var(--red,#c0392b)}
+  .st-row small{display:block;color:var(--muted,#777);font-size:11px;word-break:break-word}

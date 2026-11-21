@@ -1,0 +1,259 @@
+  /* ============================================================
+     INSTRUMENT WHITE — structure. The palette above only recolours; this is
+     what makes it read as an instrument: near-square geometry, hairlines,
+     registration tics, silkscreen micro-labels and mono tabular figures.
+     Scoped entirely under the theme attribute, so dark/light are untouched.
+     ============================================================ */
+  :root:is([data-theme="instrument"],[data-theme="bench"]) body{font-size:13px;letter-spacing:.005em}
+  /* Engineering dot-grid — a blueprint plane the whole app sits on. Uniform and
+     nearly imperceptible rather than masked to a corner; it should read as paper
+     stock, not as a decorative flourish in one region. */
+  :root:is([data-theme="instrument"],[data-theme="bench"]) #app::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background-image:radial-gradient(circle at 1px 1px,var(--grid-dot) 1px,transparent 0);
+    background-size:22px 22px;opacity:.45}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) header,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) main{position:relative;z-index:1}
+  /* The grid only shows if the big surfaces stop painting opaque white over it.
+     Cards keep their solid --panel fill, so they read as sheets laid on the grid. */
+  :root:is([data-theme="instrument"],[data-theme="bench"]) header,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) aside,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) section.detail,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .capture,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .queue,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .detail-body,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .listwrap,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .dash{background:transparent}
+
+  /* geometry: nearly square, hairlines, no shadows */
+  :root:is([data-theme="instrument"],[data-theme="bench"]) button,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) input,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) select,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) textarea,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .pill,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .chip,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .warnchip,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .teampill{border-radius:2px}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .tcard,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .dashcard,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .chcard,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .kpi,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .modal,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .ledger,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .gatebox,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .ecard,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .rcard,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .pcard,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .pcard2,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .ccard,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .qrow,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .lookwrap,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .depbar,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .sugg,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .headline,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .nextcall{border-radius:3px;box-shadow:none}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .toast,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .gsearch,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .modal{box-shadow:0 2px 10px rgba(18,20,26,.07)}
+
+  /* registration tics — the detail that reads as "instrument", not "web card".
+     Panels only; list rows would be noise at that density. */
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .dashcard,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .chcard,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .kpi,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .ledger,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .gatebox,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .pairpanel,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .modal{position:relative}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .dashcard::before,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .dashcard::after,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .chcard::before,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .chcard::after,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .kpi::before,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .kpi::after,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .ledger::before,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .ledger::after,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .gatebox::before,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .gatebox::after,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .modal::before,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .modal::after{
+    content:"";position:absolute;width:7px;height:7px;border:solid var(--rule-strong);pointer-events:none}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .dashcard::before,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .chcard::before,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .kpi::before,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .ledger::before,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .gatebox::before,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .modal::before{top:-1px;left:-1px;border-width:1px 0 0 1px}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .dashcard::after,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .chcard::after,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .kpi::after,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .ledger::after,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .gatebox::after,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .modal::after{bottom:-1px;right:-1px;border-width:0 1px 1px 0}
+
+  /* silkscreen micro-labels */
+  :root:is([data-theme="instrument"],[data-theme="bench"]) label,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .kpi span,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .stat,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .ebox span,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .qsec{font-size:8.5px;letter-spacing:.16em;text-transform:uppercase}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .dashcard h3,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .sec-title h3,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .chcard h3,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .queue-head h3{font-size:9px;letter-spacing:.22em;font-weight:600;color:var(--ink-2,var(--muted))}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .navbtn{font-family:var(--label);font-size:9px;letter-spacing:.16em;text-transform:uppercase;
+    border-radius:2px;border:1px solid transparent;padding:5px 10px}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .nav{background:transparent;border-color:transparent;padding:0;gap:1px}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .navbtn.active{background:transparent;color:var(--txt);border:1px solid var(--rule-strong)}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) header .logo{font-family:var(--label);font-size:11px;letter-spacing:.3em}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) header .logo .dot{box-shadow:none;width:7px;height:7px}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) aside{border-right:1px solid var(--line)}
+
+  /* every figure mono + tabular — non-tabular digits make values jitter */
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .stat b,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .kpi b,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .ebox b,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .due,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .promise .pe,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .warnchip,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .iw-hero,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .dc-date,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) table td{font-family:var(--mono);font-variant-numeric:tabular-nums}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .kpi b,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .stat b{letter-spacing:-.01em;font-weight:600}
+
+  /* pills: outlined silkscreen, not filled lozenges */
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .pill,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .teampill,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .warnchip,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .appstat,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .mkind,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .agbadge,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .tpbadge,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .stackchip,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .seenbadge{background:transparent;font-size:9px;letter-spacing:.11em;
+    text-transform:uppercase;font-weight:600;padding:1px 6px}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .patbadge,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .bossflag,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .briefchip{font-size:8.5px;letter-spacing:.11em;border-radius:2px}
+  /* team identity carries a SHAPE as well as a hue: Portal a filled tick,
+     P&C a ring — so the two stay apart even for a colourblind reader */
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .teampill::before{
+    content:"";width:6px;height:6px;border-radius:50%;display:inline-block;margin-right:5px;flex:0 0 6px}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .teampill.tm-portal::before{background:var(--team-portal)}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .teampill.tm-pnc::before{background:transparent;box-shadow:inset 0 0 0 1.5px var(--team-pnc)}
+
+  /* ---- type roles ----
+     The system has three: silkscreen micro-labels (uppercase, tracked), mono
+     tabular values, and quiet sans prose. Anything that is STRUCTURE — a
+     workspace name, a tab, a dialog title — becomes a micro-label; anything the
+     user WROTE stays sans so it reads as content, not chrome. */
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .dash-head h1{
+    font-family:var(--label);font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .dash-head span.faint{font-family:var(--mono);font-size:10px;letter-spacing:.08em}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .detail-head h1{font-size:16.5px;font-weight:600;letter-spacing:-.005em}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .capture-head h2,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .modal h2{font-size:11px;font-family:var(--label);font-weight:600;
+    letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .capture-head h2{font-family:var(--sans);font-size:16px;letter-spacing:-.005em;
+    text-transform:none;color:var(--txt)}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .tab{font-family:var(--label);font-size:9px;letter-spacing:.14em;text-transform:uppercase}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .tab .count{font-family:var(--mono);background:transparent;color:var(--faint)}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .dh-id,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .dh-dates{font-size:10.5px;letter-spacing:.03em}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .dh-dates b{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+  /* prose: quieter and smaller, but not so small it fights a working day */
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .muted,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .faint,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .note,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .chcard .chq,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .dash-empty{font-size:10.5px;line-height:1.55;letter-spacing:.01em}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .tcard .ttitle,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .qrow .qtitle{font-size:12.5px;font-weight:600;letter-spacing:-.002em}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .tcard .meta,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .qrow .qwhy{font-size:10px}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .upd .utxt,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .point .ptx,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .obs .otxt,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .lastsaid{font-size:12.5px;line-height:1.6}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .headline .hl-t{font-size:14.5px;line-height:1.55}
+
+  /* the welcome card was the loudest survivor of the old scale */
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .getting-started{
+    border-radius:3px;border-color:var(--line);padding:20px 22px;position:relative}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .getting-started::before,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .getting-started::after{
+    content:"";position:absolute;width:7px;height:7px;border:solid var(--rule-strong);pointer-events:none}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .getting-started::before{top:-1px;left:-1px;border-width:1px 0 0 1px}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .getting-started::after{bottom:-1px;right:-1px;border-width:0 1px 1px 0}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .getting-started h2{
+    font-family:var(--label);font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--muted);padding-bottom:9px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .gs-lede{font-size:12px;line-height:1.6;color:var(--txt)}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .gs-list{font-size:11px;line-height:1.7;padding-left:0;list-style:none}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .gs-list li{
+    padding:7px 0;border-top:1px dotted var(--rule-strong)}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .gs-list li b{color:var(--txt);font-weight:600;
+    font-family:var(--label);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;
+    display:block;margin-bottom:2px}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .gs-foot{font-size:9.5px;letter-spacing:.06em}
+  /* tracked uppercase is wider than the sans it replaced — let these size to their
+     text and wrap the row instead of squeezing each label onto three lines */
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .gs-actions{flex-wrap:wrap;gap:7px}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .gs-actions>button{flex:0 0 auto;white-space:nowrap}
+
+  /* empty / nothing-picked states read as instrument copy too */
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .nopick{font-size:11px;line-height:1.6}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .empty{font-size:10.5px;line-height:1.6}
+
+  /* controls: quiet outlined silkscreen, not filled lozenges. Even the primary
+     action is an outline — in this system a saturated fill means "a value lives
+     here", so spending one on a button would dilute the whole scheme. */
+  :root:is([data-theme="instrument"],[data-theme="bench"]) button{
+    font-family:var(--label);font-size:9px;letter-spacing:.14em;text-transform:uppercase;
+    background:transparent;border:1px solid var(--rule-strong);color:var(--muted);
+    padding:5px 9px;font-weight:500}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) button:hover{background:transparent;color:var(--txt);border-color:var(--faint)}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) button.primary{
+    background:color-mix(in srgb,var(--accent) 6%,transparent);border-color:var(--accent);color:var(--accent);font-weight:600}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) button.go{
+    background:color-mix(in srgb,var(--green) 7%,transparent);border-color:var(--green);color:var(--green);font-weight:600}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) button.primary:hover,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) button.go:hover{filter:none;background:color-mix(in srgb,currentColor 10%,transparent)}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) button.ghost{border-color:transparent;font-size:11px;letter-spacing:0;text-transform:none}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) button.ghost:hover{background:var(--panel2)}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) button.sm{font-size:8.5px;padding:3px 7px}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .side-tools button{padding:6px 9px}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .side-tools button .faint{font-size:8.5px}
+  /* inputs sit on hairlines rather than filled wells */
+  :root:is([data-theme="instrument"],[data-theme="bench"]) input,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) select,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) textarea{background:transparent;border-color:var(--line2);font-size:12px}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) input:focus,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) select:focus,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) textarea:focus{border-color:var(--accent)}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .hsearch input{background:transparent}
+
+  /* denser, instrument-panel spacing */
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .dashcard{padding:11px 13px 13px}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .dashcard h3{padding-bottom:8px;margin-bottom:9px;border-bottom:1px solid var(--line)}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .dashcard h3 .cnt{background:transparent;color:var(--faint);font-family:var(--mono);padding:0}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .dashitem{font-size:11.5px;padding:6px 2px}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .dashitem .di-sub{font-size:9.5px;letter-spacing:.04em}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .banner,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .nextcall{border-radius:3px}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .nextcall .nc-when{font-family:var(--mono);font-weight:600;letter-spacing:-.01em}
+
+  /* list rows: hairline separation instead of filled cards */
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .tcard{border-left-width:2px;background:transparent}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .tcard:hover,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .tcard.active{background:var(--panel2)}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .tcard .tid,
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .qrow .qid{font-family:var(--mono);letter-spacing:.02em}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .dashitem{border-bottom:1px dotted var(--rule-strong)}
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .stat{background:transparent;border-color:var(--line)}
+
+  /* the capacity bar is the one filled bar left — becomes a dot bank */
+  :root:is([data-theme="instrument"],[data-theme="bench"]) .capbar{border:none;background:transparent;height:auto;display:block}
+

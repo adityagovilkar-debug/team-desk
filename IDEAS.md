@@ -82,13 +82,14 @@ slices of it at 300, 600 and 1,200 tickets.
    flushed when the window hides (Demand Desk v45).
 6. ✓ The calmer animation loop (Demand Desk v45).
 
-## Phase 1 — Foundations
+## Phase 1 — Foundations — 7 and 8 DONE 21 Nov 2026
 
-7. **Source in modules, one HTML out** — `src/` + `build.py`, byte-identical first
+7. ✓ **Source in modules, one HTML out** — `src/` + `build.py`, byte-identical first
    build, as Demand Desk did. The file is 690 KB and every change is an exact-text
    patch.
-8. **A self-test** (`?selftest`) — Demand Desk runs 381 checks after every change;
-   Team Desk has none, so every change is verified by hand.
+8. ✓ **A self-test** (`?selftest`) — 182 checks: the data upgrade (nothing lost), the numbers,
+   a whole sync start to finish, Today's agenda, data safety, and 141 screens and dialogs in all
+   three looks.
 9. **The app's own dialogs and Undo** — 23 browser confirm boxes and 4 prompt boxes.
    Deletes become "Deleted · Undo"; only irreversible ones still ask.
 

@@ -15,6 +15,20 @@ accountable for* — which is a different problem. Its three jobs:
 
 ---
 
+## For whoever changes it
+
+- **The source lives in `src/`** — `shell.html`, then `src/css/*.css` and `src/js/*.js` in name
+  order. `python build.py` writes `TeamDesk.html` from them (still one self-contained file);
+  `python build.py --check` says whether the built file matches. Edit `src/`, never the built file.
+- **The self-test**: open `TeamDesk.html?selftest`. It's a sandbox — your data file, the browser
+  backup and the snapshots are never read or written. It upgrades old-format data and checks
+  nothing is lost, checks the numbers (slips, broken ETAs, the roll-call balance, vendor hours),
+  walks a whole sync (cover, ETA, hurdle, roll-call lines, close, the next call's Last time),
+  Today's agenda with Undo, data safety, then opens every page, tab and dialog in every look.
+  Run it after every change.
+
+---
+
 ## Phase 1 (built)
 
 ### Tickets
