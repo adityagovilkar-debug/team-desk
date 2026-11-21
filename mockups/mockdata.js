@@ -6,7 +6,10 @@ window.MOCK=function(){
   const at=(days,hh,mm)=>new Date(A(days)+"T"+String(hh).padStart(2,"0")+":"+String(mm||0).padStart(2,"0")+":00").getTime();
   const dow=new Date().getDay();
   const people=[
-    {id:"p1",name:"Ravi Kumar",team:"portal",role:"ABAP developer"},
+    {id:"p1",name:"Ravi Kumar",team:"portal",role:"ABAP developer",
+      skills:[{skill:"ABAP",confidence:"observed",history:[{rating:6,on:A(-200)},{rating:7,on:A(-40)}]},{skill:"Fiori",history:[{rating:3,on:A(-220)}]}],
+      observations:[{date:A(-12),kind:"praise",text:"Found the certificate-chain cause before the vendor's own team did"},
+        {date:A(-30),kind:"concern",text:"Gave a date for the payslip change without checking the Adobe form first"}]},
     {id:"p2",name:"Meera Iyer",team:"portal",role:"Fiori developer"},
     {id:"p3",name:"Sandeep Rao",team:"portal",role:"Workflow"},
     {id:"p4",name:"Tom Becker",team:"pnc",role:"Analyst"},
@@ -77,6 +80,12 @@ window.MOCK=function(){
       covered:[{ticketId:"t1",done:true},{ticketId:"t2",done:true}],points:[],actions:[]},
     {id:"s-c1",team:"pnc",date:A(-6),title:"P&C IT sync — "+fmtDate(A(-6)),closed:true,startedAt:at(-6,15),closedAt:at(-6,15,25),createdAt:at(-6,15),
       covered:["t12","t13","t14"].map(id=>({ticketId:id,done:true})),points:[],actions:[]}];
+  /* six months of earlier calls (older than the ones above): Portal Tue + Thu, P&C IT Mon — so the
+     26-week calendar and Replay have something to show. A few are skipped, as real weeks are. */
+  {let k=7;for(let d=-182;d<=-10;d++){const day=new Date(A(d)+"T12:00:00").getDay(),team=day===2||day===4?"portal":day===1?"pnc":"";if(!team)continue;
+    k=(k*37+11)%101;if(k%9===0)continue;const n=team==="portal"?3+k%6:2+k%3;
+    syncs.push({id:"s-old"+d,team,date:A(d),title:(team==="portal"?"Portal":"P&C IT")+" sync — "+fmtDate(A(d)),closed:true,createdAt:at(d,11),
+      covered:tickets.filter(t=>t.team===team).slice(0,n).map(t=>({ticketId:t.id,done:true})),points:[],actions:[]});}}
   const rollcalls=[
     {id:"rc-p0",team:"portal",date:A(-12),syncId:"s-p0",recorded:true,createdAt:at(-12,11,2),
       demands:{counts:[{status:"In progress",n:7},{status:"In validation",n:3},{status:"Blocked",n:1}]},
@@ -95,7 +104,10 @@ window.MOCK=function(){
   return {version:typeof DATA_VERSION!=="undefined"?DATA_VERSION:1,
     settings:{teams:[{id:"portal",name:"Portal",mode:"managed",outsourced:true,vendorName:"Acme IT"},{id:"pnc",name:"P&C IT",mode:"managed"}],
       syncDays:{portal:[dow,(dow+2)%7],pnc:[(dow+1)%7]},autosave:true,encryption:false},
-    tickets,people,epics,syncs,rollcalls,mentions,meetings:[],contacts:[],patterns:[],incidents:[],forecasts:[],
+    tickets,people,epics,syncs,rollcalls,mentions,contacts:[],patterns:[],incidents:[],forecasts:[],
+    meetings:[{id:"mt1",date:A(-8),kind:"oneonone",title:"1:1 with Ravi",team:"portal",personIds:["p1"],attendees:"Ravi, me",
+      points:[{text:"Wants to pick up Fiori work next quarter"}],actions:[{text:"Pair him with Meera on the Fiori tile",owner:"Me",due:A(4)}],
+      notes:"Happy with the SSO work; worried the payslip dates keep moving."}],
     agenda:[{id:"ag1",team:"portal",text:"Boss asked: who signs off the payslip layout?"}],
     decisions:[{id:"d1",date:A(-5),text:"UAT for the payslip change runs in the week of the 18th",by:"Meera",syncId:"s-p1",epicId:"e1"}],
     risks:[{id:"r1",title:"Vendor's payroll specialist leaves in December",severity:"high",status:"open",owner:"Me",raisedOn:A(-30),reviewOn:A(-1),

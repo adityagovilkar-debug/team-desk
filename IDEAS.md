@@ -82,6 +82,16 @@ slices of it at 300, 600 and 1,200 tickets.
    flushed when the window hides (Demand Desk v45).
 6. ✓ The calmer animation loop (Demand Desk v45).
 
+## Look v2 — what Demand Desk got in v44–v50 — MOCKUP BUILT 21 Nov 2026, not applied yet
+
+`mockups/look-v2.html` (compare `mockups/look-current.html`); the change is the overlay in
+`mockups/look-v2/`. No data change (still v3). It covers, from the phases below: 9 (own dialogs
+and Undo), 14 (person page in Bench), 18 (line icons), 19 (Work tab tidied), 21 (Insights full
+width, readout strips), 22 (meetings get the Bench header), 24 (keys and the ? sheet),
+27 (a readable copy), 28 (Seen before across everything) — plus Demand Desk's Instrument v2
+(honest save light, still wordmark, matrix clock, sliding segments, ID decode, rails, a dot
+calendar, knobs) and its motion work (a Full level, Replay).
+
 ## Phase 1 — Foundations — 7 and 8 DONE 21 Nov 2026
 
 7. ✓ **Source in modules, one HTML out** — `src/` + `build.py`, byte-identical first

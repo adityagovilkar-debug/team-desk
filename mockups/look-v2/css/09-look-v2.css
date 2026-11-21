@@ -1,0 +1,93 @@
+  /* ---------------- Instrument v2, one coherent look, motion (ported from Demand Desk) ---------------- */
+  /* an honest save light: live · unsaved · not set up · fault */
+  .vic{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:0;flex:none}
+  .vic.live{background:var(--good);animation:vbreathe 2.4s ease-in-out infinite}
+  .vic.stale{border:1.5px solid var(--watch)}
+  .vic.nm{border:1px dashed var(--ink-3)}
+  .vic.fault{background:var(--bad);box-shadow:0 0 0 3px color-mix(in srgb,var(--bad) 22%,transparent)}
+  @keyframes vbreathe{50%{opacity:.4}}
+  .logo .mark i{transition:background .1s,opacity .1s}
+  /* Today's clock in the dot-matrix font */
+  .ck-clock .big{display:flex;align-items:flex-end;justify-content:flex-end;gap:4px}
+  .ck-clock .big canvas{display:block;width:172px;height:42px}
+  .ck-clock .big small{margin-bottom:-2px}
+  /* line icons */
+  .icw{display:inline-flex;vertical-align:-.18em;line-height:0}
+  .ic{width:1.12em;height:1.12em;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  /* segmented controls: the underline slides */
+  :root[data-theme="bench"] .seg.has-sgi{position:relative}
+  :root[data-theme="bench"] .seg .sgi{position:absolute;left:0;bottom:0;height:2px;width:0;z-index:1;pointer-events:none;transition:transform .35s cubic-bezier(.2,.8,.2,1),width .35s cubic-bezier(.2,.8,.2,1),background .35s}
+  :root[data-theme="bench"] .seg.has-sgi button.on{box-shadow:none}
+  /* the ETA rail and the calls calendar */
+  .etarail{display:block;width:min(560px,100%);height:58px;margin:4px 0 6px}
+  .ledger .etarail{margin:0 0 8px}
+  .callcal{display:block;width:100%;height:104px;margin:2px 0 10px}
+  .cc-h{font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin:2px 0 4px}
+  /* knobs in Settings */
+  .knobw{display:flex;align-items:center;gap:8px}
+  .knobw .knob{width:104px;height:96px;flex:none;outline:none;border-radius:50%}
+  .knobw .knob:focus-visible{box-shadow:0 0 0 2px var(--accent)}
+  .knobw input{width:64px}
+  /* in-app dialogs and the key sheet */
+  .ask-bg{position:fixed;inset:0;z-index:240;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--paper) 60%,transparent);backdrop-filter:blur(2px)}
+  .ask{animation:bmodin .18s cubic-bezier(.2,.8,.2,1)}
+  .ask .ask-t{white-space:pre-line;font-size:13px;line-height:1.55;color:var(--ink-2);margin:-4px 0 14px}
+  .ask .ask-h{font-size:11px;color:var(--ink-3);margin-top:4px}
+  :root[data-theme="bench"] .ask button.primary.ask-danger{background:var(--bad);border-color:var(--bad);color:#fff}
+  .keys-g{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px}
+  .keys-lb{display:block;font-size:8.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-bottom:6px}
+  .keys-r{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:5px 0;border-bottom:1px dotted var(--rule-strong);font-size:12.5px}
+  .keys-r span:last-child{color:var(--ink-2);text-align:right}
+  .keys-r kbd{font-size:10.5px;padding:1px 6px}
+  /* headers with their form fields folded under Details */
+  .bh-fields{margin:12px 0 14px;padding:10px 12px 2px;border:1px dashed var(--rule-strong);border-radius:3px;background:var(--paper-2)}
+  :root[data-theme="bench"] .bh-btns .sm.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .mt-head{margin:-4px 0 6px;padding:0 0 14px!important;border-bottom:1px solid var(--rule)}
+  .pn-tl .upd.go{cursor:pointer}.pn-tl .upd.go:hover .utxt{text-decoration:underline}
+  .pt-k{font-family:var(--label);font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--pen);margin-right:4px}
+  /* field groups on the ticket's Work tab */
+  .mg{margin:0 0 12px;padding:10px 12px 2px;border:1px solid var(--rule);border-radius:3px}
+  .mg-h{font-size:9px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--ink-3);margin-bottom:8px}
+  .mg-more summary{cursor:pointer;list-style:none}
+  .mg-more summary::-webkit-details-marker{display:none}
+  .mg-more summary::before{content:"▸ ";color:var(--ink-3)}
+  .mg-more[open] summary::before{content:"▾ "}
+  .mg-more:not([open]){padding-bottom:2px}
+  .mg-more summary .faint{text-transform:none;letter-spacing:0;font-weight:400}
+  .mg .grid3{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+  /* Seen before */
+  .sb-list{display:flex;flex-direction:column}
+  .sb-r{display:grid;grid-template-columns:8px minmax(0,1fr);gap:10px;align-items:start;padding:6px 2px;border-top:1px dotted var(--rule-strong);cursor:pointer}
+  .sb-r:first-child{border-top:0}
+  .sb-r:hover{background:var(--paper-2)}
+  .sb-r>i{width:7px;height:7px;border-radius:50%;background:var(--pen);margin-top:5px}
+  .sb-r .t{display:flex;flex-direction:column;gap:1px;font-size:12.5px;color:var(--ink);min-width:0}
+  .sb-why{font-family:var(--mono);font-size:9.5px;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:.02em}
+  .sb-why b{font-weight:600;color:var(--ink-2)}
+  /* Insights header and the readout strip that replaces the tile rows */
+  .in-head select{width:auto;padding:3px 8px;font-size:12px}
+  .in-tbl{display:flex;align-items:center;gap:6px;text-transform:none;font-size:12px;letter-spacing:0;color:var(--muted);margin:0}
+  .in-tbl input{width:auto}
+  .in-bro{margin:0 0 16px}
+  :root[data-theme="bench"] .kpirow{display:flex;flex-wrap:wrap;gap:1px;background:var(--rule);border:1px solid var(--rule);margin:0 0 16px;padding:0}
+  :root[data-theme="bench"] .kpi{flex:1 1 120px;display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:5px;background:var(--paper);border:0;border-radius:0;padding:8px 10px 9px;box-shadow:none}
+  :root[data-theme="bench"] .kpi::before,:root[data-theme="bench"] .kpi::after{display:none}
+  :root[data-theme="bench"] .kpi b{font-family:var(--mono);font-size:15px;font-weight:500;line-height:1.15;color:var(--ink)}
+  :root[data-theme="bench"] .kpi span{font-size:8.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+  :root[data-theme="bench"] .kpi.bad b{color:var(--bad)} :root[data-theme="bench"] .kpi.warn b{color:var(--watch)} :root[data-theme="bench"] .kpi.good b{color:var(--good)}
+  button:active:not(:disabled){transform:scale(.97)}
+  /* ---------------- motion: the Full level, and Replay ---------------- */
+  .mo-dot{position:fixed;left:0;top:0;margin:-4px 0 0 -4px;border-radius:50%;z-index:95;pointer-events:none}
+  .mo-scanv{position:fixed;width:2px;background:var(--ink);z-index:94;pointer-events:none;box-shadow:0 0 14px 2px color-mix(in srgb,var(--ink) 30%,transparent)}
+  .mo-scanh{position:fixed;height:1.5px;background:var(--ink);z-index:94;pointer-events:none;box-shadow:0 0 14px 2px color-mix(in srgb,var(--ink) 30%,transparent)}
+  .mo-rip{position:fixed;inset:0;width:100vw;height:100vh;z-index:93;pointer-events:none}
+  .mo-ping{animation:moping .7s ease-out}
+  @keyframes moping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ink) 55%,transparent)}100%{box-shadow:0 0 0 14px transparent}}
+  .sh-dots i.mo-ping{animation:moping .7s ease-out;border-radius:50%}
+  html.mo-show .ag-row .ag-when.bad{animation:vbreathe 2.4s ease-in-out infinite}
+  .rp-bg{position:fixed;inset:0;z-index:320;background:var(--paper)}
+  .rp-bg canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .rp-bar{position:absolute;right:24px;top:18px;display:flex;align-items:center;gap:8px}
+  .rp-t{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-right:8px}
+  html.nomotion .mo-dot,html.nomotion .mo-rip,html.nomotion .mo-scanv,html.nomotion .mo-scanh{display:none}
+  @media (prefers-reduced-motion:reduce){.vic.live{animation:none}.seg .sgi{transition:none}}

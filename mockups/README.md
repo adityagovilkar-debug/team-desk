@@ -2,6 +2,21 @@
 
 Proposed changes to Team Desk, shown on invented data before they go into the app.
 
+## Look v2 — Demand Desk's recent look and features — MOCKUP, not applied yet (21 Nov 2026)
+
+Since the source moved into `src/`, a mockup is an **overlay**: `look-v2/` holds the source files
+that are new or changed (same names as in `src/`), plus `NOTES.html` for the notes panel.
+
+| File | What it is |
+|---|---|
+| `look-v2.html` | **The proposal** — the app with the overlay, on invented data. |
+| `look-current.html` | The app as it is, on the same data, for comparison. |
+| `look-v2/` | The change itself: `js/` and `css/` files to copy into `src/`, then `python build.py`. |
+| `build-mockup.py` | `python mockups/build-mockup.py look-v2` rebuilds both pages from `src/` + the overlay. |
+
+Applying it: copy `look-v2/js/*` and `look-v2/css/*` into `src/js/` and `src/css/`, run
+`python build.py`, then open `TeamDesk.html?selftest` (198 checks).
+
 ## Sync rehaul — approved and APPLIED 12 Nov 2026
 
 | File | What it is |
