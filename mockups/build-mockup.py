@@ -10,6 +10,10 @@ writes  mockups/look-v2.html     the proposal
 Both boot into invented data (mockdata.js), keep their browser storage under their own
 names (tdmockup.*), and never write to a file — opening them can't touch real data.
 Approving the mockup = copying the overlay's files into src/ and running build.py.
+
+An overlay can stack on another: a file named BASE in the overlay folder names the overlay
+underneath (e.g. mockups/signal/BASE says look-v2). Files are layered src -> base -> overlay,
+and the page links to the base mockup and the app as it is instead of writing a new copy.
 """
 import glob, io, os, sys
 
@@ -22,15 +26,25 @@ def read(p):
     with open(p, "rb") as f:
         return f.read().decode("utf-8")
 
-def assemble(overlay):
+def chain(name):
+    """the overlay folders, bottom first: [base, ..., name]"""
+    out = []
+    while name:
+        out.insert(0, os.path.join(HERE, name))
+        b = os.path.join(HERE, name, "BASE")
+        name = read(b).strip() if os.path.exists(b) else None
+    return out
+
+def assemble(overlays):
     shell = read(os.path.join(ROOT, "src", "shell.html"))
-    if overlay and os.path.exists(os.path.join(overlay, "shell.html")):
-        shell = read(os.path.join(overlay, "shell.html"))
+    for ov in overlays:
+        if os.path.exists(os.path.join(ov, "shell.html")):
+            shell = read(os.path.join(ov, "shell.html"))
     out = {}
     for kind in ("css", "js"):
         files = {os.path.basename(p): p for p in glob.glob(os.path.join(ROOT, "src", kind, "*." + kind))}
-        if overlay:
-            for p in glob.glob(os.path.join(overlay, kind, "*." + kind)):
+        for ov in overlays:
+            for p in glob.glob(os.path.join(ov, kind, "*." + kind)):
                 files[os.path.basename(p)] = p
         out[kind] = "".join(read(files[k]) for k in sorted(files))
     return shell.replace("/*@@CSS@@*/\n", out["css"]).replace("/*@@JS@@*/\n", out["js"])
@@ -75,11 +89,17 @@ def panel(head, body):
 
 notes_file = os.path.join(OV, "NOTES.html")
 notes = read(notes_file) if os.path.exists(notes_file) else "<p>(no notes)</p>"
-cur = name.split("-")[0] + "-current.html"
+OVS = chain(name)
+base = os.path.basename(OVS[-2]) if len(OVS) > 1 else None
+cur = os.path.basename(OVS[0]).split("-")[0] + "-current.html"
+cmp = (f'Built on <a href="{base}.html">{base}</a> (not applied yet either); compare with <a href="{cur}">the app as it is</a>.'
+       if base else f'Compare with <a href="{cur}">the app as it is</a>.')
 with open(os.path.join(HERE, name + ".html"), "wb") as f:
-    f.write(sandbox(assemble(OV), panel(f"Mockup · {name} <span>invented data · nothing saved</span>",
-        notes + f'<p>Compare with <a href="{cur}">the app as it is</a>. Reload to start over.</p>'), f"Team Desk · {name} (mockup)").encode("utf-8"))
+    f.write(sandbox(assemble(OVS), panel(f"Mockup · {name} <span>invented data · nothing saved</span>",
+        notes + f'<p>{cmp} Reload to start over.</p>'), f"Team Desk · {name} (mockup)").encode("utf-8"))
+if base:
+    print("built", name + ".html", "on", base); sys.exit(0)
 with open(os.path.join(HERE, cur), "wb") as f:
-    f.write(sandbox(assemble(None), panel("The app as it is <span>for comparison</span>",
+    f.write(sandbox(assemble([]), panel("The app as it is <span>for comparison</span>",
         f'<p>Team Desk today, on the same invented data. The proposal is <a href="{name}.html">{name}</a>.</p>'), "Team Desk · current (mockup)").encode("utf-8"))
 print("built", name + ".html", "and", cur)
