@@ -247,11 +247,13 @@ function touch(o){o.updatedAt=Date.now();markDirty();}
 function renderSaveState(){const el=document.getElementById("saveState");if(!el)return;
   const lock=state.settings.encryption?" 🔒":"";
   document.title=(dirty?"● ":"")+"Team Desk";
-  if(diskConflict){el.textContent="⚠ File changed on disk";el.className="savestate conflict";
-    el.title="Auto-save is paused so nothing gets overwritten — click to decide";return;}
-  el.title="";
-  if(dirty){el.textContent=(fileHandle?"● Unsaved":"● Not saved")+lock;el.className="savestate dirty";}
-  else{el.textContent=(fileHandle?(lastSaveAuto?"✓ Auto-saved":"✓ Saved"):"")+lock;el.className="savestate saved";}}
+  /* an honest state light: what it is, why, and the fix (live · stale · not set up · fault) */
+  const st=(k,txt,why,cls)=>{el.innerHTML=`<i class="vic ${k}"></i>${esc(txt)}${lock}`;el.className="savestate "+cls;el.title=why;};
+  if(diskConflict){st("fault","File changed on disk","Something else changed your data file, so auto-save is paused and nothing gets overwritten. Click to decide which copy wins.","conflict");return;}
+  if(dirty){if(fileHandle)st("stale","Unsaved",`Changes since the last save${state.settings.autosave?" — auto-save writes them within 30 s":""}. Ctrl+S saves now.`,"dirty");
+    else st("nm","Not saved","No data file chosen yet, so your changes live only in this browser's backup. Fix: Save and pick a file.","dirty");}
+  else if(fileHandle)st("live",lastSaveAuto?"Auto-saved":"Saved",`Everything is in ${fileHandle.name}.`,"saved");
+  else{el.innerHTML="";el.className="savestate saved";el.title="";}}
 function scheduleAutoSave(){clearTimeout(autoSaveTimer);if(!state.settings.autosave||!supportsFS)return;autoSaveTimer=setTimeout(autoSaveNow,30000);autoSaveDue=Date.now()+30000;}
 async function autoSaveNow(){
   if(!state.settings.autosave||!fileHandle||!dirty||diskConflict)return;
@@ -282,7 +284,9 @@ function writeFile(opts){
     if(!fileHandle)return false;
     if(!force&&await diskChanged()){flagConflict();return false;}
     const seq=editSeq;
-    const w=await fileHandle.createWritable();await w.write(await serializeData());await w.close();
+    if(typeof markWorking==="function")markWorking(true);
+    try{const w=await fileHandle.createWritable();await w.write(await serializeData());await w.close();}
+    finally{if(typeof markWorking==="function")markWorking(false);}
     await recordFileSig();lastWriteAt=Date.now();if(typeof markSaved==="function")markSaved();
     if(editSeq===seq)dirty=false;
     diskConflict=false;
@@ -776,10 +780,10 @@ async function openFile(){if(!supportsFS)return importViaInput();
     fileHandle=h;await recordFileSig();diskConflict=false;dirty=false;setFileLabel(h.name);rememberHandle();resetSelection();
     closeStartupLock();backupLocal();renderApp();toast("Opened "+h.name);
   }catch(e){if(e.name!=="AbortError")toast("Couldn't open: "+e.message,true);}}
-function saveGuardOk(action){
+async function saveGuardOk(action){
   if(pendingEncrypted){toast("Unlock Team Desk first — nothing was saved.",true);return false;}
   if(!isValidState(state)){toast("Save blocked — data looks corrupted; your file was NOT overwritten.",true);return false;}
-  if(hadContent&&contentCount()===0){return confirm("⚠ You're about to "+action+" an EMPTY dataset — every ticket, person, epic and sync record is currently empty.\n\nThis is unusual and may be a mistake. Continue anyway?");}
+  if(hadContent&&contentCount()===0){return askOk("You're about to "+action+" an empty dataset — every ticket, person, epic and sync record is empty right now. That's unusual, and may be a mistake.",{title:"Save an empty file?",ok:"Save anyway",danger:true});}
   return true;
 }
 async function saveFile(){
@@ -788,7 +792,7 @@ async function saveFile(){
 }
 async function saveFileInner(){
   if(!supportsFS)return exportDownload();
-  if(!saveGuardOk("save"))return;
+  if(!await saveGuardOk("save"))return;
   try{
     /* Ctrl+S with a remembered file reconnects to it — it used to open Save As,
        which invites saving a second copy somewhere else by accident */
@@ -799,7 +803,7 @@ async function saveFileInner(){
     lastSaveAuto=false;setFileLabel(fileHandle.name);rememberHandle();renderSaveState();maybeSnapshot();toast("Saved → "+fileHandle.name+(isEncrypted()?" 🔒":""));
   }catch(e){if(e.name!=="AbortError")toast("Save failed: "+e.message,true);}}
 function setFileLabel(n){const el=document.getElementById("fileLabel");if(el)el.textContent=n?("— "+n):"";}
-async function exportDownload(){if(!saveGuardOk("download"))return;
+async function exportDownload(){if(!await saveGuardOk("download"))return;
   const b=new Blob([await serializeData()],{type:"application/json"});const a=document.createElement("a");
   a.href=URL.createObjectURL(b);a.download="team-desk-data.json";a.click();URL.revokeObjectURL(a.href);
   /* a downloaded COPY is not a save when there's a connected file — clearing dirty

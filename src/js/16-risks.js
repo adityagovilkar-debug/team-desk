@@ -94,8 +94,7 @@ function renderRiskDetail(det){
   q("#rk-detail").onchange=e=>{r.detail=e.target.value;touch(r);};
   q("#rk-mit").onchange=e=>{r.mitigation=e.target.value;touch(r);};
   q("#rk-reviewed").onclick=()=>{r.reviewOn=addDays(RISK_REVIEW_DAYS);touch(r);renderApp();toast("Review date pushed out");};
-  q("#rk-del").onclick=()=>{if(!confirm("Delete this risk?"))return;
-    state.risks=state.risks.filter(x=>x.id!==r.id);activeRiskId=null;markDirty();renderApp();};
+  q("#rk-del").onclick=()=>deleteWithUndo("Risk deleted",()=>{state.risks=state.risks.filter(x=>x.id!==r.id);activeRiskId=null;});
   det.querySelectorAll("[data-rtdel]").forEach(c=>c.onclick=()=>{r.ticketIds=r.ticketIds.filter(x=>x!==c.dataset.rtdel);touch(r);renderApp();});
   det.querySelectorAll("[data-redel]").forEach(c=>c.onclick=()=>{r.epicIds=r.epicIds.filter(x=>x!==c.dataset.redel);touch(r);renderApp();});
   const ta=q("#rk-taddsel");if(ta)ta.onchange=e=>{if(e.target.value){r.ticketIds.push(e.target.value);touch(r);renderApp();}};

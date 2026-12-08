@@ -74,6 +74,8 @@ function stTexts(o,k,out){out=out||[];
 function stPanel(){let p=document.getElementById("stPanel");if(!p){p=document.createElement("div");p.id="stPanel";document.body.appendChild(p);}return p;}
 async function runSelfTest(){
   const R=[],sec=n=>R.push({sec:n}),ok=(name,pass,detail)=>{R.push({name,pass:!!pass,detail:pass?"":String(detail==null?"":detail)});};
+  const popups=[],wc=window.confirm,wp=window.prompt,wa=window.alert;
+  window.confirm=m=>{popups.push("confirm: "+m);return false;};window.prompt=m=>{popups.push("prompt: "+m);return null;};window.alert=m=>{popups.push("alert: "+m);};
   const errs=[],onErr=e=>errs.push(String((e&&(e.message||(e.reason&&(e.reason.message||e.reason))))||"error"));
   window.addEventListener("error",onErr);window.addEventListener("unhandledrejection",onErr);
   const sleep=ms=>new Promise(r=>setTimeout(r,ms)),clone=o=>JSON.parse(JSON.stringify(o)),panel=stPanel(),t0=Date.now();
@@ -176,6 +178,46 @@ async function runSelfTest(){
    ok("Search results drop down over the page, not under it",(+h.zIndex||0)>(+m.zIndex||0),`header ${h.zIndex} · page ${m.zIndex}`);}
   ok("One look: only Bench (Paper / Backlit) is offered",Object.keys(THEME_OPTS).every(k=>k.startsWith("bench"))&&benchOn());
 
+  prog("checking the look…");
+  sec("Instrument v2, one look, memory, motion");
+  fresh();
+  {const p1=askText("Self-test question",{value:"a"});await sleep(40);const inp=document.querySelector(".ask-bg input");if(inp)inp.value="Self-test answer";
+   const okb=document.querySelector('.ask-bg [data-a="ok"]');if(okb)okb.click();const v1=await p1;
+   const p2=askOk("Self-test?");await sleep(40);document.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true}));const v2=await p2;
+   ok("In-app dialogs: OK answers, Esc cancels",v1==="Self-test answer"&&v2===false&&!document.querySelector(".ask-bg"),JSON.stringify([v1,v2]));}
+  {view="tickets";activeId="st-e";renderApp();const n=state.tickets.length;const del=document.getElementById("tkDel");if(del)del.click();
+   const gone=state.tickets.length===n-1&&!state.tickets.some(t=>t.id==="st-e");const ub=undoBtn();if(ub)ub.click();
+   ok("Delete with Undo: a ticket goes without a question, and Undo brings it back",gone&&!!ub&&state.tickets.some(t=>t.id==="st-e"));}
+  {view="today";renderApp();document.activeElement&&document.activeElement.blur&&document.activeElement.blur();
+   key("g");key("k");const went=view==="tickets";activeId="st-a";renderApp();key("2");const tab=activeTab==="updates";
+   key("?");const ks=!!document.querySelector("#modalRoot .keys");document.getElementById("modalRoot").innerHTML="";activeTab="work";
+   ok("Keys: G then a letter moves between workspaces, 1–5 switch a ticket's tabs, ? lists them",went&&tab&&ks,`go ${went} · tab ${tab} · ? ${ks}`);}
+  {view="tickets";activeId="st-a";activeTab="work";renderApp();await sleep(60);const d=document.getElementById("detail"),left=(d.textContent.match(/🗑|📌|🚥|⛓/g)||[]).length;
+   ok("Line icons: the page's emoji are drawn as line icons",!!document.querySelector("svg.ic")&&!left,`emoji left: ${left}`);
+   ok("A ticket's ETAs drawn as a rail when there's more than one",!!d.querySelector("canvas#w-rail"));
+   ok("The Work tab: no second status control, fields in groups",!d.querySelector("#w-my")&&d.querySelectorAll(".mg").length>=2);
+   ok("Status segments carry a sliding indicator",(await sleep(40),!!document.querySelector("#tk-seg .sgi")));}
+  {const d0=dirty;dirty=true;renderSaveState();const lit=!!document.querySelector("#saveState .vic.nm,#saveState .vic.stale");dirty=d0;renderSaveState();
+   ok("Instrument v2: the save light shows its state",lit);
+   ok("Instrument v2: the matrix font lays out a clock",V2.matrixLayout("12:34").cols===25);}
+  {const m=normMention({id:"st-mq",team:"portal",title:"Sample posting quokka job overran",what:"wombat rerun"}),mt=normMeeting({id:"st-mtq",date:addDays(-9),title:"Sample review",notes:"the quokka posting job and the wombat rerun"});
+   state.mentions.push(m);state.meetings.push(mt);markDirty();const hits=seenBefore(mentionText(m),d=>d.id===m.id);
+   ok("Seen before: a meeting that shares an incident note's rarer words is found",hits.some(h=>h.d.id==="st-mtq"),JSON.stringify(hits.map(h=>[h.d.k,h.why])));
+   state.mentions=state.mentions.filter(x=>x!==m);state.meetings=state.meetings.filter(x=>x!==mt);markDirty();}
+  {const F=rcFiles(),keys=Object.keys(F),y=state.tickets[0].raisedDate.slice(0,4);
+   ok("A readable copy: Markdown by year — tickets, syncs, people — with a README",!!F["README.md"]&&keys.some(k=>k.startsWith(y+"/Tickets/ST-1"))&&keys.some(k=>/\/Syncs\//.test(k))&&keys.some(k=>k.startsWith("People/")),keys.slice(0,6).join(" · "));
+   ok("The readable copy is asked for once a year, around New Year only",readableCopyDue("2030-12-20")===2030&&readableCopyDue("2031-01-10")===2030&&!readableCopyDue("2030-07-01"));}
+  {const T=todayStr(),D=replayData(addDays(-30),T),n0=document.querySelectorAll(".rp-bg").length;openReplay(addDays(-30),T,"Self-test");await sleep(60);const up=document.querySelectorAll(".rp-bg").length===n0+1;
+   document.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true}));
+   ok("Replay: a period plays back day by day, and Esc closes it",D.days.length===31&&D.act.size>0&&D.ev.length>0&&up&&!document.querySelector(".rp-bg"),`days ${D.days.length} · active ${D.act.size} · events ${D.ev.length}`);}
+  {const p0=motionPref();try{localStorage.setItem(MOTION_KEY,"show");}catch(e){}applyMotion();const on=document.documentElement.classList.contains("mo-show")&&motionOn();
+   try{localStorage.setItem(MOTION_KEY,p0);}catch(e){}applyMotion();ok("Motion: Full is its own level, on top of Calm",on);}
+  {view="people";activePersonId="st-p1";peopleMatrix=false;renderApp();const ph=!!document.querySelector("#detail .bhead #pnName")&&!!document.querySelector("#detail .bh-fields.hide #pn-role")&&document.querySelectorAll("#detail .bro-i").length>=6;
+   view="sync";activeSyncId=null;activeMeetingId="st-mt1";renderApp();const mh=!!document.querySelector(".bhead #mt-title")&&!!document.querySelector(".bh-fields #mt-date");
+   activeMeetingId=null;renderApp();const cal=!!document.querySelector("canvas.callcal");
+   ok("People and meetings have the Bench header, fields under Details; the Sync page shows 26 weeks of calls",ph&&mh&&cal,`person ${ph} · meeting ${mh} · calendar ${cal}`);
+   view="today";renderApp();}
+
   sec("Screens");
   fresh();
   const views=["today","sync","epics","tickets","people","effort","perf","insights","knowledge","risks"];
@@ -203,6 +245,8 @@ async function runSelfTest(){
     for(const [nm,fn] of modals){prog(`screens — ${L} · ${++n}/${total}`);await step(`${L} · ${nm}`,()=>{pick();view="tickets";renderApp();fn();});closeAll();}}
   applyTheme(currentTheme());lastTind=null;fresh();
   window.removeEventListener("error",onErr);window.removeEventListener("unhandledrejection",onErr);
+  window.confirm=wc;window.prompt=wp;window.alert=wa;
+  R.splice(R.findIndex(r=>r.sec==="Screens"),0,{name:"No browser pop-ups anywhere in the run — only the app's own dialogs",pass:!popups.length,detail:popups.slice(0,3).join(" | ")});
   dirty=false;renderSaveState();stReport(R,Date.now()-t0);}
 function stReport(R,ms){const panel=stPanel(),tests=R.filter(r=>r.name),bad=tests.filter(r=>!r.pass);
   const groups=[];R.forEach(r=>{if(r.sec)groups.push({sec:r.sec,rows:[]});else groups[groups.length-1].rows.push(r);});

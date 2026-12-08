@@ -217,8 +217,7 @@ function renderPatternDetail(det){
   q("#pt2-c").onchange=e=>{p.cause=e.target.value;touch(p);};
   q("#pt2-s").onchange=e=>{p.steps=e.target.value;touch(p);};
   q("#pt2-n").onchange=e=>{p.notes=e.target.value;touch(p);};
-  q("#ptDel").onclick=()=>{if(!confirm("Delete the pattern “"+p.title+"”?\n\nThe tickets behind it stay."))return;
-    state.patterns=state.patterns.filter(x=>x.id!==p.id);activePatternId=null;markDirty();renderApp();};
+  q("#ptDel").onclick=()=>deleteWithUndo("Pattern deleted — its tickets stay",()=>{state.patterns=state.patterns.filter(x=>x.id!==p.id);activePatternId=null;});
   det.querySelectorAll("[data-ptag]").forEach(c=>c.onclick=()=>{
     p.tags=p.tags.filter(x=>x!==c.dataset.ptag);touch(p);renderApp();});
   q("#pt2-tagin").onkeydown=e=>{if(e.key!=="Enter")return;e.preventDefault();
@@ -299,9 +298,7 @@ function renderContactDetail(det){
   q("#ct-n").onchange=e=>{c.note=e.target.value;touch(c);};
   q("#ctDel").onclick=()=>{
     const n=ticketsForContact(c.id).length;
-    if(!confirm("Delete "+c.name+"?"+(n?"\n\nThey're linked to "+n+" ticket(s); those links go too.":"")))return;
-    state.contacts=state.contacts.filter(x=>x.id!==c.id);purgeDeadLinks(state);
-    activeContactId=null;markDirty();renderApp();};
+    deleteWithUndo("Deleted "+c.name,()=>{state.contacts=state.contacts.filter(x=>x.id!==c.id);activeContactId=null;});};
   det.querySelectorAll("[data-ctgo]").forEach(d=>d.onclick=()=>gotoTicket(d.dataset.ctgo));
   det.querySelectorAll("[data-ctpat]").forEach(d=>d.onclick=()=>{
     activePatternId=d.dataset.ctpat;knowledgeTab="patterns";renderApp();});

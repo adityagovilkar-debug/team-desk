@@ -60,8 +60,9 @@ function setUiPref(k,v){try{localStorage.setItem("teamdesk.ui."+k,v);}catch(e){}
 /* Motion: Settings choice, or follow Windows' "reduce animations" */
 const MOTION_KEY="teamdesk.motion",reducedMQ=matchMedia("(prefers-reduced-motion: reduce)");
 function motionPref(){try{return localStorage.getItem(MOTION_KEY)||"auto";}catch(e){return "auto";}}
-function motionOn(){const p=motionPref();return p==="full"||(p==="auto"&&!reducedMQ.matches);}
-function applyMotion(){document.documentElement.classList.toggle("nomotion",!motionOn());}
+/* full = Calm (the everyday level), show = Full (27e-motion.js) */
+function motionOn(){const p=motionPref();return p==="full"||p==="show"||(p==="auto"&&!reducedMQ.matches);}
+function applyMotion(){document.documentElement.classList.toggle("nomotion",!motionOn());document.documentElement.classList.toggle("mo-show",motionPref()==="show");}
 reducedMQ.addEventListener("change",applyMotion);
 /* my-status → pen: new blue, in progress ochre, blocked red, review violet, done green */
 const MY_PEN={new:"var(--pen-2)",progress:"var(--pen-4)",blocked:"var(--pen-1)",review:"var(--pen-5)",done:"var(--pen-3)"};
@@ -96,16 +97,21 @@ function placeTabInd(root){if(!benchOn()||!root)return;const tabs=root.querySele
 
 /* ---------- title bar: animated wordmark + clock · icon rail · status bar ---------- */
 {const m=document.getElementById("mark");if(m)for(let i=0;i<9;i++)m.appendChild(document.createElement("i"));}
-let markBusy=false;
-setInterval(()=>{if(markBusy||!benchOn()||!motionOn()||document.hidden)return;const m=[...document.querySelectorAll("#mark i")];if(!m.length)return;
-  m.forEach(x=>x.classList.remove("on"));const k=Math.floor(Math.random()*9);m[k].classList.add("on");m[(k+4)%9].classList.add("on");m[4].classList.add("on");},900);
-function markSaved(){lastWriteAt=Date.now();const m=[...document.querySelectorAll("#mark i")];if(!m.length||!benchOn())return;markBusy=true;let k=0;
-  const iv=setInterval(()=>{k++;m.forEach((x,i)=>x.classList.toggle("on",i<k));if(k>=9){clearInterval(iv);setTimeout(()=>{markBusy=false;},400);}},motionOn()?40:0);}
+/* "Working" (Instrument v2): the wordmark holds still while nothing is happening and traces a
+   snake path (120 ms a step) only while something real is in progress — a save, writing the
+   readable copy. Twinkling at rest said "busy" when nothing was. */
+let markWork=0,markUntil=0,markStep=0;const MARK_PATH=[0,1,2,5,4,3,6,7,8];
+setInterval(()=>{const m=[...document.querySelectorAll("#mark i")];if(!m.length)return;
+  if((markWork>0||Date.now()<markUntil)&&benchOn()&&motionOn()&&!document.hidden){markStep=(markStep+1)%9;
+    m.forEach((x,i)=>{const age=(markStep-MARK_PATH.indexOf(i)+9)%9;x.classList.toggle("on",age<4);x.style.opacity=age<4?String(1-age*.22):"";});}
+  else if(markStep!==-1){markStep=-1;m.forEach((x,i)=>{x.style.opacity="";x.classList.toggle("on",i===0||i===4||i===8);});}},120);
+function markWorking(on){markWork=Math.max(0,markWork+(on?1:-1));if(on)markUntil=Math.max(markUntil,Date.now()+700);}
+function markSaved(){lastWriteAt=Date.now();markUntil=Date.now()+900;}
 function greetText(){const h=new Date().getHours(),n=uiPref("userName","").trim();
   return (h<5?"Up late":h<12?"Good morning":h<17?"Good afternoon":"Good evening")+(n?", "+n:"")+".";}
 setInterval(()=>{const d=new Date(),hc=document.getElementById("hclock");
   if(hc)hc.textContent=`${p2(d.getHours())}:${p2(d.getMinutes())}:${p2(d.getSeconds())}`;
-  const bc=document.getElementById("ckClock");if(bc)bc.innerHTML=`${p2(d.getHours())}:${p2(d.getMinutes())}<small>:${p2(d.getSeconds())}</small>`;
+  const bc=document.getElementById("ckClock");if(bc)bc.textContent=":"+p2(d.getSeconds());
   const g=document.getElementById("ckGreet");if(g)g.textContent=greetText();
   const stm=document.getElementById("syncTimer");if(stm){const sx=activeSync();if(sx)stm.textContent=syncElapsed(sx);}
   updateSb();},1000);

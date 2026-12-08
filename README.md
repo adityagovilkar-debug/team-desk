@@ -29,6 +29,40 @@ accountable for* — which is a different problem. Its three jobs:
 
 ---
 
+## The look — Bench with Instrument v2 and Signal (8 Dec 2026)
+
+Team Desk is drawn as a **two-channel receiver**: Portal is channel A (a filled dot, a solid
+trace), P&C IT is channel B (a ring, a dashed trace). Everything that moves is read from the
+data file. ⋯ Settings → Motion: **Off** = still pictures, **Calm** = things draw themselves once
+and the cursor lens works, **Full** = the scope sweeps, orbits turn, clicks ripple.
+
+- **The mark** ("Two channels"): a figure-of-eight, Portal's loop in dots, P&C's in rings. It's
+  also the tab icon. It holds still and rolls only while saving.
+- **Today**: an interference field behind the greeting (one wave per team, as strong as its last
+  7 days); the **activity scope** (12 weeks captured per day per team — hover a day for what
+  happened; a mark on a trace = a call that day); **channel strips** (open / blocked / late /
+  still / slipped twice, with peak-hold, and a fader for the vendor's hours against the contract
+  or, in-house, calls held in 4 weeks — click a strip for that team's open tickets).
+- **A sync is on air**: ON AIR lamp; a voice trace under the timer fed by your typing (a green
+  spike = a ticket covered; nothing is recorded); a 16-step **sequencer** — one pad per queued
+  ticket, lit when covered, playhead on the ticket on screen, red dot = past ETA, red ring = open
+  hurdle; click a pad to jump.
+- **Epics**: an **orbit** — distance = days to ETA, inside the red ring = past it, landed tickets
+  in the core, Portal left, P&C right, dashed red = waits on. Hover or click a body.
+- **Tickets**: a **slip seismograph** under the ETA rail once there are two ETAs — each new date a
+  tremor, up = later, labelled with the days moved.
+- **Everywhere**: the dot grid is a lens around the cursor; changing workspace is changing
+  channel (static, then the page tunes in); the first open switches on like a tube.
+- From Instrument v2 (Demand Desk): honest save light, matrix clock, sliding segments, ID decode,
+  ETA rail, calls-in-26-weeks calendar, knobs, line icons, the app's own dialogs with Undo
+  (no browser pop-ups), keys (`?` lists them, `G` + a letter between workspaces), Bench headers
+  for people and meetings, Work tab groups, Insights full width, Replay, Seen before, readable copy.
+
+Signal lives in `src/js/30c-signal.js` + `src/css/10-signal.css` and wraps the functions it
+decorates (mountCockpit, renderSync, renderEpicDetail, mountEtaRail, moScan, moPowerOn).
+
+---
+
 ## Phase 1 (built)
 
 ### Tickets

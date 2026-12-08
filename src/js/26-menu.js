@@ -7,10 +7,10 @@ function openMenu(){
       <label>Appearance</label>
       <div style="display:grid;grid-template-columns:62px 1fr;gap:6px 10px;align-items:center;font-size:12px">
         <span class="faint">Look</span><div style="display:flex;gap:5px;flex-wrap:wrap">${[["bench","Follow Windows"],["bench-paper","Paper"],["bench-backlit","Backlit"]].map(([k,l])=>`<button class="sm tpc ${tp===k?"primary":""}" data-t="${k}">${l}</button>`).join("")}</div>
-        <span class="faint">Motion</span><div style="display:flex;gap:5px;flex-wrap:wrap">${[["auto","Follow Windows"],["full","Full"],["off","Off"]].map(([k,l])=>`<button class="sm mpc ${mp===k?"primary":""}" data-m="${k}">${l}</button>`).join("")}</div>
+        <span class="faint">Motion</span><div style="display:flex;gap:5px;flex-wrap:wrap">${[["auto","Follow Windows"],["full","Calm"],["show","Full"],["off","Off"]].map(([k,l])=>`<button class="sm mpc ${mp===k?"primary":""}" data-m="${k}">${l}</button>`).join("")}</div>
         <span class="faint">Greeting</span><input id="mn-name" value="${esc(uiPref("userName",""))}" placeholder="Your first name, for the Today greeting (optional)" style="font-size:12px;padding:4px 8px">
       </div>
-      <p class="faint" style="font-size:11px;margin:8px 0 0">Paper is light, Backlit is dark, and Follow Windows switches with your Windows setting. The ☀/🌙 button in the title bar flips between them. Look, motion and the greeting are remembered in this browser only — never in your data file.</p>
+      <p class="faint" style="font-size:11px;margin:8px 0 0">Paper is light, Backlit is dark, and Follow Windows switches with your Windows setting. The ☀/🌙 button in the title bar flips between them. Motion: <b>Calm</b> is the everyday level; <b>Full</b> adds movement tied to what happens — a covered ticket flies into the call's dots, readouts roll to new values, a save ripples, Today powers on. Look, motion and the greeting are remembered in this browser only — never in your data file.</p>
     </div>
     <div class="field"><label>Teams</label>
       ${state.settings.teams.map(t=>`<div style="margin-bottom:9px">
@@ -30,8 +30,8 @@ function openMenu(){
         <div style="display:flex;gap:4px;flex-wrap:wrap">${DAYS.map((d,i)=>`
           <button class="sm" data-day="${esc(t.id)}:${i}" style="${(state.settings.syncDays[t.id]||[]).includes(i)?"background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700":""}">${d}</button>`).join("")}</div></div>`).join("")}</div>
     <div class="row">
-      <div class="field"><label>“Quiet” threshold (days)</label><input type="number" id="mn-stale" value="${state.settings.staleDays}" min="1"></div>
-      <div class="field"><label>“No movement” threshold (days)</label><input type="number" id="mn-stall" value="${state.settings.stallDays}" min="1"></div>
+      <div class="field"><label>“Quiet” after</label><div class="knobw"><canvas class="knob" id="mn-knob-stale" title="Drag, scroll or use the arrow keys"></canvas><input type="number" id="mn-stale" value="${state.settings.staleDays}" min="1" max="30"></div></div>
+      <div class="field"><label>“No movement” after</label><div class="knobw"><canvas class="knob" id="mn-knob-stall" title="Drag, scroll or use the arrow keys"></canvas><input type="number" id="mn-stall" value="${state.settings.stallDays}" min="3" max="60"></div></div>
       <div class="field"><label>Tag vocabulary</label><input id="mn-tags" value="${esc(state.settings.tags.join(", "))}"></div>
     </div>
     ${(()=>{const un=unusedTags();return un.length?`<div class="field" style="margin-top:-6px">
@@ -57,6 +57,7 @@ function openMenu(){
       <button id="mn-brief">👔 Boss brief</button>
       <button id="mn-score">📋 Quarterly scorecard</button>
       <button id="mn-dl">⬇ Download a copy</button>
+      <button id="mn-rc" title="Everything as Markdown files in folders by year — readable without the app">📄 Readable copy…</button>
       <button id="mn-forget">Forget remembered file</button>
     </div>
     <p class="faint" style="font-size:11.5px;margin-top:14px">
@@ -79,13 +80,19 @@ function openMenu(){
     arr.sort();markDirty();openMenu();});
   root.querySelector("#mn-stale").onchange=e=>{state.settings.staleDays=Math.max(1,+e.target.value||7);markDirty();};
   root.querySelector("#mn-stall").onchange=e=>{state.settings.stallDays=Math.max(1,+e.target.value||14);markDirty();};
+  /* the two thresholds as knobs (Instrument v2): drag, scroll or the arrow keys; the number box stays */
+  [["stale","staleDays",1,30,"quiet"],["stall","stallDays",3,60,"still"]].forEach(([id,k,lo,hi,nm])=>{const cv=root.querySelector("#mn-knob-"+id),inp=root.querySelector("#mn-"+id);if(!cv)return;
+    const get=()=>(state.settings[k]-lo)/(hi-lo),set=f=>{const v=Math.round(lo+f*(hi-lo));if(v===state.settings[k])return;state.settings[k]=v;inp.value=v;markDirty();DK.wake(cv);};
+    V2.bindKnob(cv,get,set,1/(hi-lo));
+    DK.scope(cv,(c,w,h)=>{V2.dotKnob(c,DK.C,w/2,h/2+4,40,get(),DK.C["pen-2"],{value:state.settings[k]+" d",name:nm});});
+    inp.addEventListener("input",()=>DK.wake(cv));});
+  root.querySelector("#mn-rc").onclick=()=>{close();openReadableCopy();};
   root.querySelectorAll("[data-gtn]").forEach(i=>i.onchange=e=>{
     state.settings.gateTemplates.find(g=>g.id===i.dataset.gtn).name=e.target.value.trim();markDirty();});
   root.querySelectorAll("[data-gts]").forEach(i=>i.onchange=e=>{
     state.settings.gateTemplates.find(g=>g.id===i.dataset.gts).steps=e.target.value.split(",").map(x=>x.trim()).filter(Boolean);markDirty();});
   root.querySelectorAll("[data-gtd]").forEach(b=>b.onclick=()=>{
-    if(!confirm("Remove this template? Tickets already using it keep their checklist."))return;
-    state.settings.gateTemplates=state.settings.gateTemplates.filter(g=>g.id!==b.dataset.gtd);markDirty();openMenu();});
+    deleteWithUndo("Template removed — tickets using it keep their checklist",()=>{state.settings.gateTemplates=state.settings.gateTemplates.filter(g=>g.id!==b.dataset.gtd);});openMenu();});
   root.querySelector("#mn-gtadd").onclick=()=>{
     state.settings.gateTemplates.push({id:uid(),name:"New template",steps:["Step 1","Step 2"]});markDirty();openMenu();};
   root.querySelector("#mn-tags").onchange=e=>{
@@ -133,7 +140,7 @@ async function setMasterPassword(){
       const pw=await promptPassword("New master password",true);if(pw===null)return;
       masterPassword=pw;await recryptSnapshots(old,pw);markDirty();renderApp();toast("Password changed 🔒");
     }else if(choice==="remove"){
-      if(!confirm("Remove encryption? The file will be saved as plain readable JSON."))return;
+      if(!await askOk("The file will be saved as plain readable JSON.",{title:"Remove encryption?",ok:"Remove it",danger:true}))return;
       state.settings.encryption=false;await recryptSnapshots(old,null);masterPassword=null;markDirty();renderApp();toast("Encryption removed");
     }
     return;
@@ -159,7 +166,7 @@ async function openSnapshots(){
   root.querySelectorAll(".pickrow").forEach(r=>r.onclick=async()=>{
     const s=arr[+r.dataset.i];
     const when=s.ts?fmtTs(s.ts):fmtDate(s.date);
-    if(!confirm("Restore the snapshot from "+when+"?\n\nWhat's on screen now is snapshotted first, so this can be undone the same way."))return;
+    if(!await askOk("What's on screen now is snapshotted first, so this can be undone the same way.",{title:"Restore the snapshot from "+when+"?",ok:"Restore"}))return;
     try{
       let raw,pw=null;
       if(s.enc){pw=await promptPassword("Snapshot is encrypted — password");if(pw===null)return;

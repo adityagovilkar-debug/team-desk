@@ -34,7 +34,7 @@ document.addEventListener("keydown",e=>{
   if(e.altKey&&!e.ctrlKey&&!e.metaKey&&e.key.toLowerCase()==="n"){e.preventDefault();openQuickAdd();}
   if(e.key==="Escape"&&!e.defaultPrevented){const root=document.getElementById("modalRoot");
     if(root.firstElementChild&&!root.querySelector("#pw1")){
-      if(modalEdited(root)&&!confirm("Close this and discard what you've typed?"))return;
+      if(modalEdited(root)){askOk("What you've typed in this dialog is lost.",{title:"Close and discard it?",ok:"Discard",danger:true}).then(y=>{if(y)root.innerHTML="";});return;}
       root.innerHTML="";}}
 });
 window.addEventListener("beforeunload",e=>{if(!pendingEncrypted)flushEdits();flushBackup();if(dirty){e.preventDefault();e.returnValue="";}});

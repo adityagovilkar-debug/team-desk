@@ -23,8 +23,8 @@ function renderPeopleSidebar(){
         </div>`;}).join(""):`<div class="empty">No people yet.<br><br>They're added automatically when you name someone on a ticket.</div>`}
     </div>`;
   side.querySelector("#pNew").onclick=()=>{
-    const n=prompt("Name?");if(!n)return;
-    const id=personIdByName(n,f._team||"portal");activePersonId=id;peopleMatrix=false;renderApp();};
+    askText("Add a person",{label:"Name",placeholder:"First and last name",check:v=>v.trim()?"":"A name, please"}).then(n=>{if(!n)return;
+      const id=personIdByName(n.trim(),f._team||"portal");activePersonId=id;peopleMatrix=false;renderApp();});};
   side.querySelector("#pfTeam").onchange=e=>{f._team=e.target.value;renderPeopleSidebar();};
   side.querySelectorAll(".pcard").forEach(c=>c.onclick=()=>{activePersonId=c.dataset.pid;peopleMatrix=false;renderApp();});
   const mb=side.querySelector("#pMatrix");if(mb)mb.onclick=()=>{peopleMatrix=true;renderApp();};
@@ -94,6 +94,25 @@ function drawPairPanel(){
   host.querySelectorAll("[data-goperson]").forEach(r=>r.onclick=()=>{
     activePersonId=r.dataset.goperson;peopleMatrix=false;renderApp();});
 }
+/* the person at a glance: their tickets' ETAs kept, slips, open hurdles, the last 1:1, rating freshness */
+let pnDetails=false;
+function personReadouts(p,ts){let given=0,broken=0,slips=0,hurdles=0;
+  ts.forEach(t=>{const n=promisesInOrder(t).filter(x=>x.eta).length;given+=n;broken+=Math.min(n,brokenETAs(t));slips+=slipCount(t);if(isOpen(t))hurdles+=openHurdles(t).length;});
+  const one=meetingsForPerson(p.id).filter(m=>m.kind==="oneonone").map(m=>m.date).sort().pop()||"";
+  return {open:ts.filter(isOpen).length,given,kept:given?Math.round(100*(given-broken)/given):null,slips,hurdles,oneOne:one,
+    stale:p.skills.filter(ratingStale).length,concern:p.observations.filter(o=>o.kind==="concern").length};}
+/* one timeline: what you noted about them, 1:1s, ratings, and the slips and closes on their tickets */
+function personTimelineHTML(p,ts){const ev=[];
+  p.observations.forEach(o=>ev.push({d:o.date,pen:OBS_KINDS[o.kind].color,k:OBS_KINDS[o.kind].label,tx:o.text}));
+  meetingsForPerson(p.id).forEach(m=>ev.push({d:m.date,pen:"var(--pen-4)",k:MEETING_KINDS[m.kind].label,tx:m.title||"(untitled meeting)",go:"m:"+m.id}));
+  p.skills.forEach(s=>s.history.forEach((h,i)=>ev.push({d:h.on,pen:"var(--pen-5)",k:"Rating",tx:s.skill+" "+(i?s.history[i-1].rating+" → ":"")+h.rating+"/10"})));
+  ts.forEach(t=>{promisesInOrder(t).forEach((x,i,a)=>{if(i&&x.eta&&a[i-1].eta&&x.eta>a[i-1].eta)ev.push({d:x.givenOn,pen:"var(--bad)",k:"Slip",tx:(t.ticketId||t.title)+" → "+fmtDate(x.eta),go:"t:"+t.id});});
+    if(isClosed(t))ev.push({d:t.closedDate,pen:"var(--good)",k:"Closed",tx:ticketLabel(t),go:"t:"+t.id});});
+  if(!ev.length)return "";
+  ev.sort((a,b)=>a.d<b.d?1:-1);let lastM="";
+  return `<div class="sec-title"><h3>Timeline</h3><div class="ln"></div><span class="faint" style="font-size:11px">notes, 1:1s, ratings, slips and closes — newest first</span></div>
+    <div class="btl pn-tl">${ev.slice(0,30).map(e=>{const m=String(e.d||"").slice(0,7),h=m!==lastM?`<div class="btl-mo">${esc(m?monthLabel(m):"undated")}</div>`:"";lastM=m;
+      return h+`<div class="upd ${e.go?"go":""}" style="--pen:${e.pen}" ${e.go?`data-ptgo="${e.go}"`:""}><div class="uts">${fmtDate(e.d)}</div><div class="ubody"><div class="utxt"><b class="pt-k">${esc(e.k)}</b> ${esc(e.tx)}</div></div></div>`;}).join("")}</div>`;}
 function renderPeopleDetail(){
   const det=document.getElementById("detail");
   const p=personById(activePersonId);
@@ -103,22 +122,28 @@ function renderPeopleDetail(){
   const evidence=Object.entries(tagCount).sort((a,b)=>b[1]-a[1]);
   const sugg=suggestObservations().filter(s=>s.personId===p.id);
   const obs=p.observations.slice().sort((a,b)=>a.date<b.date?1:-1);
+  const R=personReadouts(p,ts);
   det.innerHTML=`
-    <div class="detail-head">
-      <div class="dh-top"><div style="flex:1">
-        <div class="dh-id">${teamPill(p.team)}</div>
-        <h1 id="pnName" style="cursor:text">${esc(p.name)}</h1></div>
-        <button class="ghost" id="pnDel" title="Remove from roster">🗑</button></div>
-      <div class="dh-dates"><span>${ts.length} tickets</span><span>${ts.filter(isOpen).length} open now</span>
-        <span>${ts.filter(t=>t.myStatus==="done").length} closed</span></div>
-      <div class="tabs"></div>
+    <div class="detail-head bhead" style="--pen:${teamColor(p.team)}">
+      <div class="bh-top"><div class="bh-l">
+        <div class="bh-no">${teamPill(p.team)}<span>${esc(p.role||"no role noted")}</span></div>
+        <h1 id="pnName" style="cursor:text">${esc(p.name)}</h1>
+        <div class="bh-sub">${ts.length} ticket${ts.length===1?"":"s"} · ${ts.filter(isOpen).length} open now · ${ts.filter(t=>t.myStatus==="done").length} closed</div></div>
+        <div class="bh-acts"><div class="bh-btns"><button class="sm ${pnDetails?"on":""}" id="pn-det" title="Team, role, notes">Details</button>
+          <button class="ghost danger" id="pnDel" title="Remove from roster">Remove</button></div></div></div>
+      <div class="bro">${roHTML("Open tickets",R.open)}${roHTML("ETAs kept",R.kept==null?"—":R.kept+"%",R.kept==null?"":R.given+" given",R.kept!=null&&R.kept<60?"bad":R.kept!=null&&R.kept<85?"warn":"")}
+        ${roHTML("Slips",R.slips,"",R.slips?"warn":"")}${roHTML("Hurdles open",R.hurdles,"",R.hurdles?"bad":"")}
+        ${roHTML("Last 1:1",R.oneOne?fmtDate(R.oneOne):"—",R.oneOne?-daysUntil(R.oneOne)+" d ago":"")}
+        ${roHTML("Ratings",p.skills.length,R.stale?R.stale+" stale":"",R.stale?"warn":"")}${roHTML("Notes on them",p.observations.length,R.concern?R.concern+" concern"+(R.concern===1?"":"s"):"")}</div>
     </div>
     <div class="detail-body">
+      <div class="bh-fields ${pnDetails?"":"hide"}" id="pn-fields">
       <div class="grid2">
         <div class="field"><label>Team</label><select id="pn-team">${state.settings.teams.map(t=>`<option value="${esc(t.id)}" ${p.team===t.id?"selected":""}>${esc(t.name)}</option>`).join("")}</select></div>
         <div class="field"><label>Role</label><input id="pn-role" value="${esc(p.role)}" placeholder="Fiori developer"></div>
       </div>
-      <div class="field"><label>Notes</label><textarea id="pn-note" style="min-height:60px">${esc(p.note)}</textarea></div>
+      <div class="field"><label>Notes</label><textarea id="pn-note" style="min-height:60px">${esc(p.note)}</textarea></div></div>
+      ${personTimelineHTML(p,ts)}
 
       <div class="sec-title"><h3>Skills</h3><div class="ln"></div>
         <button class="sm primary" id="sk-add">＋ Rate a skill</button></div>
@@ -201,14 +226,14 @@ function renderPeopleDetail(){
         :`<p class="faint" style="font-size:12px">No 1:1s logged. Use this for calls about their demands or progress.</p>`;})()}
     </div>`;
   det.querySelector("#pnName").onclick=e=>editInline(e.target,p.name,v=>{if(v.trim())p.name=v.trim();touch(p);renderApp();});
+  det.querySelector("#pn-det").onclick=()=>{pnDetails=!pnDetails;det.querySelector("#pn-fields").classList.toggle("hide",!pnDetails);det.querySelector("#pn-det").classList.toggle("on",pnDetails);};
+  det.querySelectorAll("[data-ptgo]").forEach(el=>el.onclick=()=>{const k=el.dataset.ptgo;if(k.startsWith("t:"))gotoTicket(k.slice(2));else if(k.startsWith("m:"))openCall("meeting",k.slice(2));});
   det.querySelector("#pn-team").onchange=e=>{p.team=e.target.value;touch(p);renderApp();};
   det.querySelector("#pn-role").onchange=e=>{p.role=e.target.value;touch(p);};
   det.querySelector("#pn-note").onchange=e=>{p.note=e.target.value;touch(p);};
   det.querySelector("#pnDel").onclick=()=>{
     const n=ticketsForPerson(p.id).length;
-    if(!confirm("Remove "+p.name+" from the roster?"+(n?"\n\nThey're on "+n+" ticket(s) — they'll be unassigned from those.":"")))return;
-    state.people=state.people.filter(x=>x.id!==p.id);purgeDeadLinks(state);
-    activePersonId=null;markDirty();renderApp();};
+    deleteWithUndo("Removed "+p.name+(n?" — unassigned from "+n+" ticket"+(n===1?"":"s"):""),()=>{state.people=state.people.filter(x=>x.id!==p.id);activePersonId=null;});};
   det.querySelectorAll("[data-goto]").forEach(d=>d.onclick=()=>gotoTicket(d.dataset.goto));
   det.querySelector("#pn-meet").onclick=()=>openMeetingModal({kind:"oneonone",team:p.team,personIds:[p.id],title:"1:1 with "+p.name});
   det.querySelectorAll("[data-pnmt]").forEach(d=>d.onclick=()=>openCall("meeting",d.dataset.pnmt));
@@ -234,8 +259,7 @@ function renderPeopleDetail(){
     p.skills.find(x=>x.id===s.dataset.sconf).confidence=e.target.value;touch(p);});
   det.querySelectorAll("[data-sdel]").forEach(b=>b.onclick=()=>{
     const sk=p.skills.find(x=>x.id===b.dataset.sdel);
-    if(!confirm("Remove the "+sk.skill+" rating for "+p.name+"? The whole history goes."))return;
-    p.skills=p.skills.filter(x=>x.id!==b.dataset.sdel);touch(p);renderApp();});
+    deleteWithUndo("Removed the "+sk.skill+" rating",()=>{p.skills=p.skills.filter(x=>x.id!==b.dataset.sdel);p.updatedAt=Date.now();});});
   /* observations */
   det.querySelector("#ob-add").onclick=()=>openObsModal(p,null);
   det.querySelectorAll("[data-sacc]").forEach(b=>b.onclick=()=>{
@@ -246,11 +270,11 @@ function renderPeopleDetail(){
     editInline(el,o.text,v=>{o.text=v;touch(p);renderApp();},true);});
   det.querySelectorAll("[data-obrief]").forEach(b=>b.onclick=()=>{
     const o=p.observations.find(x=>x.id===b.dataset.obrief);
-    if(!o.includeInBrief&&!confirm("Allow this observation into exports and the Boss Brief?\n\nIt will be readable by anyone you share a generated brief with."))return;
-    o.includeInBrief=!o.includeInBrief;touch(p);renderApp();});
+    const flip=()=>{o.includeInBrief=!o.includeInBrief;touch(p);renderApp();};
+    if(o.includeInBrief){flip();return;}
+    askOk("It will be readable by anyone you share a generated brief with.",{title:"Let this observation into exports?",ok:"Allow it"}).then(y=>{if(y)flip();});});
   det.querySelectorAll("[data-obdel]").forEach(b=>b.onclick=()=>{
-    if(!confirm("Delete this observation?"))return;
-    p.observations=p.observations.filter(x=>x.id!==b.dataset.obdel);touch(p);renderApp();});
+    deleteWithUndo("Observation deleted",()=>{p.observations=p.observations.filter(x=>x.id!==b.dataset.obdel);p.updatedAt=Date.now();});});
   det.querySelectorAll("[data-obgo]").forEach(c=>c.onclick=()=>gotoTicket(c.dataset.obgo));
 }
 function openRateModal(p,preset){

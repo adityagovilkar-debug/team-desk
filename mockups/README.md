@@ -2,7 +2,7 @@
 
 Proposed changes to Team Desk, shown on invented data before they go into the app.
 
-## Signal — Instrument v3, the app as a two-channel receiver — MOCKUP, not applied yet (7 Dec 2026)
+## Signal — Instrument v3, the app as a two-channel receiver — APPLIED 8 Dec 2026
 
 Stacks on Look v2: `signal/BASE` names `look-v2`, so `build-mockup.py signal` layers
 src/ → look-v2/ → signal/. Build with `python mockups/build-mockup.py signal`.
@@ -18,7 +18,7 @@ Applying it = applying Look v2 first, then copying `signal/js` and `signal/css` 
 No data change. Self-test inside the mockup: 197 of 198 (the one miss is the sandbox-only
 "can't save" check, as in Look v2), no console errors across every screen, all motion levels.
 
-## Look v2 — Demand Desk's recent look and features — MOCKUP, not applied yet (21 Nov 2026)
+## Look v2 — Demand Desk's recent look and features — APPLIED 8 Dec 2026
 
 Since the source moved into `src/`, a mockup is an **overlay**: `look-v2/` holds the source files
 that are new or changed (same names as in `src/`), plus `NOTES.html` for the notes panel.

@@ -33,7 +33,7 @@ function cockpitHTML(agHtml){const c=cockpitCounts(),worst=c.missed.reduce((m,t)
         <div class="ck-sub"><b>${c.open.length}</b> open &nbsp;·&nbsp; <b class="${c.blocked.length?"bad":""}">${c.blocked.length}</b> blocked &nbsp;·&nbsp; <b class="${c.missed.length?"bad":""}">${c.missed.length}</b> past ETA &nbsp;·&nbsp; ${ns?`next sync <b>${ns.nx.inDays===0?"today":ns.nx.inDays===1?"tomorrow":"in "+ns.nx.inDays+" d"}</b> (${esc(ns.tm.name)})`:"no sync days set"}</div>
         <button class="ck-search" id="ckSearch"><span class="caret"></span>Find a ticket, a person, an update, a hurdle…<kbd>Ctrl K</kbd></button>
         <div class="ck-acts"><button class="primary" id="ckNew">＋ New ticket</button><button id="ckSync">🎙 ${live.length?"Resume sync":"Start a sync"}</button><button id="ckAgenda">Point to raise</button><button id="ckBrief">Boss brief</button><button id="ckScore">Scorecard</button></div></div>
-      <div class="ck-clock"><div class="ck-lbl" style="text-align:right">local · offline · ${state.settings.autosave?"autosave on":"autosave off"}</div><div class="big" id="ckClock"></div></div></div>
+      <div class="ck-clock"><div class="ck-lbl" style="text-align:right">local · offline · ${state.settings.autosave?"autosave on":"autosave off"}</div><div class="big"><canvas id="ckClockM" title="The time — the minutes wipe in as they change"></canvas><small id="ckClock"></small></div></div></div>
     <div class="ck-banners">${state.settings.encryption?"":`<div class="banner" id="encBanner">
       <span>🔓 <b>Not encrypted.</b> This file holds named colleagues, skill ratings and commitment history — worth protecting on a work laptop.</span>
       <button class="primary sm" id="bnEnc">Set master password</button></div>`}
@@ -67,8 +67,12 @@ function mountCockpit(host){const {dot,ring,dotArc,dotRing,label,C,scope,rng,TAU
   const br=q("#bnResume");if(br)br.onclick=()=>openCall("sync",c.live[0].id);
   q("#ckPipeU").onclick=()=>goTickets(OPEN_STATUSES.slice());
   host.querySelectorAll(".ck-ep").forEach(el=>el.onclick=()=>{activeEpicId=el.dataset.e;view="epics";renderApp();});
-  const bc=q("#ckClock");if(bc){const d=new Date();bc.innerHTML=`${p2(d.getHours())}:${p2(d.getMinutes())}<small>:${p2(d.getSeconds())}</small>`;}
+  const bc=q("#ckClock");if(bc){const d=new Date();bc.textContent=":"+p2(d.getSeconds());}
   const mv=motionOn(),today=todayStr();
+  /* the clock: HH:MM in the dot-matrix font; the colon blinks; a new minute wipes in */
+  {const cv=q("#ckClockM");if(cv)scope(cv,(ctx,w,h,t,dt,s)=>{const d=new Date(),hm=p2(d.getHours())+":"+p2(d.getMinutes()),str=mv&&d.getSeconds()%2?hm.replace(":",";"):hm;
+    if(s.cur!==hm){s.from=s.cur||hm;s.cur=hm;s.t0=t;}const cell=h/7,x=w-V2.matrixLayout(hm).cols*cell;
+    if(s.from!==hm&&t-s.t0<900)V2.matrixWipe(ctx,C,s.from,hm,x,0,cell,t-s.t0,C.ink,C["pen-2"]);else V2.matrixText(ctx,C,str,x,0,cell,C.ink);});}
   /* hero: a flow field, one stream colour per status, denser where more tickets sit */
   {const N=mv?520:0,P=[],r=rng(7);
     const ws=(()=>{const k={new:0,progress:0,blocked:0,review:0,done:0};state.tickets.forEach(t=>{if(k[t.myStatus]!=null)k[t.myStatus]++;});

@@ -131,22 +131,25 @@ function renderInsights(){
 
   const det=document.getElementById("detail");
   if(!state.tickets.length){det.innerHTML=nopick("Nothing to chart yet — add some tickets.");return;}
+  /* the page takes the full width; its few controls sit in its header (the side column was mostly empty) */
+  document.getElementById("main").classList.add("wide");
   const d=insightsData(weeks);
   const T=f._table;
   const card=(title,q,body,empty)=>`<div class="dashcard chcard">
     <h3>${esc(title)}</h3><p class="chq">${esc(q)}</p>
     ${body||`<div class="dash-empty">${esc(empty||"Not enough data yet.")}</div>`}</div>`;
   det.innerHTML=`<div class="dash">
-    <div class="dash-head"><h1>Insights</h1><span class="faint">${state.tickets.length} tickets · ${state.people.length} people</span>
-      <span style="flex:1"></span><button class="sm primary" id="inBrief2">👔 Boss brief</button></div>
-
-    <div class="kpirow">
-      <div class="kpi"><b>${d.kpi.open}</b><span>open now</span></div>
-      <div class="kpi ${d.kpi.blocked?"bad":""}"><b>${d.kpi.blocked}</b><span>blocked</span></div>
-      <div class="kpi"><b>${d.kpi.median===null?"—":d.kpi.median}</b><span>median days to close</span></div>
-      <div class="kpi ${d.kpi.onTime!==null&&d.kpi.onTime<60?"warn":""}"><b>${d.kpi.onTime===null?"—":d.kpi.onTime+"%"}</b><span>first ETA met</span></div>
-      ${d.hasIncidents?`<div class="kpi ${d.kpi.failDays?"bad":""}"><b>${d.kpi.failDays}</b><span>days lost to failures</span></div>`:""}
-    </div>
+    <div class="dash-head in-head"><h1>Insights</h1><span class="faint">${state.tickets.length} tickets · ${state.people.length} people</span>
+      <span style="flex:1"></span>
+      <select id="inWeeks2" title="Throughput window">${[8,12,26].map(n=>`<option value="${n}" ${n===weeks?"selected":""}>Last ${n} weeks</option>`).join("")}</select>
+      <label class="in-tbl"><input type="checkbox" id="inTable2" ${f._table?"checked":""}> Tables</label>
+      <button class="sm" id="inReplay" title="These ${weeks} weeks played back">Replay</button>
+      <button class="sm primary" id="inBrief2">👔 Boss brief</button></div>
+    <p class="chq" style="margin:-4px 0 12px">Questions worth asking of the data you've been keeping — each chart answers exactly one. Tick Tables to read the numbers instead.</p>
+    <div class="bro in-bro">${roHTML("Open now",d.kpi.open)}${roHTML("Blocked",d.kpi.blocked,"",d.kpi.blocked?"bad":"")}
+      ${roHTML("Median to close",d.kpi.median===null?"—":d.kpi.median,d.kpi.median===null?"":"d")}
+      ${roHTML("First ETA met",d.kpi.onTime===null?"—":d.kpi.onTime+"%","",d.kpi.onTime!==null&&d.kpi.onTime<60?"warn":"")}
+      ${d.hasIncidents?roHTML("Days lost to failures",d.kpi.failDays,"",d.kpi.failDays?"bad":""):""}</div>
 
     <div class="chgrid">
       ${card("Throughput","How much is each team actually closing per week?",
@@ -234,6 +237,9 @@ function renderInsights(){
       charts lives in <b>Performance → Patterns</b> — both answer different questions and have their own screens.</p>
   </div>`;
   det.querySelector("#inBrief2").onclick=openBossBrief;
+  det.querySelector("#inWeeks2").onchange=e=>{f._weeks=+e.target.value;renderApp();};
+  det.querySelector("#inTable2").onchange=e=>{f._table=e.target.checked;renderApp();};
+  det.querySelector("#inReplay").onclick=()=>openReplay(addDays(-weeks*7+1),todayStr(),"The last "+weeks+" weeks");
   wireChartTips(det);
   /* per-row colour for the load chart — each bar takes its owner's team hue */
   det.querySelectorAll(".chcard").forEach(c=>{

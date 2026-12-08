@@ -1503,6 +1503,162 @@
   .st-row{display:flex;gap:8px;padding:3px 0;font-size:12.5px;line-height:1.4}.st-row i{font-style:normal;width:14px;flex:none}
   .st-row.ok i{color:var(--green,#2a8a4a)}.st-row.no i,.st-row.no{color:var(--red,#c0392b)}
   .st-row small{display:block;color:var(--muted,#777);font-size:11px;word-break:break-word}
+  /* ---------------- Instrument v2, one coherent look, motion (ported from Demand Desk) ---------------- */
+  /* an honest save light: live · unsaved · not set up · fault */
+  .vic{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:0;flex:none}
+  .vic.live{background:var(--good);animation:vbreathe 2.4s ease-in-out infinite}
+  .vic.stale{border:1.5px solid var(--watch)}
+  .vic.nm{border:1px dashed var(--ink-3)}
+  .vic.fault{background:var(--bad);box-shadow:0 0 0 3px color-mix(in srgb,var(--bad) 22%,transparent)}
+  @keyframes vbreathe{50%{opacity:.4}}
+  .logo .mark i{transition:background .1s,opacity .1s}
+  /* Today's clock in the dot-matrix font */
+  .ck-clock .big{display:flex;align-items:flex-end;justify-content:flex-end;gap:4px}
+  .ck-clock .big canvas{display:block;width:172px;height:42px}
+  .ck-clock .big small{margin-bottom:-2px}
+  /* line icons */
+  .icw{display:inline-flex;vertical-align:-.18em;line-height:0}
+  .ic{width:1.12em;height:1.12em;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  /* segmented controls: the underline slides */
+  :root[data-theme="bench"] .seg.has-sgi{position:relative}
+  :root[data-theme="bench"] .seg .sgi{position:absolute;left:0;bottom:0;height:2px;width:0;z-index:1;pointer-events:none;transition:transform .35s cubic-bezier(.2,.8,.2,1),width .35s cubic-bezier(.2,.8,.2,1),background .35s}
+  :root[data-theme="bench"] .seg.has-sgi button.on{box-shadow:none}
+  /* the ETA rail and the calls calendar */
+  .etarail{display:block;width:min(560px,100%);height:58px;margin:4px 0 6px}
+  .ledger .etarail{margin:0 0 8px}
+  .callcal{display:block;width:100%;height:104px;margin:2px 0 10px}
+  .cc-h{font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin:2px 0 4px}
+  /* knobs in Settings */
+  .knobw{display:flex;align-items:center;gap:8px}
+  .knobw .knob{width:104px;height:96px;flex:none;outline:none;border-radius:50%}
+  .knobw .knob:focus-visible{box-shadow:0 0 0 2px var(--accent)}
+  .knobw input{width:64px}
+  /* in-app dialogs and the key sheet */
+  .ask-bg{position:fixed;inset:0;z-index:240;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--paper) 60%,transparent);backdrop-filter:blur(2px)}
+  .ask{animation:bmodin .18s cubic-bezier(.2,.8,.2,1)}
+  .ask .ask-t{white-space:pre-line;font-size:13px;line-height:1.55;color:var(--ink-2);margin:-4px 0 14px}
+  .ask .ask-h{font-size:11px;color:var(--ink-3);margin-top:4px}
+  :root[data-theme="bench"] .ask button.primary.ask-danger{background:var(--bad);border-color:var(--bad);color:#fff}
+  .keys-g{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px}
+  .keys-lb{display:block;font-size:8.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-bottom:6px}
+  .keys-r{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:5px 0;border-bottom:1px dotted var(--rule-strong);font-size:12.5px}
+  .keys-r span:last-child{color:var(--ink-2);text-align:right}
+  .keys-r kbd{font-size:10.5px;padding:1px 6px}
+  /* headers with their form fields folded under Details */
+  .bh-fields{margin:12px 0 14px;padding:10px 12px 2px;border:1px dashed var(--rule-strong);border-radius:3px;background:var(--paper-2)}
+  :root[data-theme="bench"] .bh-btns .sm.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .mt-head{margin:-4px 0 6px;padding:0 0 14px!important;border-bottom:1px solid var(--rule)}
+  .pn-tl .upd.go{cursor:pointer}.pn-tl .upd.go:hover .utxt{text-decoration:underline}
+  .pt-k{font-family:var(--label);font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--pen);margin-right:4px}
+  /* field groups on the ticket's Work tab */
+  .mg{margin:0 0 12px;padding:10px 12px 2px;border:1px solid var(--rule);border-radius:3px}
+  .mg-h{font-size:9px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--ink-3);margin-bottom:8px}
+  .mg-more summary{cursor:pointer;list-style:none}
+  .mg-more summary::-webkit-details-marker{display:none}
+  .mg-more summary::before{content:"▸ ";color:var(--ink-3)}
+  .mg-more[open] summary::before{content:"▾ "}
+  .mg-more:not([open]){padding-bottom:2px}
+  .mg-more summary .faint{text-transform:none;letter-spacing:0;font-weight:400}
+  .mg .grid3{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+  /* Seen before */
+  .sb-list{display:flex;flex-direction:column}
+  .sb-r{display:grid;grid-template-columns:8px minmax(0,1fr);gap:10px;align-items:start;padding:6px 2px;border-top:1px dotted var(--rule-strong);cursor:pointer}
+  .sb-r:first-child{border-top:0}
+  .sb-r:hover{background:var(--paper-2)}
+  .sb-r>i{width:7px;height:7px;border-radius:50%;background:var(--pen);margin-top:5px}
+  .sb-r .t{display:flex;flex-direction:column;gap:1px;font-size:12.5px;color:var(--ink);min-width:0}
+  .sb-why{font-family:var(--mono);font-size:9.5px;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:.02em}
+  .sb-why b{font-weight:600;color:var(--ink-2)}
+  /* Insights header and the readout strip that replaces the tile rows */
+  .in-head select{width:auto;padding:3px 8px;font-size:12px}
+  .in-tbl{display:flex;align-items:center;gap:6px;text-transform:none;font-size:12px;letter-spacing:0;color:var(--muted);margin:0}
+  .in-tbl input{width:auto}
+  .in-bro{margin:0 0 16px}
+  :root[data-theme="bench"] .kpirow{display:flex;flex-wrap:wrap;gap:1px;background:var(--rule);border:1px solid var(--rule);margin:0 0 16px;padding:0}
+  :root[data-theme="bench"] .kpi{flex:1 1 120px;display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:5px;background:var(--paper);border:0;border-radius:0;padding:8px 10px 9px;box-shadow:none}
+  :root[data-theme="bench"] .kpi::before,:root[data-theme="bench"] .kpi::after{display:none}
+  :root[data-theme="bench"] .kpi b{font-family:var(--mono);font-size:15px;font-weight:500;line-height:1.15;color:var(--ink)}
+  :root[data-theme="bench"] .kpi span{font-size:8.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+  :root[data-theme="bench"] .kpi.bad b{color:var(--bad)} :root[data-theme="bench"] .kpi.warn b{color:var(--watch)} :root[data-theme="bench"] .kpi.good b{color:var(--good)}
+  button:active:not(:disabled){transform:scale(.97)}
+  /* ---------------- motion: the Full level, and Replay ---------------- */
+  .mo-dot{position:fixed;left:0;top:0;margin:-4px 0 0 -4px;border-radius:50%;z-index:95;pointer-events:none}
+  .mo-scanv{position:fixed;width:2px;background:var(--ink);z-index:94;pointer-events:none;box-shadow:0 0 14px 2px color-mix(in srgb,var(--ink) 30%,transparent)}
+  .mo-scanh{position:fixed;height:1.5px;background:var(--ink);z-index:94;pointer-events:none;box-shadow:0 0 14px 2px color-mix(in srgb,var(--ink) 30%,transparent)}
+  .mo-rip{position:fixed;inset:0;width:100vw;height:100vh;z-index:93;pointer-events:none}
+  .mo-ping{animation:moping .7s ease-out}
+  @keyframes moping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ink) 55%,transparent)}100%{box-shadow:0 0 0 14px transparent}}
+  .sh-dots i.mo-ping{animation:moping .7s ease-out;border-radius:50%}
+  html.mo-show .ag-row .ag-when.bad{animation:vbreathe 2.4s ease-in-out infinite}
+  .rp-bg{position:fixed;inset:0;z-index:320;background:var(--paper)}
+  .rp-bg canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .rp-bar{position:absolute;right:24px;top:18px;display:flex;align-items:center;gap:8px}
+  .rp-t{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-right:8px}
+  html.nomotion .mo-dot,html.nomotion .mo-rip,html.nomotion .mo-scanv,html.nomotion .mo-scanh{display:none}
+  @media (prefers-reduced-motion:reduce){.vic.live{animation:none}.seg .sgi{transition:none}}
+  /* ================= SIGNAL — Instrument v3 =================
+     The app as a two-channel receiver. Team identity keeps its shape everywhere it's
+     drawn here: Portal a filled dot (and a solid trace), P&C a ring (and a dashed trace). */
+  :root[data-theme="bench"].sg-field #app::before{display:none}
+  #sgField{position:fixed;inset:0;z-index:0;pointer-events:none;width:100vw;height:100vh;display:none}
+  :root[data-theme="bench"].sg-field #sgField{display:block}
+  :root[data-theme="bench"] .logo .mark.sg{display:block;width:20px;height:20px;padding:0;gap:0}
+  .logo .mark.sg canvas{width:20px;height:20px;display:block}
+
+  /* shared: team shape chips, tooltip */
+  .sg-legend i,.sg-chh i,.sg-tip i,.sg-emit i{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none;vertical-align:-1px}
+  .sg-legend i.dot,.sg-chh i.dot,.sg-tip i.dot,.sg-emit i.dot{background:var(--c)}
+  .sg-legend i.ring,.sg-chh i.ring,.sg-tip i.ring,.sg-emit i.ring{border:1.6px solid var(--c);box-sizing:border-box}
+  .sg-tip{position:fixed;z-index:260;pointer-events:none;display:none;max-width:300px;background:var(--paper);border:1px solid var(--rule-strong);border-radius:3px;
+    box-shadow:0 8px 28px rgba(0,0,0,.16);padding:8px 10px;font-size:11.5px;line-height:1.45;color:var(--ink-2)}
+  .sg-tip b{color:var(--ink);font-family:var(--mono);font-weight:600}
+  .sg-tip .r{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11px}.sg-tip .r span{margin-left:auto;color:var(--ink);font-weight:600}
+  .sg-tip ul{margin:5px 0 0;padding:5px 0 0 14px;border-top:1px solid var(--rule)}.sg-tip li{margin:1px 0}
+  :root[data-mode="dark"] .sg-tip{box-shadow:0 8px 30px rgba(0,0,0,.6)}
+
+  /* Today: hero emitters, the deck */
+  .sg-emit{position:absolute;bottom:9px;left:30px;display:flex;align-items:center;gap:6px;font:600 8px var(--label);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);pointer-events:none}
+  .sg-emit span{letter-spacing:.06em;text-transform:none;font-weight:400;font-size:10px}
+  .sg-deck{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:14px;align-items:stretch}
+  .sg-legend{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:11px;color:var(--ink-2);margin:-3px 0 4px}
+  .sg-legend span{display:inline-flex;align-items:center;gap:6px}.sg-legend b{font-family:var(--mono);color:var(--ink)}
+  .sg-legend .faint{margin-left:auto;font-size:10.5px}
+  .sg-scope{width:100%;height:236px;display:block;cursor:crosshair}
+  .sg-strips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .sg-ch{border:1px solid var(--rule);border-radius:3px;padding:8px 8px 6px;cursor:pointer;transition:border-color .2s}
+  .sg-ch:hover{border-color:var(--rule-strong)}
+  .sg-ch canvas{width:100%;height:214px;display:block}
+  .sg-chh{display:flex;align-items:center;gap:6px;font:600 8.5px var(--label);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin-bottom:6px;white-space:nowrap;overflow:hidden}
+  .sg-chh b{color:var(--ink);letter-spacing:.1em;overflow:hidden;text-overflow:ellipsis}
+  .sg-chf{font:600 7.5px var(--label);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);text-align:center;border-top:1px solid var(--rule);padding-top:5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sg-onair{margin-left:auto;font-style:normal;color:var(--bad);border:1px solid currentColor;border-radius:2px;padding:0 4px;letter-spacing:.14em;animation:sgair 1.6s ease-in-out infinite}
+  @media (max-width:1250px){.sg-deck{grid-template-columns:1fr}}
+
+  /* Sync: on air, voice trace, sequencer */
+  .sh-live.sg-air{color:#fff;background:var(--bad);padding:2px 7px 2px 6px;border-radius:2px;letter-spacing:.2em;box-shadow:0 0 0 0 var(--bad);animation:sgairbox 2.4s ease-in-out infinite}
+  .sh-live.sg-air i{background:#fff;width:6px;height:6px}
+  :root[data-mode="dark"] .sh-live.sg-air{box-shadow:0 0 14px -2px var(--bad)}
+  .sg-voice{width:118px;height:20px;display:block;margin-top:1px}
+  .sg-seq{border-bottom:1px solid var(--rule);background:var(--paper);position:relative;z-index:1}
+  .sg-seq canvas{width:100%;height:58px;display:block}
+  @keyframes sgair{50%{opacity:.45}}
+  @keyframes sgairbox{50%{filter:brightness(1.15)}}
+  :root.nomotion .sg-onair,:root.nomotion .sh-live.sg-air{animation:none}
+
+  /* Epics: orbit · Tickets: seismograph */
+  .sg-orbit{width:100%;height:340px;display:block;margin-bottom:6px}
+  .sg-seis-w{margin:8px 0 2px;border:1px solid var(--rule);border-radius:3px;padding:7px 10px 4px}
+  .sg-seis-k{display:flex;gap:10px;align-items:baseline;font-size:10.5px}
+  .sg-seis-k>span:first-child{font:600 8.5px var(--label);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2)}
+  .sg-seis{width:100%;height:92px;display:block}
+
+  /* motion: the tube switching on, static between channels */
+  .sg-crt{position:fixed;inset:0;z-index:400;pointer-events:none;background:var(--paper);display:flex;align-items:center}
+  .sg-crt i{display:block;width:100%;height:2px;background:var(--pen-2);box-shadow:0 0 18px 3px var(--pen-2)}
+  .sg-static{position:fixed;z-index:30;pointer-events:none;overflow:hidden}
+  .sg-static i{position:absolute;display:block;background:var(--ink);opacity:0;mix-blend-mode:difference}
+  :root[data-mode="dark"] .sg-static i{background:var(--pen-2)}
+
 </style>
 </head>
 <body>
@@ -1827,11 +1983,13 @@ function touch(o){o.updatedAt=Date.now();markDirty();}
 function renderSaveState(){const el=document.getElementById("saveState");if(!el)return;
   const lock=state.settings.encryption?" 🔒":"";
   document.title=(dirty?"● ":"")+"Team Desk";
-  if(diskConflict){el.textContent="⚠ File changed on disk";el.className="savestate conflict";
-    el.title="Auto-save is paused so nothing gets overwritten — click to decide";return;}
-  el.title="";
-  if(dirty){el.textContent=(fileHandle?"● Unsaved":"● Not saved")+lock;el.className="savestate dirty";}
-  else{el.textContent=(fileHandle?(lastSaveAuto?"✓ Auto-saved":"✓ Saved"):"")+lock;el.className="savestate saved";}}
+  /* an honest state light: what it is, why, and the fix (live · stale · not set up · fault) */
+  const st=(k,txt,why,cls)=>{el.innerHTML=`<i class="vic ${k}"></i>${esc(txt)}${lock}`;el.className="savestate "+cls;el.title=why;};
+  if(diskConflict){st("fault","File changed on disk","Something else changed your data file, so auto-save is paused and nothing gets overwritten. Click to decide which copy wins.","conflict");return;}
+  if(dirty){if(fileHandle)st("stale","Unsaved",`Changes since the last save${state.settings.autosave?" — auto-save writes them within 30 s":""}. Ctrl+S saves now.`,"dirty");
+    else st("nm","Not saved","No data file chosen yet, so your changes live only in this browser's backup. Fix: Save and pick a file.","dirty");}
+  else if(fileHandle)st("live",lastSaveAuto?"Auto-saved":"Saved",`Everything is in ${fileHandle.name}.`,"saved");
+  else{el.innerHTML="";el.className="savestate saved";el.title="";}}
 function scheduleAutoSave(){clearTimeout(autoSaveTimer);if(!state.settings.autosave||!supportsFS)return;autoSaveTimer=setTimeout(autoSaveNow,30000);autoSaveDue=Date.now()+30000;}
 async function autoSaveNow(){
   if(!state.settings.autosave||!fileHandle||!dirty||diskConflict)return;
@@ -1862,7 +2020,9 @@ function writeFile(opts){
     if(!fileHandle)return false;
     if(!force&&await diskChanged()){flagConflict();return false;}
     const seq=editSeq;
-    const w=await fileHandle.createWritable();await w.write(await serializeData());await w.close();
+    if(typeof markWorking==="function")markWorking(true);
+    try{const w=await fileHandle.createWritable();await w.write(await serializeData());await w.close();}
+    finally{if(typeof markWorking==="function")markWorking(false);}
     await recordFileSig();lastWriteAt=Date.now();if(typeof markSaved==="function")markSaved();
     if(editSeq===seq)dirty=false;
     diskConflict=false;
@@ -2356,10 +2516,10 @@ async function openFile(){if(!supportsFS)return importViaInput();
     fileHandle=h;await recordFileSig();diskConflict=false;dirty=false;setFileLabel(h.name);rememberHandle();resetSelection();
     closeStartupLock();backupLocal();renderApp();toast("Opened "+h.name);
   }catch(e){if(e.name!=="AbortError")toast("Couldn't open: "+e.message,true);}}
-function saveGuardOk(action){
+async function saveGuardOk(action){
   if(pendingEncrypted){toast("Unlock Team Desk first — nothing was saved.",true);return false;}
   if(!isValidState(state)){toast("Save blocked — data looks corrupted; your file was NOT overwritten.",true);return false;}
-  if(hadContent&&contentCount()===0){return confirm("⚠ You're about to "+action+" an EMPTY dataset — every ticket, person, epic and sync record is currently empty.\n\nThis is unusual and may be a mistake. Continue anyway?");}
+  if(hadContent&&contentCount()===0){return askOk("You're about to "+action+" an empty dataset — every ticket, person, epic and sync record is empty right now. That's unusual, and may be a mistake.",{title:"Save an empty file?",ok:"Save anyway",danger:true});}
   return true;
 }
 async function saveFile(){
@@ -2368,7 +2528,7 @@ async function saveFile(){
 }
 async function saveFileInner(){
   if(!supportsFS)return exportDownload();
-  if(!saveGuardOk("save"))return;
+  if(!await saveGuardOk("save"))return;
   try{
     /* Ctrl+S with a remembered file reconnects to it — it used to open Save As,
        which invites saving a second copy somewhere else by accident */
@@ -2379,7 +2539,7 @@ async function saveFileInner(){
     lastSaveAuto=false;setFileLabel(fileHandle.name);rememberHandle();renderSaveState();maybeSnapshot();toast("Saved → "+fileHandle.name+(isEncrypted()?" 🔒":""));
   }catch(e){if(e.name!=="AbortError")toast("Save failed: "+e.message,true);}}
 function setFileLabel(n){const el=document.getElementById("fileLabel");if(el)el.textContent=n?("— "+n):"";}
-async function exportDownload(){if(!saveGuardOk("download"))return;
+async function exportDownload(){if(!await saveGuardOk("download"))return;
   const b=new Blob([await serializeData()],{type:"application/json"});const a=document.createElement("a");
   a.href=URL.createObjectURL(b);a.download="team-desk-data.json";a.click();URL.revokeObjectURL(a.href);
   /* a downloaded COPY is not a save when there's a connected file — clearing dirty
@@ -3403,11 +3563,8 @@ function renderTicketDetail(){
   det.querySelectorAll("#tk-seg [data-s]").forEach(b=>b.onclick=()=>setTicketStatusBench(t,b.dataset.s,b));
   det.querySelectorAll("[data-goep]").forEach(a=>a.onclick=()=>{activeEpicId=a.dataset.goep;view="epics";renderApp();});
   det.querySelector("#tkTitle").onclick=e=>editInline(e.target,t.title,v=>{t.title=v;touch(t);renderApp();});
-  det.querySelector("#tkDel").onclick=()=>{
-    if(!confirm("Delete "+(t.ticketId||"this ticket")+" and everything on it?"))return;
-    state.tickets=state.tickets.filter(x=>x.id!==t.id);
-    purgeDeadLinks(state);
-    activeId=null;markDirty();renderApp();toast("Deleted");};
+  det.querySelector("#tkDel").onclick=()=>deleteWithUndo("Deleted "+(t.ticketId||"the ticket"),()=>{
+    state.tickets=state.tickets.filter(x=>x.id!==t.id);activeId=null;});
   det.querySelector("#tkDup").onclick=()=>duplicateTicket(t);
   const body=det.querySelector("#tkBody");
   if(activeTab==="work")tabWork(body,t);
@@ -3450,9 +3607,7 @@ function renderGateStrip(host,t,onChange){
           title="${st.done?"passed "+fmtDate(st.doneOn)+" — click to undo":"click when passed"}">
           ${st.done?"✓ ":""}${esc(st.text)}${st.done&&st.doneOn?` <span class="gs-on">${fmtDate(st.doneOn).slice(0,5)}</span>`:""}</span>`).join("")}
     </div></div>`;
-  host.querySelector("#gate-del").onclick=()=>{
-    if(!confirm("Detach the gate checklist from this ticket? Its history goes with it."))return;
-    t.gates=null;touch(t);onChange();};
+  host.querySelector("#gate-del").onclick=()=>deleteWithUndo("Gate checklist detached",()=>{t.gates=null;t.updatedAt=Date.now();});
   host.querySelectorAll("[data-gs]").forEach(el=>el.onclick=()=>{
     const st=t.gates.steps.find(x=>x.id===el.dataset.gs);
     st.done=!st.done;st.doneOn=st.done?todayStr():"";
@@ -3471,33 +3626,34 @@ function tabWork(body,t){
         ${xt.length?`${xt.length} of them sit${xt.length===1?"s":""} with <b>another team</b> — that's a handoff worth chasing directly.`:""}
         <div class="db-links">${ob.map(b=>`<span class="depchip ${b.team!==t.team?"cross":""}" data-depgo="${esc(b.id)}">${esc(b.ticketId||"ticket")} · ${esc(teamOf(b.team).name)}${slipCount(b)?" · "+slipCount(b)+"× slipped":""}</span>`).join("")}</div></div></div>`;})()}
     <div id="w-look"></div>
+    <div id="w-seen"></div>
     ${patternForTicket(t.id)?`<div class="lookwrap">
       <div class="lk-h">⟲ Part of a known pattern</div>
       <div class="lookrow" id="w-gopat"><div class="lr-top"><span class="patbadge">PATTERN</span>
         <span class="lr-t">${esc(patternForTicket(t.id).title)}</span>
         <span class="seenbadge">seen ${patternForTicket(t.id).ticketIds.length}×</span></div>
         <div class="lr-why">click to open the write-up</div></div></div>`:""}
-    <div class="grid3">
-      <div class="field"><label>My status</label><select id="w-my">${Object.entries(MY_STATUS).map(([k,v])=>`<option value="${k}" ${t.myStatus===k?"selected":""}>${v.label}</option>`).join("")}</select></div>
+    <div class="mg"><div class="mg-h">What</div><div class="grid3">
       <div class="field"><label>Their status (JIRA / SNOW)</label><input id="w-their" value="${esc(t.theirStatus)}" list="dl-their" placeholder="In Progress"><datalist id="dl-their">${theirStatusOptions()}</datalist></div>
       <div class="field"><label>Priority</label><select id="w-prio">${PRIORITIES.map(p=>`<option ${t.priority===p?"selected":""}>${p}</option>`).join("")}</select></div>
-    </div>
-    <div id="w-gates"></div>
-    <div class="grid3">
-      <div class="field"><label>Raised</label><input type="date" id="w-raised" value="${esc(t.raisedDate)}"></div>
-      <div class="field"><label>Due</label><input type="date" id="w-due" value="${esc(t.dueDate)}"></div>
-      <div class="field"><label>Closed</label><input type="date" id="w-closed" value="${esc(t.closedDate)}"></div>
-    </div>
-    <div class="field"><label>Evidence of completion ${t.myStatus==="done"&&!t.evidence?`<span style="color:var(--amber);text-transform:none">— closed without evidence; a transport number or test result makes this checkable later</span>`:""}</label>
-      <input id="w-evid" class="${t.myStatus==="done"&&!t.evidence?"evid-missing":""}" value="${esc(t.evidence)}" placeholder="e.g. H03K900812 → H02 21.06 · tested by Priya · screenshot dd-20260721.png">
-      ${linkChips(t.evidence)}</div>
-    <div class="grid3">
       <div class="field"><label>Team</label><select id="w-team">${state.settings.teams.map(x=>`<option value="${esc(x.id)}" ${t.team===x.id?"selected":""}>${esc(x.name)}</option>`).join("")}</select></div>
       <div class="field"><label>Epic</label><select id="w-epic"><option value="">— none —</option>
         ${state.epics.map(x=>`<option value="${esc(x.id)}" ${t.epicId===x.id?"selected":""}>${esc(x.name)}</option>`).join("")}</select></div>
-      <div class="field"><label>Estimated hours</label><input id="w-est" value="${esc(t.estHours)}" placeholder="8"></div>
-      <div class="field"><label>Actual hours</label><input id="w-act" value="${esc(t.actHours)}" placeholder="14"></div>
-    </div>
+    </div></div>
+    <div id="w-gates"></div>
+    <div class="mg"><div class="mg-h">When</div><div class="grid3">
+      <div class="field"><label>Raised</label><input type="date" id="w-raised" value="${esc(t.raisedDate)}"></div>
+      <div class="field"><label>Due</label><input type="date" id="w-due" value="${esc(t.dueDate)}"></div>
+      <div class="field"><label>Closed</label><input type="date" id="w-closed" value="${esc(t.closedDate)}"></div>
+    </div></div>
+    ${(()=>{const ev=t.myStatus==="done"||t.evidence,hrs=t.estHours||t.actHours;
+      const evHTML=`<div class="field"><label>Evidence of completion ${t.myStatus==="done"&&!t.evidence?`<span style="color:var(--amber);text-transform:none">— closed without evidence; a transport number or test result makes this checkable later</span>`:""}</label>
+      <input id="w-evid" class="${t.myStatus==="done"&&!t.evidence?"evid-missing":""}" value="${esc(t.evidence)}" placeholder="e.g. H03K900812 → H02 21.06 · tested by Priya · screenshot dd-20260721.png">
+      ${linkChips(t.evidence)}</div>`,hrsHTML=`<div class="grid3"><div class="field"><label>Estimated hours</label><input id="w-est" value="${esc(t.estHours)}" placeholder="8"></div>
+      <div class="field"><label>Actual hours</label><input id="w-act" value="${esc(t.actHours)}" placeholder="14"></div></div>`;
+      /* furniture only once it's used: evidence once the ticket is done (or has some), hours once there are any */
+      return (ev||hrs?`<div class="mg"><div class="mg-h">Delivery</div>${ev?evHTML:""}${hrs?hrsHTML:""}</div>`:"")+
+        (!ev||!hrs?`<details class="mg mg-more"><summary class="mg-h">More <span class="faint">${[!ev?"evidence":"",!hrs?"estimated & actual hours":""].filter(Boolean).join(" · ")}</span></summary>${!ev?evHTML:""}${!hrs?hrsHTML:""}</details>`:"");})()}
 
     <div class="ledger">
       <div class="lh"><b style="color:var(--txt);font-size:12.5px">📌 Commitment ledger</b>
@@ -3505,8 +3661,9 @@ function tabWork(body,t){
         ${promiseMissed(t)?`<span class="warnchip bad">latest ETA missed</span>`:""}
         <span style="margin-left:auto"></span>
         <button class="sm" id="w-addp">＋ Log an ETA</button></div>
+      ${etaRailHTML(t,"w-rail")}
       ${t.promises.length?`
-        ${t.promises.length>1?`<div class="slipline" style="margin-bottom:8px">${promisesInOrder(t).map((p,i)=>`${i?'<span class="arw">→</span>':""}<span>${p.eta?fmtDate(p.eta):"?"}</span>`).join("")}</div>`:""}
+        ${t.promises.length>1&&!etaRailHTML(t,"x")?`<div class="slipline" style="margin-bottom:8px">${promisesInOrder(t).map((p,i)=>`${i?'<span class="arw">→</span>':""}<span>${p.eta?fmtDate(p.eta):"?"}</span>`).join("")}</div>`:""}
         ${promisesInOrder(t).map((p,i)=>`<div class="promise ${i===t.promises.length-1?"latest":""} ${p.eta&&daysUntil(p.eta)<0&&t.myStatus!=="done"?"missed":""}" data-pid="${p.id}">
           <span class="pe">${p.eta?fmtDate(p.eta):"—"}</span>
           <span class="pg">told ${fmtDate(p.givenOn)}</span>
@@ -3572,6 +3729,7 @@ function tabWork(body,t){
         ${a.status==="pending"?`<button class="sm go" data-wapok="${a.id}">Approve</button>`:""}</div>`).join(""):""}`:""}`;
 
   const on=(sel,ev,fn)=>{const el=body.querySelector(sel);if(el)el[ev]=fn;};
+  mountEtaRail(body,t,"w-rail");drawTicketSeen(body.querySelector("#w-seen"),t);
   /* only worth surfacing while it's still unsolved and not already filed under a pattern */
   if(!t.resolution&&!patternForTicket(t.id)){
     renderLookalikes(body.querySelector("#w-look"),
@@ -3615,8 +3773,9 @@ function tabWork(body,t){
   body.querySelectorAll("[data-subow]").forEach(i=>i.onchange=e=>{
     t.subtasks.find(y=>y.id===i.dataset.subow).owner=e.target.value;touch(t);});
   body.querySelectorAll("[data-subnote]").forEach(b=>b.onclick=()=>{
-    const x=t.subtasks.find(y=>y.id===b.dataset.subnote);const v=prompt("Note / findings for this step:",x.note||"");
-    if(v===null)return;x.note=v;touch(t);renderTicketDetail();});
+    const x=t.subtasks.find(y=>y.id===b.dataset.subnote);
+    askText("Note on this step",{label:x.title||"",value:x.note||"",type:"textarea",placeholder:"What was found, what's left…"}).then(v=>{
+      if(v===null)return;x.note=v;touch(t);renderTicketDetail();});});
   body.querySelectorAll("[data-subnx]").forEach(el=>el.onclick=()=>{
     const x=t.subtasks.find(y=>y.id===el.dataset.subnx);editInline(el,x.note,v=>{x.note=v;touch(t);renderApp();},true);});
   body.querySelectorAll("[data-subdel]").forEach(b=>b.onclick=()=>{
@@ -3829,8 +3988,7 @@ function tabResolution(body,t){
   const on=(s,f)=>{body.querySelector(s).onchange=e=>{f(e.target.value);touch(t);};};
   on("#r-sym",v=>r.symptom=v);on("#r-cause",v=>r.cause=v);on("#r-steps",v=>r.steps=v);
   on("#r-time",v=>r.timeTaken=v);on("#r-notes",v=>r.notes=v);
-  body.querySelector("#r-del").onclick=()=>{if(!confirm("Discard this resolution record?"))return;
-    t.resolution=null;touch(t);renderTicketDetail();};
+  body.querySelector("#r-del").onclick=()=>deleteWithUndo("Resolution discarded",()=>{t.resolution=null;t.updatedAt=Date.now();});
   const pb=body.querySelector("#r-promote");
   if(pb)pb.onclick=()=>openPatternModal(t);
   const rg=body.querySelector("#r-gopat");
@@ -4363,6 +4521,8 @@ function agendaItems(){
     out.push({k:"note",ord:age>=MENTION_CHASE_DAYS?1:4,d:-age,pen:"var(--watch)",when:age+" d",late:age>=MENTION_CHASE_DAYS,
       text:m.title||"(unnamed incident)",sub:"incident note · "+teamOf(m.team).name+" · no close-out yet",btn:"Open",
       go:()=>{activeMentionId=m.id;knowledgeTab="mentions";view="knowledge";renderApp();}});});
+  {const yr=readableCopyDue();if(yr)out.push({k:"copy",ord:3,d:0,pen:"var(--ink-3)",when:"once a year",text:"A readable copy of "+yr,
+    sub:"everything as plain Markdown files, readable without the app",btn:"Make it",go:()=>openReadableCopy()});}
   return out.sort((a,b)=>a.ord-b.ord||(a.d||0)-(b.d||0)||(b.mine?1:0)-(a.mine?1:0));
 }
 function agendaBlockHTML(items){
@@ -4381,6 +4541,8 @@ function wireAgenda(host,items){
 /* ---- keys during a call ---- */
 document.addEventListener("keydown",e=>{
   if(view!=="sync"||activeMeetingId||screenLocked||pendingEncrypted)return;
+  if(typeof goPending!=="undefined"&&goPending&&Date.now()-goPending<1500)return;
+  if(e.key.toLowerCase()==="g"&&!e.ctrlKey&&!e.altKey&&!/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;
   const s=activeSync();if(!s)return;
   if(document.getElementById("modalRoot").firstElementChild)return;
   const tg=e.target,typing=/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName)||tg.isContentEditable;
@@ -4508,9 +4670,8 @@ function renderSync(){
     if(!owner)return;
     const a=owner.actions.find(x=>x.id===aid);
     /* capture the outcome while it is being said, not later */
-    const res=prompt("Closing this out. What was the outcome?",a.resolution||"");
-    if(res===null)return;
-    a.done=true;a.resolution=res;touch(owner);renderSync();toast("Closed ✓");});
+    askText("Closing this out",{label:"What was the outcome?",value:a.resolution||"",type:"textarea",ok:"Close it out"}).then(res=>{
+      if(res===null)return;a.done=true;a.resolution=res;touch(owner);renderSync();toast("Closed ✓");});});
   wrap.querySelectorAll("[data-carry]").forEach(r=>r.onclick=()=>{syncSelect(null);
     setTimeout(()=>{const el=document.getElementById("act-"+r.dataset.carry);if(el)el.scrollIntoView({block:"center"});},30);});
 
@@ -4554,6 +4715,7 @@ function renderCapture(host,s,t){
       <button class="sm" id="cap-open" title="Open the full ticket">Full ticket ↗</button>
     </div>
     ${etaLedgerHTML(t)}
+    ${etaRailHTML(t,"cap-rail")}
     ${lastUp?`<div class="lastsaid"><div class="ls-h">Last time they said · ${fmtTs(lastUp.ts)}</div>${linkify(lastUp.text)}</div>`:""}
     ${oh.length?`<div class="caph">${oh.map(h=>`<div class="caph-row">
         <span class="kindtag">${esc(HURDLE_KINDS[h.kind].label)}</span>
@@ -4592,6 +4754,7 @@ function renderCapture(host,s,t){
     <p class="faint" style="font-size:11.5px;margin-top:12px">Marking covered writes your note and any new ETA to the ticket, then moves to the next one. Moving between tickets never marks anything covered.</p>`;
 
   const q=x=>host.querySelector(x);
+  mountEtaRail(host,t,"cap-rail");
   renderGateStrip(q("#cap-gates"),t,()=>{draftSave();renderSync();});
   const said=q("#cap-said");
   if(!syncKeyNav)said.focus();
@@ -4880,9 +5043,7 @@ function renderRollcallCapture(host,s){
   q("#rc-note").onchange=e=>{r.note=e.target.value;mark();};
   q("#rc-save").onclick=()=>{r.recorded=!r.recorded;touch(r);refresh();
     toast(r.recorded?"Roll-call recorded ✓":"Un-recorded — it won't appear in the trend");};
-  q("#rc-del").onclick=()=>{
-    if(!confirm("Discard this roll-call? The numbers for this call are lost."))return;
-    state.rollcalls=state.rollcalls.filter(x=>x.id!==r.id);markDirty();syncSelect(null);};
+  q("#rc-del").onclick=()=>{syncSelectReset();deleteWithUndo("Roll-call discarded",()=>{state.rollcalls=state.rollcalls.filter(x=>x.id!==r.id);});};
   wireRollLines(host,r);
 }
 function openRollStatusModal(team,laneKey,after){
@@ -4963,6 +5124,7 @@ function mentionFormHtml(m){
         <label style="display:flex;align-items:center;gap:8px;text-transform:none;font-size:12.5px;letter-spacing:0;color:var(--muted);margin-top:6px">
           <input type="checkbox" id="mn-rec" style="width:auto" ${m.recurring?"checked":""}> This keeps happening — surface it to the boss brief</label></div>
     </div>
+    <div id="mn-seen"></div>
     ${sim.length?`<div class="lookwrap"><div class="lk-h">⟲ Similar to ${sim.length} earlier note${sim.length===1?"":"s"}</div>
       ${sim.map(x=>`<div class="lookrow" data-mnsim="${esc(x.m.id)}">
         <div class="lr-top"><span class="lr-t">${esc(x.m.title||"(unnamed)")}</span>
@@ -4979,6 +5141,7 @@ function mentionFormHtml(m){
 }
 function wireMentionForm(host,m,rerender){
   const q=x=>host.querySelector(x);
+  drawMentionSeen(q("#mn-seen"),m);
   const on=(sel,f,re)=>{const el=q(sel);if(el)el.onchange=e=>{f(e.target.value);touch(m);if(re)rerender();};};
   on("#mn-title",v=>m.title=v.trim());
   on("#mn-area",v=>m.area=v.trim());
@@ -5006,8 +5169,7 @@ function wireMentionForm(host,m,rerender){
   const gi=q("#mn-goinc");
   if(gi)gi.onclick=()=>{activeIncidentId=m.incidentId;perfView="log";view="perf";renderApp();};
   q("#mn-del").onclick=()=>{
-    if(!confirm("Delete this incident note?"))return;
-    state.mentions=state.mentions.filter(x=>x.id!==m.id);markDirty();rerender(true);};
+    deleteWithUndo("Incident note deleted",()=>{state.mentions=state.mentions.filter(x=>x.id!==m.id);});};
 }
 function renderMentionCapture(host,s,m){
   if(!m){syncSelect(null);return;}
@@ -5069,9 +5231,7 @@ function renderSyncNotes(host,s){
   host.querySelector("#sn-addact").onclick=()=>{s.actions.push(normAction({owner:"Me",fromSyncId:s.id}));touch(s);renderSync();};
   host.querySelector("#sn-adddec").onclick=()=>openDecisionModal({syncId:s.id});
   host.querySelector("#sn-del").onclick=()=>{
-    if(!confirm("Delete this sync record? Updates already written onto tickets stay."))return;
-    state.syncs=state.syncs.filter(x=>x.id!==s.id);purgeDeadLinks(state);
-    activeSyncId=null;syncSelectReset();markDirty();renderSync();};
+    deleteWithUndo("Sync record deleted — what's on the tickets stays",()=>{state.syncs=state.syncs.filter(x=>x.id!==s.id);activeSyncId=null;syncSelectReset();});};
   const c=host.querySelector("#sn-close");if(c)c.onclick=()=>closeSync(s);
   const r=host.querySelector("#sn-reopen");if(r)r.onclick=()=>{s.closed=false;touch(s);renderSync();};
   host.querySelectorAll("[data-pby]").forEach(i=>i.onchange=e=>{
@@ -5112,7 +5272,7 @@ function wireActionRows(host){
     toast(a.carry?"Will carry into every sync":"Muted from the sync queue");
     if(view==="sync")renderSync();else renderApp();});
   host.querySelectorAll("[data-ares]").forEach(b=>b.onclick=()=>{const{s,a}=find(b);
-    const v=prompt("Record the answer / outcome:",a.resolution||"");if(v===null)return;a.resolution=v;touch(s);renderSync();});
+    askText("The answer / outcome",{value:a.resolution||"",type:"textarea",label:a.text||""}).then(v=>{if(v===null)return;a.resolution=v;touch(s);renderSync();});});
   host.querySelectorAll("[data-aresx]").forEach(el=>el.onclick=()=>{const{s,a}=find(el);
     editInline(el,a.resolution,v=>{a.resolution=v;touch(s);renderSync();},true);});
   host.querySelectorAll("[data-adel2]").forEach(b=>b.onclick=()=>{const{s,a}=find(b);
@@ -5168,13 +5328,14 @@ function renderSyncPicker(wrap){
     .sort((a,b)=>a.date<b.date?1:-1).slice(0,18);
   wrap.innerHTML=`<div class="capture" style="width:100%">
     <div class="dash-head"><h1>Calls</h1><span class="faint">syncs &amp; meetings</span>
-      <span style="flex:1"></span><button class="primary" id="sp-newmeeting">＋ Log a meeting</button></div>
+      <span style="flex:1"></span><button id="sp-replay" title="The last 12 weeks played back">Replay 12 weeks</button><button class="primary" id="sp-newmeeting">＋ Log a meeting</button></div>
     <p class="muted" style="max-width:640px;line-height:1.7"><b>Syncs</b> are the structured status calls — start one and Team Desk builds the ask-about list.
       <b>Meetings</b> are everything else: effort/governance talks, epic reviews, 1:1s — logged with points, actions and decisions that flow into Today and the Boss Brief.</p>
     <div class="dash-grid" style="margin-top:20px">
       ${state.settings.teams.map(tm=>{const q=queueFor(tm.id);const nx=nextSyncFor(tm.id);const live=state.syncs.find(s=>!s.closed&&s.team===tm.id);
         return `<div class="dashcard"><h3>${esc(tm.name)}<span class="cnt">${q.length} open</span></h3>
           <p class="faint" style="font-size:12px;margin:0 0 10px">${esc(tm.note||"")}${nx?" · next "+esc(nx.dow)+" ("+fmtDate(nx.date)+")":""}</p>
+          <div class="cc-h">Calls in 26 weeks</div>${callsCalHTML(tm.id)}
           ${q.slice(0,4).map(x=>`<div class="dashitem"><span class="di-main">${esc(ticketLabel(x.t))}</span>
             <span class="di-sub">${x.rs.length?esc(x.rs[0].txt):""}</span></div>`).join("")||`<div class="dash-empty">Nothing open.</div>`}
           ${(()=>{const ag=agendaFor(tm.id);return ag.length?`<div style="margin-top:9px">
@@ -5192,6 +5353,8 @@ function renderSyncPicker(wrap){
         <span class="cc-sub">${fmtDate(c.date)} · ${esc(c.sub)}</span></div>`).join("")}`:""}
   </div>`;
   wrap.querySelectorAll("[data-start]").forEach(b=>b.onclick=()=>startSync(b.dataset.start));
+  mountCallCals(wrap);
+  {const rp=wrap.querySelector("#sp-replay");if(rp)rp.onclick=()=>openReplay(addDays(-83),todayStr(),"The last 12 weeks");}
   wrap.querySelectorAll("[data-agadd]").forEach(b=>b.onclick=()=>openAgendaModal(b.dataset.agadd));
   wrap.querySelectorAll("[data-open]").forEach(d=>d.onclick=()=>openCall("sync",d.dataset.open));
   const nm=wrap.querySelector("#sp-newmeeting");if(nm)nm.onclick=()=>openMeetingModal();
@@ -5219,22 +5382,26 @@ function openMeetingModal(pre){
     openCall("meeting",m.id);};
   root.querySelector("#mm-title").focus();
 }
+let mtDetails=false;
 function renderMeetingDetail(wrap){
   const m=activeMeeting();
   if(!m){activeMeetingId=null;renderSync();return;}
   const decs=state.decisions.filter(x=>x.meetingId===m.id).sort((a,b)=>a.date<b.date?1:-1);
   const ep=m.epicId?epicById(m.epicId):null;
+  const mOpen=m.actions.filter(a=>!a.done).length;
   wrap.innerHTML=`<div class="capture" style="width:100%">
-    <div class="capture-head">
-      <div style="flex:1;min-width:0">
-        <div class="dh-id"><span class="mkind">${MEETING_KINDS[m.kind].icon} ${esc(MEETING_KINDS[m.kind].label)}</span>
-          <span class="faint" style="font-weight:400">${fmtDate(m.date)}</span>
-          ${m.team?teamPill(m.team):""}${ep?`<span class="chip" data-mgoep="1" style="padding:1px 8px;font-size:11px">◆ ${esc(ep.name)}</span>`:""}</div>
-        <h2 id="mt-title" style="cursor:text">${esc(m.title||"(untitled meeting)")}</h2></div>
-      <button class="sm" id="mt-back">← Calls</button>
-      <button class="ghost" id="mt-del" title="Delete this meeting">🗑</button>
+    <div class="detail-head bhead mt-head" style="--pen:var(--pen-4)">
+      <div class="bh-top"><div class="bh-l">
+        <div class="bh-no"><span>${esc(MEETING_KINDS[m.kind].label)} · ${fmtDate(m.date)}</span>${m.team?teamPill(m.team):""}${ep?`<a data-mgoep="1" title="Open the epic">◆ ${esc(ep.code||ep.name)}</a>`:""}</div>
+        <h1 id="mt-title" style="cursor:text">${esc(m.title||"(untitled meeting)")}</h1>
+        <div class="bh-sub">${m.attendees?esc(m.attendees):"no attendees noted"}${m.personIds.length?" · "+esc(m.personIds.map(personName).join(", ")):""}</div></div>
+        <div class="bh-acts"><div class="bh-btns"><button class="sm ${mtDetails||!m.title?"on":""}" id="mt-det" title="Kind, date, team, epic, attendees">Details</button>
+          <button class="sm" id="mt-back">← Calls</button><button class="ghost danger" id="mt-del">Delete</button></div></div></div>
+      <div class="bro">${roHTML("Points",m.points.length)}${roHTML("Actions open",mOpen,"",mOpen?"warn":"")}${roHTML("Done",m.actions.length-mOpen,"","")}
+        ${roHTML("Decisions",decs.length)}${roHTML("Tickets",m.ticketIds.length)}${roHTML("People",m.personIds.length)}</div>
     </div>
-    <div class="grid3" style="margin-top:12px">
+    <div class="bh-fields ${mtDetails||!m.title?"":"hide"}" id="mt-fields">
+    <div class="grid3">
       <div class="field"><label>Kind</label><select id="mt-kind">${Object.entries(MEETING_KINDS).map(([k,v])=>`<option value="${k}" ${m.kind===k?"selected":""}>${v.icon} ${v.label}</option>`).join("")}</select></div>
       <div class="field"><label>Date</label><input type="date" id="mt-date" value="${esc(m.date)}"></div>
       <div class="field"><label>Team (optional)</label><select id="mt-team"><option value="">— none —</option>${state.settings.teams.map(t=>`<option value="${esc(t.id)}" ${m.team===t.id?"selected":""}>${esc(t.name)}</option>`).join("")}</select></div>
@@ -5242,7 +5409,7 @@ function renderMeetingDetail(wrap){
     <div class="grid2">
       <div class="field"><label>About an epic (optional)</label><select id="mt-epic"><option value="">— none —</option>${state.epics.map(e=>`<option value="${esc(e.id)}" ${m.epicId===e.id?"selected":""}>${esc(e.name)}</option>`).join("")}</select></div>
       <div class="field"><label>Attendees</label><input id="mt-att" value="${esc(m.attendees)}" placeholder="e.g. Portal lead, me"></div>
-    </div>
+    </div></div>
     <div class="field"><label>People involved</label>
       <div class="chiprow">
         ${m.personIds.map(id=>`<span class="chip" data-mpdel="${esc(id)}">${esc(personName(id))} <span class="x">✕</span></span>`).join("")}
@@ -5271,9 +5438,8 @@ function renderMeetingDetail(wrap){
   </div>`;
   const q=s=>wrap.querySelector(s);
   q("#mt-back").onclick=()=>{activeMeetingId=null;renderSync();};
-  q("#mt-del").onclick=()=>{if(!confirm("Delete this meeting and its action points?\n\nDecisions made in it stay in the decision log — a decision outlives the call it was made in."))return;
-    state.meetings=state.meetings.filter(x=>x.id!==m.id);purgeDeadLinks(state);
-    activeMeetingId=null;markDirty();renderSync();};
+  q("#mt-det").onclick=()=>{mtDetails=!mtDetails;q("#mt-fields").classList.toggle("hide",!mtDetails);q("#mt-det").classList.toggle("on",mtDetails);};
+  q("#mt-del").onclick=()=>deleteWithUndo("Meeting deleted — its decisions stay in the log",()=>{state.meetings=state.meetings.filter(x=>x.id!==m.id);activeMeetingId=null;});
   q("#mt-title").onclick=e=>editInline(e.target,m.title,v=>{m.title=v;touch(m);renderSync();});
   q("#mt-kind").onchange=e=>{m.kind=e.target.value;touch(m);renderSync();};
   q("#mt-date").onchange=e=>{m.date=e.target.value;touch(m);renderSync();};
@@ -5323,8 +5489,8 @@ function renderPeopleSidebar(){
         </div>`;}).join(""):`<div class="empty">No people yet.<br><br>They're added automatically when you name someone on a ticket.</div>`}
     </div>`;
   side.querySelector("#pNew").onclick=()=>{
-    const n=prompt("Name?");if(!n)return;
-    const id=personIdByName(n,f._team||"portal");activePersonId=id;peopleMatrix=false;renderApp();};
+    askText("Add a person",{label:"Name",placeholder:"First and last name",check:v=>v.trim()?"":"A name, please"}).then(n=>{if(!n)return;
+      const id=personIdByName(n.trim(),f._team||"portal");activePersonId=id;peopleMatrix=false;renderApp();});};
   side.querySelector("#pfTeam").onchange=e=>{f._team=e.target.value;renderPeopleSidebar();};
   side.querySelectorAll(".pcard").forEach(c=>c.onclick=()=>{activePersonId=c.dataset.pid;peopleMatrix=false;renderApp();});
   const mb=side.querySelector("#pMatrix");if(mb)mb.onclick=()=>{peopleMatrix=true;renderApp();};
@@ -5394,6 +5560,25 @@ function drawPairPanel(){
   host.querySelectorAll("[data-goperson]").forEach(r=>r.onclick=()=>{
     activePersonId=r.dataset.goperson;peopleMatrix=false;renderApp();});
 }
+/* the person at a glance: their tickets' ETAs kept, slips, open hurdles, the last 1:1, rating freshness */
+let pnDetails=false;
+function personReadouts(p,ts){let given=0,broken=0,slips=0,hurdles=0;
+  ts.forEach(t=>{const n=promisesInOrder(t).filter(x=>x.eta).length;given+=n;broken+=Math.min(n,brokenETAs(t));slips+=slipCount(t);if(isOpen(t))hurdles+=openHurdles(t).length;});
+  const one=meetingsForPerson(p.id).filter(m=>m.kind==="oneonone").map(m=>m.date).sort().pop()||"";
+  return {open:ts.filter(isOpen).length,given,kept:given?Math.round(100*(given-broken)/given):null,slips,hurdles,oneOne:one,
+    stale:p.skills.filter(ratingStale).length,concern:p.observations.filter(o=>o.kind==="concern").length};}
+/* one timeline: what you noted about them, 1:1s, ratings, and the slips and closes on their tickets */
+function personTimelineHTML(p,ts){const ev=[];
+  p.observations.forEach(o=>ev.push({d:o.date,pen:OBS_KINDS[o.kind].color,k:OBS_KINDS[o.kind].label,tx:o.text}));
+  meetingsForPerson(p.id).forEach(m=>ev.push({d:m.date,pen:"var(--pen-4)",k:MEETING_KINDS[m.kind].label,tx:m.title||"(untitled meeting)",go:"m:"+m.id}));
+  p.skills.forEach(s=>s.history.forEach((h,i)=>ev.push({d:h.on,pen:"var(--pen-5)",k:"Rating",tx:s.skill+" "+(i?s.history[i-1].rating+" → ":"")+h.rating+"/10"})));
+  ts.forEach(t=>{promisesInOrder(t).forEach((x,i,a)=>{if(i&&x.eta&&a[i-1].eta&&x.eta>a[i-1].eta)ev.push({d:x.givenOn,pen:"var(--bad)",k:"Slip",tx:(t.ticketId||t.title)+" → "+fmtDate(x.eta),go:"t:"+t.id});});
+    if(isClosed(t))ev.push({d:t.closedDate,pen:"var(--good)",k:"Closed",tx:ticketLabel(t),go:"t:"+t.id});});
+  if(!ev.length)return "";
+  ev.sort((a,b)=>a.d<b.d?1:-1);let lastM="";
+  return `<div class="sec-title"><h3>Timeline</h3><div class="ln"></div><span class="faint" style="font-size:11px">notes, 1:1s, ratings, slips and closes — newest first</span></div>
+    <div class="btl pn-tl">${ev.slice(0,30).map(e=>{const m=String(e.d||"").slice(0,7),h=m!==lastM?`<div class="btl-mo">${esc(m?monthLabel(m):"undated")}</div>`:"";lastM=m;
+      return h+`<div class="upd ${e.go?"go":""}" style="--pen:${e.pen}" ${e.go?`data-ptgo="${e.go}"`:""}><div class="uts">${fmtDate(e.d)}</div><div class="ubody"><div class="utxt"><b class="pt-k">${esc(e.k)}</b> ${esc(e.tx)}</div></div></div>`;}).join("")}</div>`;}
 function renderPeopleDetail(){
   const det=document.getElementById("detail");
   const p=personById(activePersonId);
@@ -5403,22 +5588,28 @@ function renderPeopleDetail(){
   const evidence=Object.entries(tagCount).sort((a,b)=>b[1]-a[1]);
   const sugg=suggestObservations().filter(s=>s.personId===p.id);
   const obs=p.observations.slice().sort((a,b)=>a.date<b.date?1:-1);
+  const R=personReadouts(p,ts);
   det.innerHTML=`
-    <div class="detail-head">
-      <div class="dh-top"><div style="flex:1">
-        <div class="dh-id">${teamPill(p.team)}</div>
-        <h1 id="pnName" style="cursor:text">${esc(p.name)}</h1></div>
-        <button class="ghost" id="pnDel" title="Remove from roster">🗑</button></div>
-      <div class="dh-dates"><span>${ts.length} tickets</span><span>${ts.filter(isOpen).length} open now</span>
-        <span>${ts.filter(t=>t.myStatus==="done").length} closed</span></div>
-      <div class="tabs"></div>
+    <div class="detail-head bhead" style="--pen:${teamColor(p.team)}">
+      <div class="bh-top"><div class="bh-l">
+        <div class="bh-no">${teamPill(p.team)}<span>${esc(p.role||"no role noted")}</span></div>
+        <h1 id="pnName" style="cursor:text">${esc(p.name)}</h1>
+        <div class="bh-sub">${ts.length} ticket${ts.length===1?"":"s"} · ${ts.filter(isOpen).length} open now · ${ts.filter(t=>t.myStatus==="done").length} closed</div></div>
+        <div class="bh-acts"><div class="bh-btns"><button class="sm ${pnDetails?"on":""}" id="pn-det" title="Team, role, notes">Details</button>
+          <button class="ghost danger" id="pnDel" title="Remove from roster">Remove</button></div></div></div>
+      <div class="bro">${roHTML("Open tickets",R.open)}${roHTML("ETAs kept",R.kept==null?"—":R.kept+"%",R.kept==null?"":R.given+" given",R.kept!=null&&R.kept<60?"bad":R.kept!=null&&R.kept<85?"warn":"")}
+        ${roHTML("Slips",R.slips,"",R.slips?"warn":"")}${roHTML("Hurdles open",R.hurdles,"",R.hurdles?"bad":"")}
+        ${roHTML("Last 1:1",R.oneOne?fmtDate(R.oneOne):"—",R.oneOne?-daysUntil(R.oneOne)+" d ago":"")}
+        ${roHTML("Ratings",p.skills.length,R.stale?R.stale+" stale":"",R.stale?"warn":"")}${roHTML("Notes on them",p.observations.length,R.concern?R.concern+" concern"+(R.concern===1?"":"s"):"")}</div>
     </div>
     <div class="detail-body">
+      <div class="bh-fields ${pnDetails?"":"hide"}" id="pn-fields">
       <div class="grid2">
         <div class="field"><label>Team</label><select id="pn-team">${state.settings.teams.map(t=>`<option value="${esc(t.id)}" ${p.team===t.id?"selected":""}>${esc(t.name)}</option>`).join("")}</select></div>
         <div class="field"><label>Role</label><input id="pn-role" value="${esc(p.role)}" placeholder="Fiori developer"></div>
       </div>
-      <div class="field"><label>Notes</label><textarea id="pn-note" style="min-height:60px">${esc(p.note)}</textarea></div>
+      <div class="field"><label>Notes</label><textarea id="pn-note" style="min-height:60px">${esc(p.note)}</textarea></div></div>
+      ${personTimelineHTML(p,ts)}
 
       <div class="sec-title"><h3>Skills</h3><div class="ln"></div>
         <button class="sm primary" id="sk-add">＋ Rate a skill</button></div>
@@ -5501,14 +5692,14 @@ function renderPeopleDetail(){
         :`<p class="faint" style="font-size:12px">No 1:1s logged. Use this for calls about their demands or progress.</p>`;})()}
     </div>`;
   det.querySelector("#pnName").onclick=e=>editInline(e.target,p.name,v=>{if(v.trim())p.name=v.trim();touch(p);renderApp();});
+  det.querySelector("#pn-det").onclick=()=>{pnDetails=!pnDetails;det.querySelector("#pn-fields").classList.toggle("hide",!pnDetails);det.querySelector("#pn-det").classList.toggle("on",pnDetails);};
+  det.querySelectorAll("[data-ptgo]").forEach(el=>el.onclick=()=>{const k=el.dataset.ptgo;if(k.startsWith("t:"))gotoTicket(k.slice(2));else if(k.startsWith("m:"))openCall("meeting",k.slice(2));});
   det.querySelector("#pn-team").onchange=e=>{p.team=e.target.value;touch(p);renderApp();};
   det.querySelector("#pn-role").onchange=e=>{p.role=e.target.value;touch(p);};
   det.querySelector("#pn-note").onchange=e=>{p.note=e.target.value;touch(p);};
   det.querySelector("#pnDel").onclick=()=>{
     const n=ticketsForPerson(p.id).length;
-    if(!confirm("Remove "+p.name+" from the roster?"+(n?"\n\nThey're on "+n+" ticket(s) — they'll be unassigned from those.":"")))return;
-    state.people=state.people.filter(x=>x.id!==p.id);purgeDeadLinks(state);
-    activePersonId=null;markDirty();renderApp();};
+    deleteWithUndo("Removed "+p.name+(n?" — unassigned from "+n+" ticket"+(n===1?"":"s"):""),()=>{state.people=state.people.filter(x=>x.id!==p.id);activePersonId=null;});};
   det.querySelectorAll("[data-goto]").forEach(d=>d.onclick=()=>gotoTicket(d.dataset.goto));
   det.querySelector("#pn-meet").onclick=()=>openMeetingModal({kind:"oneonone",team:p.team,personIds:[p.id],title:"1:1 with "+p.name});
   det.querySelectorAll("[data-pnmt]").forEach(d=>d.onclick=()=>openCall("meeting",d.dataset.pnmt));
@@ -5534,8 +5725,7 @@ function renderPeopleDetail(){
     p.skills.find(x=>x.id===s.dataset.sconf).confidence=e.target.value;touch(p);});
   det.querySelectorAll("[data-sdel]").forEach(b=>b.onclick=()=>{
     const sk=p.skills.find(x=>x.id===b.dataset.sdel);
-    if(!confirm("Remove the "+sk.skill+" rating for "+p.name+"? The whole history goes."))return;
-    p.skills=p.skills.filter(x=>x.id!==b.dataset.sdel);touch(p);renderApp();});
+    deleteWithUndo("Removed the "+sk.skill+" rating",()=>{p.skills=p.skills.filter(x=>x.id!==b.dataset.sdel);p.updatedAt=Date.now();});});
   /* observations */
   det.querySelector("#ob-add").onclick=()=>openObsModal(p,null);
   det.querySelectorAll("[data-sacc]").forEach(b=>b.onclick=()=>{
@@ -5546,11 +5736,11 @@ function renderPeopleDetail(){
     editInline(el,o.text,v=>{o.text=v;touch(p);renderApp();},true);});
   det.querySelectorAll("[data-obrief]").forEach(b=>b.onclick=()=>{
     const o=p.observations.find(x=>x.id===b.dataset.obrief);
-    if(!o.includeInBrief&&!confirm("Allow this observation into exports and the Boss Brief?\n\nIt will be readable by anyone you share a generated brief with."))return;
-    o.includeInBrief=!o.includeInBrief;touch(p);renderApp();});
+    const flip=()=>{o.includeInBrief=!o.includeInBrief;touch(p);renderApp();};
+    if(o.includeInBrief){flip();return;}
+    askOk("It will be readable by anyone you share a generated brief with.",{title:"Let this observation into exports?",ok:"Allow it"}).then(y=>{if(y)flip();});});
   det.querySelectorAll("[data-obdel]").forEach(b=>b.onclick=()=>{
-    if(!confirm("Delete this observation?"))return;
-    p.observations=p.observations.filter(x=>x.id!==b.dataset.obdel);touch(p);renderApp();});
+    deleteWithUndo("Observation deleted",()=>{p.observations=p.observations.filter(x=>x.id!==b.dataset.obdel);p.updatedAt=Date.now();});});
   det.querySelectorAll("[data-obgo]").forEach(c=>c.onclick=()=>gotoTicket(c.dataset.obgo));
 }
 function openRateModal(p,preset){
@@ -5743,8 +5933,7 @@ function renderDecisionLedger(det){
   det.querySelectorAll("[data-dcby]").forEach(i=>i.onchange=e=>{
     state.decisions.find(d2=>d2.id===i.dataset.dcby).by=e.target.value;markDirty();});
   det.querySelectorAll("[data-dcdel]").forEach(b=>b.onclick=()=>{
-    if(!confirm("Delete this decision record?"))return;
-    state.decisions=state.decisions.filter(d2=>d2.id!==b.dataset.dcdel);markDirty();renderApp();});
+    deleteWithUndo("Decision deleted",()=>{state.decisions=state.decisions.filter(d2=>d2.id!==b.dataset.dcdel);});});
   det.querySelectorAll("[data-dcgo]").forEach(c=>c.onclick=()=>gotoTicket(c.dataset.dcgo));
   det.querySelectorAll("[data-dcep]").forEach(c=>c.onclick=()=>{
     activeEpicId=c.dataset.dcep;view="epics";renderApp();});
@@ -5932,9 +6121,7 @@ function renderIncidentDetail(det){
   const q=s=>det.querySelector(s);
   q("#in-back").onclick=()=>{activeIncidentId=null;renderApp();};
   q("#in-title").onclick=e=>editInline(e.target,x.title,v=>{x.title=v;touch(x);renderApp();});
-  q("#in-del").onclick=()=>{if(!confirm("Delete this failure and its evidence?"))return;
-    state.incidents=state.incidents.filter(y=>y.id!==x.id);purgeDeadLinks(state);
-    activeIncidentId=null;markDirty();renderApp();};
+  q("#in-del").onclick=()=>deleteWithUndo("Failure deleted",()=>{state.incidents=state.incidents.filter(y=>y.id!==x.id);activeIncidentId=null;});
   q("#in-date").onchange=e=>{x.date=e.target.value;touch(x);renderApp();};
   q("#in-team").onchange=e=>{x.team=e.target.value;touch(x);renderApp();};
   q("#in-sev").onchange=e=>{x.severity=e.target.value;touch(x);renderApp();};
@@ -6488,8 +6675,7 @@ function renderRiskDetail(det){
   q("#rk-detail").onchange=e=>{r.detail=e.target.value;touch(r);};
   q("#rk-mit").onchange=e=>{r.mitigation=e.target.value;touch(r);};
   q("#rk-reviewed").onclick=()=>{r.reviewOn=addDays(RISK_REVIEW_DAYS);touch(r);renderApp();toast("Review date pushed out");};
-  q("#rk-del").onclick=()=>{if(!confirm("Delete this risk?"))return;
-    state.risks=state.risks.filter(x=>x.id!==r.id);activeRiskId=null;markDirty();renderApp();};
+  q("#rk-del").onclick=()=>deleteWithUndo("Risk deleted",()=>{state.risks=state.risks.filter(x=>x.id!==r.id);activeRiskId=null;});
   det.querySelectorAll("[data-rtdel]").forEach(c=>c.onclick=()=>{r.ticketIds=r.ticketIds.filter(x=>x!==c.dataset.rtdel);touch(r);renderApp();});
   det.querySelectorAll("[data-redel]").forEach(c=>c.onclick=()=>{r.epicIds=r.epicIds.filter(x=>x!==c.dataset.redel);touch(r);renderApp();});
   const ta=q("#rk-taddsel");if(ta)ta.onchange=e=>{if(e.target.value){r.ticketIds.push(e.target.value);touch(r);renderApp();}};
@@ -6715,8 +6901,7 @@ function renderPatternDetail(det){
   q("#pt2-c").onchange=e=>{p.cause=e.target.value;touch(p);};
   q("#pt2-s").onchange=e=>{p.steps=e.target.value;touch(p);};
   q("#pt2-n").onchange=e=>{p.notes=e.target.value;touch(p);};
-  q("#ptDel").onclick=()=>{if(!confirm("Delete the pattern “"+p.title+"”?\n\nThe tickets behind it stay."))return;
-    state.patterns=state.patterns.filter(x=>x.id!==p.id);activePatternId=null;markDirty();renderApp();};
+  q("#ptDel").onclick=()=>deleteWithUndo("Pattern deleted — its tickets stay",()=>{state.patterns=state.patterns.filter(x=>x.id!==p.id);activePatternId=null;});
   det.querySelectorAll("[data-ptag]").forEach(c=>c.onclick=()=>{
     p.tags=p.tags.filter(x=>x!==c.dataset.ptag);touch(p);renderApp();});
   q("#pt2-tagin").onkeydown=e=>{if(e.key!=="Enter")return;e.preventDefault();
@@ -6797,9 +6982,7 @@ function renderContactDetail(det){
   q("#ct-n").onchange=e=>{c.note=e.target.value;touch(c);};
   q("#ctDel").onclick=()=>{
     const n=ticketsForContact(c.id).length;
-    if(!confirm("Delete "+c.name+"?"+(n?"\n\nThey're linked to "+n+" ticket(s); those links go too.":"")))return;
-    state.contacts=state.contacts.filter(x=>x.id!==c.id);purgeDeadLinks(state);
-    activeContactId=null;markDirty();renderApp();};
+    deleteWithUndo("Deleted "+c.name,()=>{state.contacts=state.contacts.filter(x=>x.id!==c.id);activeContactId=null;});};
   det.querySelectorAll("[data-ctgo]").forEach(d=>d.onclick=()=>gotoTicket(d.dataset.ctgo));
   det.querySelectorAll("[data-ctpat]").forEach(d=>d.onclick=()=>{
     activePatternId=d.dataset.ctpat;knowledgeTab="patterns";renderApp();});
@@ -6887,9 +7070,7 @@ function renderEpicDetail(){
   q("#ep-link").onclick=()=>openEpicLinkModal(e);
   q("#epSum").onclick=()=>openEpicSummary(e);
   q("#epDel").onclick=()=>{
-    if(!confirm("Delete the epic “"+e.name+"”?\n\nIts tickets stay — they're just unlinked."))return;
-    state.epics=state.epics.filter(x=>x.id!==e.id);purgeDeadLinks(state);
-    activeEpicId=null;markDirty();renderApp();};
+    deleteWithUndo("Epic deleted — its tickets stay, unlinked",()=>{state.epics=state.epics.filter(x=>x.id!==e.id);activeEpicId=null;});};
   det.querySelectorAll("[data-goto2]").forEach(d=>d.onclick=()=>gotoTicket(d.dataset.goto2));
   det.querySelectorAll("[data-goh]").forEach(d=>d.onclick=()=>gotoTicket(d.dataset.goh,"hurdles"));
   q("#ep-meet").onclick=()=>openMeetingModal({kind:"epic",epicId:e.id,title:e.name+" — check-in"});
@@ -7421,22 +7602,25 @@ function renderInsights(){
 
   const det=document.getElementById("detail");
   if(!state.tickets.length){det.innerHTML=nopick("Nothing to chart yet — add some tickets.");return;}
+  /* the page takes the full width; its few controls sit in its header (the side column was mostly empty) */
+  document.getElementById("main").classList.add("wide");
   const d=insightsData(weeks);
   const T=f._table;
   const card=(title,q,body,empty)=>`<div class="dashcard chcard">
     <h3>${esc(title)}</h3><p class="chq">${esc(q)}</p>
     ${body||`<div class="dash-empty">${esc(empty||"Not enough data yet.")}</div>`}</div>`;
   det.innerHTML=`<div class="dash">
-    <div class="dash-head"><h1>Insights</h1><span class="faint">${state.tickets.length} tickets · ${state.people.length} people</span>
-      <span style="flex:1"></span><button class="sm primary" id="inBrief2">👔 Boss brief</button></div>
-
-    <div class="kpirow">
-      <div class="kpi"><b>${d.kpi.open}</b><span>open now</span></div>
-      <div class="kpi ${d.kpi.blocked?"bad":""}"><b>${d.kpi.blocked}</b><span>blocked</span></div>
-      <div class="kpi"><b>${d.kpi.median===null?"—":d.kpi.median}</b><span>median days to close</span></div>
-      <div class="kpi ${d.kpi.onTime!==null&&d.kpi.onTime<60?"warn":""}"><b>${d.kpi.onTime===null?"—":d.kpi.onTime+"%"}</b><span>first ETA met</span></div>
-      ${d.hasIncidents?`<div class="kpi ${d.kpi.failDays?"bad":""}"><b>${d.kpi.failDays}</b><span>days lost to failures</span></div>`:""}
-    </div>
+    <div class="dash-head in-head"><h1>Insights</h1><span class="faint">${state.tickets.length} tickets · ${state.people.length} people</span>
+      <span style="flex:1"></span>
+      <select id="inWeeks2" title="Throughput window">${[8,12,26].map(n=>`<option value="${n}" ${n===weeks?"selected":""}>Last ${n} weeks</option>`).join("")}</select>
+      <label class="in-tbl"><input type="checkbox" id="inTable2" ${f._table?"checked":""}> Tables</label>
+      <button class="sm" id="inReplay" title="These ${weeks} weeks played back">Replay</button>
+      <button class="sm primary" id="inBrief2">👔 Boss brief</button></div>
+    <p class="chq" style="margin:-4px 0 12px">Questions worth asking of the data you've been keeping — each chart answers exactly one. Tick Tables to read the numbers instead.</p>
+    <div class="bro in-bro">${roHTML("Open now",d.kpi.open)}${roHTML("Blocked",d.kpi.blocked,"",d.kpi.blocked?"bad":"")}
+      ${roHTML("Median to close",d.kpi.median===null?"—":d.kpi.median,d.kpi.median===null?"":"d")}
+      ${roHTML("First ETA met",d.kpi.onTime===null?"—":d.kpi.onTime+"%","",d.kpi.onTime!==null&&d.kpi.onTime<60?"warn":"")}
+      ${d.hasIncidents?roHTML("Days lost to failures",d.kpi.failDays,"",d.kpi.failDays?"bad":""):""}</div>
 
     <div class="chgrid">
       ${card("Throughput","How much is each team actually closing per week?",
@@ -7524,6 +7708,9 @@ function renderInsights(){
       charts lives in <b>Performance → Patterns</b> — both answer different questions and have their own screens.</p>
   </div>`;
   det.querySelector("#inBrief2").onclick=openBossBrief;
+  det.querySelector("#inWeeks2").onchange=e=>{f._weeks=+e.target.value;renderApp();};
+  det.querySelector("#inTable2").onchange=e=>{f._table=e.target.checked;renderApp();};
+  det.querySelector("#inReplay").onclick=()=>openReplay(addDays(-weeks*7+1),todayStr(),"The last "+weeks+" weeks");
   wireChartTips(det);
   /* per-row colour for the load chart — each bar takes its owner's team hue */
   det.querySelectorAll(".chcard").forEach(c=>{
@@ -8267,10 +8454,10 @@ function openMenu(){
       <label>Appearance</label>
       <div style="display:grid;grid-template-columns:62px 1fr;gap:6px 10px;align-items:center;font-size:12px">
         <span class="faint">Look</span><div style="display:flex;gap:5px;flex-wrap:wrap">${[["bench","Follow Windows"],["bench-paper","Paper"],["bench-backlit","Backlit"]].map(([k,l])=>`<button class="sm tpc ${tp===k?"primary":""}" data-t="${k}">${l}</button>`).join("")}</div>
-        <span class="faint">Motion</span><div style="display:flex;gap:5px;flex-wrap:wrap">${[["auto","Follow Windows"],["full","Full"],["off","Off"]].map(([k,l])=>`<button class="sm mpc ${mp===k?"primary":""}" data-m="${k}">${l}</button>`).join("")}</div>
+        <span class="faint">Motion</span><div style="display:flex;gap:5px;flex-wrap:wrap">${[["auto","Follow Windows"],["full","Calm"],["show","Full"],["off","Off"]].map(([k,l])=>`<button class="sm mpc ${mp===k?"primary":""}" data-m="${k}">${l}</button>`).join("")}</div>
         <span class="faint">Greeting</span><input id="mn-name" value="${esc(uiPref("userName",""))}" placeholder="Your first name, for the Today greeting (optional)" style="font-size:12px;padding:4px 8px">
       </div>
-      <p class="faint" style="font-size:11px;margin:8px 0 0">Paper is light, Backlit is dark, and Follow Windows switches with your Windows setting. The ☀/🌙 button in the title bar flips between them. Look, motion and the greeting are remembered in this browser only — never in your data file.</p>
+      <p class="faint" style="font-size:11px;margin:8px 0 0">Paper is light, Backlit is dark, and Follow Windows switches with your Windows setting. The ☀/🌙 button in the title bar flips between them. Motion: <b>Calm</b> is the everyday level; <b>Full</b> adds movement tied to what happens — a covered ticket flies into the call's dots, readouts roll to new values, a save ripples, Today powers on. Look, motion and the greeting are remembered in this browser only — never in your data file.</p>
     </div>
     <div class="field"><label>Teams</label>
       ${state.settings.teams.map(t=>`<div style="margin-bottom:9px">
@@ -8290,8 +8477,8 @@ function openMenu(){
         <div style="display:flex;gap:4px;flex-wrap:wrap">${DAYS.map((d,i)=>`
           <button class="sm" data-day="${esc(t.id)}:${i}" style="${(state.settings.syncDays[t.id]||[]).includes(i)?"background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700":""}">${d}</button>`).join("")}</div></div>`).join("")}</div>
     <div class="row">
-      <div class="field"><label>“Quiet” threshold (days)</label><input type="number" id="mn-stale" value="${state.settings.staleDays}" min="1"></div>
-      <div class="field"><label>“No movement” threshold (days)</label><input type="number" id="mn-stall" value="${state.settings.stallDays}" min="1"></div>
+      <div class="field"><label>“Quiet” after</label><div class="knobw"><canvas class="knob" id="mn-knob-stale" title="Drag, scroll or use the arrow keys"></canvas><input type="number" id="mn-stale" value="${state.settings.staleDays}" min="1" max="30"></div></div>
+      <div class="field"><label>“No movement” after</label><div class="knobw"><canvas class="knob" id="mn-knob-stall" title="Drag, scroll or use the arrow keys"></canvas><input type="number" id="mn-stall" value="${state.settings.stallDays}" min="3" max="60"></div></div>
       <div class="field"><label>Tag vocabulary</label><input id="mn-tags" value="${esc(state.settings.tags.join(", "))}"></div>
     </div>
     ${(()=>{const un=unusedTags();return un.length?`<div class="field" style="margin-top:-6px">
@@ -8317,6 +8504,7 @@ function openMenu(){
       <button id="mn-brief">👔 Boss brief</button>
       <button id="mn-score">📋 Quarterly scorecard</button>
       <button id="mn-dl">⬇ Download a copy</button>
+      <button id="mn-rc" title="Everything as Markdown files in folders by year — readable without the app">📄 Readable copy…</button>
       <button id="mn-forget">Forget remembered file</button>
     </div>
     <p class="faint" style="font-size:11.5px;margin-top:14px">
@@ -8339,13 +8527,19 @@ function openMenu(){
     arr.sort();markDirty();openMenu();});
   root.querySelector("#mn-stale").onchange=e=>{state.settings.staleDays=Math.max(1,+e.target.value||7);markDirty();};
   root.querySelector("#mn-stall").onchange=e=>{state.settings.stallDays=Math.max(1,+e.target.value||14);markDirty();};
+  /* the two thresholds as knobs (Instrument v2): drag, scroll or the arrow keys; the number box stays */
+  [["stale","staleDays",1,30,"quiet"],["stall","stallDays",3,60,"still"]].forEach(([id,k,lo,hi,nm])=>{const cv=root.querySelector("#mn-knob-"+id),inp=root.querySelector("#mn-"+id);if(!cv)return;
+    const get=()=>(state.settings[k]-lo)/(hi-lo),set=f=>{const v=Math.round(lo+f*(hi-lo));if(v===state.settings[k])return;state.settings[k]=v;inp.value=v;markDirty();DK.wake(cv);};
+    V2.bindKnob(cv,get,set,1/(hi-lo));
+    DK.scope(cv,(c,w,h)=>{V2.dotKnob(c,DK.C,w/2,h/2+4,40,get(),DK.C["pen-2"],{value:state.settings[k]+" d",name:nm});});
+    inp.addEventListener("input",()=>DK.wake(cv));});
+  root.querySelector("#mn-rc").onclick=()=>{close();openReadableCopy();};
   root.querySelectorAll("[data-gtn]").forEach(i=>i.onchange=e=>{
     state.settings.gateTemplates.find(g=>g.id===i.dataset.gtn).name=e.target.value.trim();markDirty();});
   root.querySelectorAll("[data-gts]").forEach(i=>i.onchange=e=>{
     state.settings.gateTemplates.find(g=>g.id===i.dataset.gts).steps=e.target.value.split(",").map(x=>x.trim()).filter(Boolean);markDirty();});
   root.querySelectorAll("[data-gtd]").forEach(b=>b.onclick=()=>{
-    if(!confirm("Remove this template? Tickets already using it keep their checklist."))return;
-    state.settings.gateTemplates=state.settings.gateTemplates.filter(g=>g.id!==b.dataset.gtd);markDirty();openMenu();});
+    deleteWithUndo("Template removed — tickets using it keep their checklist",()=>{state.settings.gateTemplates=state.settings.gateTemplates.filter(g=>g.id!==b.dataset.gtd);});openMenu();});
   root.querySelector("#mn-gtadd").onclick=()=>{
     state.settings.gateTemplates.push({id:uid(),name:"New template",steps:["Step 1","Step 2"]});markDirty();openMenu();};
   root.querySelector("#mn-tags").onchange=e=>{
@@ -8393,7 +8587,7 @@ async function setMasterPassword(){
       const pw=await promptPassword("New master password",true);if(pw===null)return;
       masterPassword=pw;await recryptSnapshots(old,pw);markDirty();renderApp();toast("Password changed 🔒");
     }else if(choice==="remove"){
-      if(!confirm("Remove encryption? The file will be saved as plain readable JSON."))return;
+      if(!await askOk("The file will be saved as plain readable JSON.",{title:"Remove encryption?",ok:"Remove it",danger:true}))return;
       state.settings.encryption=false;await recryptSnapshots(old,null);masterPassword=null;markDirty();renderApp();toast("Encryption removed");
     }
     return;
@@ -8419,7 +8613,7 @@ async function openSnapshots(){
   root.querySelectorAll(".pickrow").forEach(r=>r.onclick=async()=>{
     const s=arr[+r.dataset.i];
     const when=s.ts?fmtTs(s.ts):fmtDate(s.date);
-    if(!confirm("Restore the snapshot from "+when+"?\n\nWhat's on screen now is snapshotted first, so this can be undone the same way."))return;
+    if(!await askOk("What's on screen now is snapshotted first, so this can be undone the same way.",{title:"Restore the snapshot from "+when+"?",ok:"Restore"}))return;
     try{
       let raw,pw=null;
       if(s.enc){pw=await promptPassword("Snapshot is encrypted — password");if(pw===null)return;
@@ -8502,8 +8696,9 @@ function setUiPref(k,v){try{localStorage.setItem("teamdesk.ui."+k,v);}catch(e){}
 /* Motion: Settings choice, or follow Windows' "reduce animations" */
 const MOTION_KEY="teamdesk.motion",reducedMQ=matchMedia("(prefers-reduced-motion: reduce)");
 function motionPref(){try{return localStorage.getItem(MOTION_KEY)||"auto";}catch(e){return "auto";}}
-function motionOn(){const p=motionPref();return p==="full"||(p==="auto"&&!reducedMQ.matches);}
-function applyMotion(){document.documentElement.classList.toggle("nomotion",!motionOn());}
+/* full = Calm (the everyday level), show = Full (27e-motion.js) */
+function motionOn(){const p=motionPref();return p==="full"||p==="show"||(p==="auto"&&!reducedMQ.matches);}
+function applyMotion(){document.documentElement.classList.toggle("nomotion",!motionOn());document.documentElement.classList.toggle("mo-show",motionPref()==="show");}
 reducedMQ.addEventListener("change",applyMotion);
 /* my-status → pen: new blue, in progress ochre, blocked red, review violet, done green */
 const MY_PEN={new:"var(--pen-2)",progress:"var(--pen-4)",blocked:"var(--pen-1)",review:"var(--pen-5)",done:"var(--pen-3)"};
@@ -8538,16 +8733,21 @@ function placeTabInd(root){if(!benchOn()||!root)return;const tabs=root.querySele
 
 /* ---------- title bar: animated wordmark + clock · icon rail · status bar ---------- */
 {const m=document.getElementById("mark");if(m)for(let i=0;i<9;i++)m.appendChild(document.createElement("i"));}
-let markBusy=false;
-setInterval(()=>{if(markBusy||!benchOn()||!motionOn()||document.hidden)return;const m=[...document.querySelectorAll("#mark i")];if(!m.length)return;
-  m.forEach(x=>x.classList.remove("on"));const k=Math.floor(Math.random()*9);m[k].classList.add("on");m[(k+4)%9].classList.add("on");m[4].classList.add("on");},900);
-function markSaved(){lastWriteAt=Date.now();const m=[...document.querySelectorAll("#mark i")];if(!m.length||!benchOn())return;markBusy=true;let k=0;
-  const iv=setInterval(()=>{k++;m.forEach((x,i)=>x.classList.toggle("on",i<k));if(k>=9){clearInterval(iv);setTimeout(()=>{markBusy=false;},400);}},motionOn()?40:0);}
+/* "Working" (Instrument v2): the wordmark holds still while nothing is happening and traces a
+   snake path (120 ms a step) only while something real is in progress — a save, writing the
+   readable copy. Twinkling at rest said "busy" when nothing was. */
+let markWork=0,markUntil=0,markStep=0;const MARK_PATH=[0,1,2,5,4,3,6,7,8];
+setInterval(()=>{const m=[...document.querySelectorAll("#mark i")];if(!m.length)return;
+  if((markWork>0||Date.now()<markUntil)&&benchOn()&&motionOn()&&!document.hidden){markStep=(markStep+1)%9;
+    m.forEach((x,i)=>{const age=(markStep-MARK_PATH.indexOf(i)+9)%9;x.classList.toggle("on",age<4);x.style.opacity=age<4?String(1-age*.22):"";});}
+  else if(markStep!==-1){markStep=-1;m.forEach((x,i)=>{x.style.opacity="";x.classList.toggle("on",i===0||i===4||i===8);});}},120);
+function markWorking(on){markWork=Math.max(0,markWork+(on?1:-1));if(on)markUntil=Math.max(markUntil,Date.now()+700);}
+function markSaved(){lastWriteAt=Date.now();markUntil=Date.now()+900;}
 function greetText(){const h=new Date().getHours(),n=uiPref("userName","").trim();
   return (h<5?"Up late":h<12?"Good morning":h<17?"Good afternoon":"Good evening")+(n?", "+n:"")+".";}
 setInterval(()=>{const d=new Date(),hc=document.getElementById("hclock");
   if(hc)hc.textContent=`${p2(d.getHours())}:${p2(d.getMinutes())}:${p2(d.getSeconds())}`;
-  const bc=document.getElementById("ckClock");if(bc)bc.innerHTML=`${p2(d.getHours())}:${p2(d.getMinutes())}<small>:${p2(d.getSeconds())}</small>`;
+  const bc=document.getElementById("ckClock");if(bc)bc.textContent=":"+p2(d.getSeconds());
   const g=document.getElementById("ckGreet");if(g)g.textContent=greetText();
   const stm=document.getElementById("syncTimer");if(stm){const sx=activeSync();if(sx)stm.textContent=syncElapsed(sx);}
   updateSb();},1000);
@@ -8578,6 +8778,504 @@ function updateSb(){if(!benchOn())return;const f=document.getElementById("sbFile
   c.textContent=`${state.tickets.length} tickets · ${state.epics.length} epics · ${state.people.length} people · ${state.syncs.length} syncs`;
   r.textContent=(state.settings.encryption?"🔒 encrypted · ":"")+"team desk · data v"+state.version;}
 
+/* ===================== INSTRUMENT v2 =====================
+   Ported from Demand Desk (which took it from Bench's dots.js "V2" section). Every piece carries
+   a value or a state, and every one resolves to its final frame when motion is off:
+   a 5×7 dot-matrix readout (and a wipe when it changes), a rail timeline, a dot calendar,
+   a knob, an ID that decodes as it arrives, and segmented controls whose indicator slides. */
+const V2=(()=>{const {dot,ring,label}=DK,cl=v=>v<0?0:v>1?1:v,still=()=>!motionOn();
+  /* matrix readout: a 5×7 dot font; unlit cells always drawn. ';' is a blank colon for blinking a clock */
+  const F={"0":["01110","10001","10011","10101","11001","10001","01110"],"1":["00100","01100","00100","00100","00100","00100","01110"],"2":["01110","10001","00001","00010","00100","01000","11111"],
+    "3":["11110","00001","00001","01110","00001","00001","11110"],"4":["00010","00110","01010","10010","11111","00010","00010"],"5":["11111","10000","11110","00001","00001","10001","01110"],
+    "6":["00110","01000","10000","11110","10001","10001","01110"],"7":["11111","00001","00010","00100","01000","01000","01000"],"8":["01110","10001","10001","01110","10001","10001","01110"],
+    "9":["01110","10001","10001","01111","00001","00010","01100"],":":["0","0","1","0","1","0","0"],";":["0","0","0","0","0","0","0"],".":["0","0","0","0","0","0","1"],
+    "-":["000","000","000","111","000","000","000"],"+":["000","000","010","111","010","000","000"]," ":["000","000","000","000","000","000","000"]};
+  const lay=new Map();
+  function matrixLayout(str){str=String(str);if(lay.has(str))return lay.get(str);let cols=0;const on=new Set();
+    for(const ch of str){const g=F[ch]||F[" "];for(let r=0;r<7;r++)for(let k=0;k<g[r].length;k++)if(g[r][k]==="1")on.add((cols+k)+","+r);cols+=g[0].length+1;}
+    const L={cols:Math.max(0,cols-1),on};if(lay.size>300)lay.clear();lay.set(str,L);return L;}
+  function matrixText(c,C,str,x,y,cell,col){const L=matrixLayout(str),lit=cell*.4,off=Math.max(.6,cell*.11);
+    for(let k=0;k<L.cols;k++)for(let r=0;r<7;r++){const px=x+k*cell+cell/2,py=y+r*cell+cell/2;if(L.on.has(k+","+r))dot(c,px,py,lit,col);else dot(c,px,py,off,C["ink-4"]);}
+    return L.cols*cell;}
+  /* matrix wipe: the old value flips to the new in a diagonal wave (16 ms a cell), the wavefront in a pen */
+  function matrixWipe(c,C,from,to,x,y,cell,age,col,wave){const A=matrixLayout(from),B=matrixLayout(to),cols=Math.max(A.cols,B.cols),lit=cell*.4,off=Math.max(.6,cell*.11);if(still())age=1e9;
+    for(let k=0;k<cols;k++)for(let r=0;r<7;r++){const o0=A.on.has(k+","+r),o1=B.on.has(k+","+r),lp=cl((age-(k+r)*16)/220);let v=o1?1:0;
+      if(o0!==o1)v=lp<.5?(o0?1-2*lp:0):(o1?2*lp-1:0);const px=x+k*cell+cell/2,py=y+r*cell+cell/2,front=lp>0&&lp<1;
+      if(v>.02)dot(c,px,py,off+(lit-off)*v,front?wave:col);else dot(c,px,py,off,front?wave:C["ink-4"],front?.6:1);}}
+  /* dot calendar: weeks as columns (Mon on top); size + ink = the amount; 0 = ghost, null = not a working day; ring = today */
+  const M3=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+  function dotCalendar(c,C,x0,y0,w,h,vals,col){const end=new Date(),tr=(end.getDay()+6)%7,weeks=Math.ceil((vals.length+6-tr)/7)||1,L=20,T=16,cell=Math.min((w-L)/weeks,(h-T)/7);
+    const start=new Date(end);start.setDate(end.getDate()-tr-7*(weeks-1));
+    for(let i=0;i<weeks;i++){const d=new Date(start);d.setDate(start.getDate()+7*i);if(d.getDate()<=7)label(c,M3[d.getMonth()],x0+L+i*cell,y0+6,{size:7.5,align:"left",spacing:1,color:C["ink-3"]});
+      for(let j=0;j<7;j++){const x=x0+L+i*cell+cell/2,y=y0+T+j*cell+cell/2,back=(weeks-1-i)*7+(tr-j),v=vals[vals.length-1-back];
+        if(back<0){dot(c,x,y,.55,C["ink-4"],.5);continue;}
+        if(v==null)ring(c,x,y,1.4,C["ink-4"]);else if(!v)dot(c,x,y,.8,C["ink-4"]);else dot(c,x,y,1+(cell*.38-1)*Math.sqrt(cl(v)),col,.35+.65*cl(v));
+        if(back===0)ring(c,x,y,cell*.48,C.ink,.9);}}
+    ["M","W","F"].forEach((t,k)=>label(c,t,x0+4,y0+T+k*2*cell+cell/2,{size:7.5,align:"left",color:C["ink-3"]}));}
+  /* rail timeline: solid = done, pen + slow pulse = now, hollow = ahead; date above, stage below */
+  function rail(c,C,x0,x1,y,st,cur,col,t){const n=st.length,X=i=>n<2?x0:x0+(x1-x0)*i/(n-1),xc=cur<0?x0-1:X(Math.min(cur,n-1));
+    for(let x=x0;x<=x1;x+=4)dot(c,x,y,x<=xc?1.1:.8,x<=xc?C.ink:C["ink-4"]);
+    st.forEach((s,i)=>{const x=X(i),pen=s.pen||col;
+      if(i<cur){dot(c,x,y,3.3,s.pen?pen:C.ink);}
+      else if(i===cur){dot(c,x,y,3.8,pen);if(!still()){const p=(t%1800)/1800;ring(c,x,y,4.5+p*10,pen,(1-p)*.6);}}
+      else{dot(c,x,y,3.6,C.paper);ring(c,x,y,3.3,C["ink-3"]);}
+      label(c,String(s.label).toUpperCase(),x,y+20,{size:8,color:s.pen?pen:i===cur?C.ink:C["ink-3"],spacing:1.2});
+      if(s.date)label(c,s.date,x,y-18,{font:DK.MONO,size:9.5,weight:500,color:i<=cur?C["ink-2"]:C["ink-4"]});});}
+  /* knob: a dot gauge you turn by dragging, scrolling or the arrow keys */
+  function dotKnob(c,C,cx,cy,R,frac,col,{value="",name=""}={}){const n=27,a0=.78*Math.PI,sw=1.44*Math.PI,f=cl(frac);
+    for(let i=0;i<n;i++){const t=i/(n-1),a=a0+sw*t,x=cx+Math.cos(a)*R,y=cy+Math.sin(a)*R;if(t<=f+1e-6&&f>0)dot(c,x,y,1.6+.5*t,col,.45+.55*t/Math.max(f,.01));else dot(c,x,y,1.05,C["ink-4"]);}
+    ring(c,cx,cy,R-10,C["rule-strong"]);const a=a0+sw*f;dot(c,cx+Math.cos(a)*(R-15),cy+Math.sin(a)*(R-15),2,C.ink);
+    label(c,String(value),cx,cy-1,{font:DK.MONO,size:14,color:C.ink});if(name)label(c,String(name).toUpperCase(),cx,cy+13,{size:7,spacing:1.4,color:C["ink-3"]});}
+  function bindKnob(cv,get,set,step){let drag=null;cv.tabIndex=0;cv.style.touchAction="none";cv.style.cursor="ns-resize";
+    cv.addEventListener("pointerdown",e=>{drag={y:e.clientY,v:get()};cv.setPointerCapture(e.pointerId);});
+    cv.addEventListener("pointermove",e=>{if(drag)set(cl(drag.v+(drag.y-e.clientY)/140));});
+    cv.addEventListener("pointerup",()=>drag=null);
+    cv.addEventListener("wheel",e=>{e.preventDefault();set(cl(get()-Math.sign(e.deltaY)*step));},{passive:false});
+    cv.addEventListener("keydown",e=>{const d={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();set(cl(get()+d*step));});}
+  /* decode: an ID arrives as glyphs that settle one character every 40 ms */
+  const G="#%&*+=-:/<>0123456789ABCDEFX";
+  function decode(el,text,ms=40){if(el._dec)cancelAnimationFrame(el._dec);if(still()){el.textContent=text;return;}const t0=performance.now();
+    const step=now=>{const k=Math.floor((now-t0)/ms);el.textContent=text.slice(0,k)+[...text.slice(k)].map(ch=>ch===" "?" ":G[(Math.random()*G.length)|0]).join("");
+      if(k>=text.length){el.textContent=text;el._dec=0;}else el._dec=requestAnimationFrame(step);};el._dec=requestAnimationFrame(step);}
+  /* segmented controls: the underline slides from the old choice to the new one, across a re-render */
+  const segPos={};
+  function segSlide(){document.querySelectorAll(".seg[id]").forEach(sg=>{let ind=sg.querySelector(":scope>.sgi");if(!ind){ind=document.createElement("span");ind.className="sgi";sg.prepend(ind);sg.classList.add("has-sgi");}
+    const on=sg.querySelector("button.on");if(!on){ind.style.opacity="0";return;}ind.style.opacity="1";ind.style.background=getComputedStyle(on).getPropertyValue("--pen")||"var(--ink)";
+    const to={x:on.offsetLeft,w:on.offsetWidth},from=segPos[sg.id];segPos[sg.id]=to;
+    if(from&&!still()&&(from.x!==to.x||from.w!==to.w)){ind.style.transition="none";ind.style.width=from.w+"px";ind.style.transform=`translateX(${from.x}px)`;void ind.offsetWidth;ind.style.transition="";}
+    ind.style.width=to.w+"px";ind.style.transform=`translateX(${to.x}px)`;});}
+  return{matrixLayout,matrixText,matrixWipe,dotCalendar,rail,dotKnob,bindKnob,decode,segSlide};})();
+
+/* ---------- the ETA ledger as a rail: each date they gave, in the order they gave it ----------
+   above: the date promised · below: given, or SLIPPED (pushed later) in the bad pen.
+   The current one pulses while it's still ahead; once it has passed it's drawn in the bad pen. */
+function etaRailHTML(t,id){const ps=promisesInOrder(t).filter(p=>p.eta);if(ps.length<2)return "";
+  return `<canvas class="etarail" id="${id}" title="Every ETA they gave, in order — a red one was pushed later than the one before"></canvas>`;}
+function mountEtaRail(host,t,id){const cv=host.querySelector("#"+id);if(!cv)return;const ps=promisesInOrder(t).filter(p=>p.eta).slice(-6);
+  const miss=promiseMissed(t);
+  DK.scope(cv,(c,w,h,tm)=>{const C=DK.C,st=ps.map((p,i)=>{const slip=i>0&&p.eta>ps[i-1].eta;
+      return {date:fmtDate(p.eta).slice(0,5),label:slip?"slipped":(i?"given ":"first ")+fmtDate(p.givenOn).slice(0,5),pen:slip?C.bad:(i===ps.length-1&&miss?C.bad:null)};});
+    V2.rail(c,C,30,w-34,h/2+2,st,st.length-1,miss?C.bad:C["pen-2"],tm);},{still:t.myStatus==="done"?1200:null});}
+
+/* ---------- calls in 26 weeks: a dot per day, its size the tickets covered in that team's sync ---------- */
+function callsCalHTML(team){return `<canvas class="callcal" data-callcal="${esc(team)}" title="The last 26 weeks — a dot per weekday, sized by the tickets covered in a ${esc(teamOf(team).name)} sync that day"></canvas>`;}
+function mountCallCals(host){host.querySelectorAll("[data-callcal]").forEach(cv=>{const team=cv.dataset.callcal,days=182,by=new Map();
+  state.syncs.forEach(s=>{if(s.team!==team)return;const n=s.covered.filter(c=>c.done).length||1;by.set(s.date,(by.get(s.date)||0)+n);});
+  const max=Math.max(1,...by.values()),vals=[];
+  for(let i=days-1;i>=0;i--){const d=addDays(-i),dw=new Date(d+"T00:00:00").getDay();vals.push(dw===0||dw===6?(by.has(d)?by.get(d)/max:null):(by.get(d)||0)/max);}
+  DK.scope(cv,(c,w,h)=>{const C=DK.C;V2.dotCalendar(c,C,0,0,w,h,vals,C[teamCk(team)]||C.ink);},{still:600});});}
+
+/* ---------- after every render: slide the segments; decode a ticket's or an epic's ID the first time it opens ---------- */
+let v2Last="",v2Mo=0;
+/* a zero-delay timeout, not requestAnimationFrame: rAF doesn't run while the window is hidden,
+   and the indicator must be in place whenever the page is next looked at */
+{const d=document.getElementById("main");if(d)new MutationObserver(()=>{if(!v2Mo)v2Mo=setTimeout(()=>{v2Mo=0;try{V2.segSlide();v2Decode();}catch(e){console.error(e);}},0);}).observe(d,{childList:true,subtree:true});}
+function v2Decode(){const key=view==="tickets"?"t:"+activeId:view==="epics"?"e:"+activeEpicId:"";if(!key||key===v2Last)return;
+  const el=document.querySelector("#detail .bhead .bh-no>span:first-child");if(!el)return;v2Last=key;V2.decode(el,el.textContent);}
+/* ===================== LINE ICONS =====================
+   Ported from Demand Desk. Team Desk used ~50 emoji as icons; in the Instrument look they were
+   the odd ones out. Each one has a line icon here, drawn like the side rail's (18×18, 1.4 stroke,
+   round ends, current text colour), swapped in as the page renders — buttons, headings, cards,
+   dialogs, toasts. Form fields, dropdown options and tooltips keep the character (they can't
+   hold a drawing). Typographic marks (✓ ✕ ✎ ↗ ↩ ▶) stay as they are. */
+const IC_CIRC=(x,y,r)=>`M${x+r} ${y}a${r} ${r} 0 1 1-${2*r} 0a${r} ${r} 0 1 1 ${2*r} 0z`;
+const IC_PATHS={
+  trash:"M3.5 5h11M7.2 5V3.3h3.6V5M5 5l.7 10.2h6.6L13 5M7.6 7.8v4.6M10.4 7.8v4.6",
+  timer:IC_CIRC(9,10,5.8)+"M9 7v3.2l2.2 1.4M7.3 2.5h3.4M9 2.5v1.7",
+  clipboard:"M6 3.5H4.5v12h9v-12H12M6.5 2.5h5v2.2h-5zM6.5 8h5M6.5 10.5h5M6.5 13h3",
+  people:IC_CIRC(6.5,7,2.3)+IC_CIRC(12.5,7.5,1.8)+"M2.5 15c.6-2.4 2.2-3.6 4-3.6s3.4 1.2 4 3.6M11 11.8c1.6-.3 3.4.6 4.4 3.2",
+  lock:"M3.5 7.5h11v8h-11zM6 7.5V5.5a3 3 0 0 1 6 0v2M9 11v1.5",
+  unlock:"M3.5 7.5h11v8h-11zM6 7.5V5.5a3 3 0 0 1 5.8-1M9 11v1.5",
+  link:"M7.6 10.4l2.8-2.8M8.4 5.6l1.1-1.1a2.6 2.6 0 0 1 3.7 3.7l-1.1 1.1M9.6 12.4l-1.1 1.1a2.6 2.6 0 0 1-3.7-3.7l1.1-1.1",
+  bulb:"M6.6 12.5h4.8M7.2 15h3.6M6.6 12.5c0-1.6-2.1-2.6-2.1-5a4.5 4.5 0 0 1 9 0c0 2.4-2.1 3.4-2.1 5",
+  hourglass:"M5 2.5h8M5 15.5h8M6 2.5c0 3.3 3 4.2 3 6.5s-3 3.2-3 6.5M12 2.5c0 3.3-3 4.2-3 6.5s3 3.2 3 6.5",
+  alarm:IC_CIRC(9,10,5.5)+"M9 7.3V10l1.8 1.2M3 4.5l2-2M15 4.5l-2-2",
+  phone:"M5.2 2.8l2 .3.9 3-1.6 1.2a8.5 8.5 0 0 0 4.2 4.2l1.2-1.6 3 .9.3 2-1.6 1.7C8.6 14.5 3.5 9.4 3.5 4.4z",
+  pause:"M6.5 4v10M11.5 4v10",
+  builder:"M4.5 8.5h9M6 8.5a3 3 0 0 1 6 0M11.3 10.2a2.4 2.4 0 0 1-4.6 0M3.5 16c.6-2.3 2.9-3.5 5.5-3.5s4.9 1.2 5.5 3.5M9 5.5v-1",
+  umbrella:"M2.5 9a6.5 6.5 0 0 1 13 0zM9 9v5.5a1.5 1.5 0 0 1-3 0",
+  folders:"M2.5 6h4l1.2 1.4h7.8V15h-13zM4.5 3.5h4l1.2 1.4h5.8V6",
+  notebook:"M4.5 2.5h9v13h-9zM6.8 2.5v13M9 6h2.5M9 8.5h2.5",
+  bug:"M6 7h6v4.5a3 3 0 0 1-6 0zM9 7v7.5M6 9.5H3.5M14.5 9.5H12M6.2 12.5l-2.2 1.6M11.8 12.5l2.2 1.6M7 7l-.9-2.2M11 7l.9-2.2",
+  snow:"M9 2v14M3 5.5l12 7M3 12.5l12-7M7.4 2.9L9 4.3l1.6-1.4M7.4 15.1L9 13.7l1.6 1.4",
+  refresh:"M14 8a5 5 0 0 0-9.2-2.2M4 10a5 5 0 0 0 9.2 2.2M4.5 3v3h3M13.5 15v-3h-3",
+  repeat:"M3.5 8V7a2 2 0 0 1 2-2h9M12.5 3l2 2-2 2M14.5 10v1a2 2 0 0 1-2 2h-9M5.5 15l-2-2 2-2",
+  trophy:"M5.5 2.5h7v4.2a3.5 3.5 0 0 1-7 0zM5.5 4H3v1.2A2.6 2.6 0 0 0 5.7 7.8M12.5 4H15v1.2a2.6 2.6 0 0 1-2.7 2.6M9 10.2v2.8M6.5 15.5h5M7.5 13h3",
+  gear:IC_CIRC(9,9,2.3)+"M9 2v2M9 14v2M2 9h2M14 9h2M4 4l1.4 1.4M12.6 12.6L14 14M4 14l1.4-1.4M12.6 5.4L14 4",
+  calendar:"M2.5 3.5h13v12h-13zM2.5 7h13M6 2v3M12 2v3M5.5 10h1M8.5 10h1M11.5 10h1M5.5 12.5h1M8.5 12.5h1",
+  pin:"M9 16v-5M5.5 11h7M6.5 11l.5-6.5h4l.5 6.5M6 2.5h6",
+  printer:"M5 7V2.5h8V7M5 13H3V7h12v6h-2M5 10.5h8v5H5z",
+  camera:"M2.5 5.5h3l1.2-2h4.6l1.2 2h3V15h-13z"+IC_CIRC(9,10,2.6),
+  picture:"M2.5 3.5h13v11h-13zM2.5 12l4-3.5 3 2.5 2.5-2 3.5 3M11.6 6.5v.1",
+  disk:"M3 3h9.5L15 5.5V15H3zM6 3v4h6V3M5.5 15v-4.5h7V15",
+  note:"M4 2.5h7l3 3v10H4zM11 2.5v3h3M6.5 9h5M6.5 11.5h5M6.5 14h3",
+  pencil:"M3 15l1-3.5L12.5 3 15 5.5 6.5 14zM10.8 4.7l2.5 2.5",
+  truck:"M1.5 4.5h9.5v8h-9.5zM11 7.5h3l2.5 2.8v2.2H11"+IC_CIRC(4.5,13.8,1.4)+IC_CIRC(13.5,13.8,1.4),
+  doc:"M4 2.5h7l3 3v10H4zM11 2.5v3h3",
+  folder:"M2 4.5h5l1.5 1.8H16V15H2z",
+  plug:"M6.5 2.5v3.5M11.5 2.5v3.5M4.5 6h9v2.5a4.5 4.5 0 0 1-9 0zM9 13v3",
+  target:IC_CIRC(9,9,6)+IC_CIRC(9,9,2.6)+"M9 9v.1",
+  chat:"M2.5 3.5h13V12H8l-3.5 3v-3h-2z",
+  eye:"M1.5 9s2.8-5 7.5-5 7.5 5 7.5 5-2.8 5-7.5 5-7.5-5-7.5-5z"+IC_CIRC(9,9,2),
+  eyeoff:"M1.5 9s2.8-5 7.5-5 7.5 5 7.5 5-2.8 5-7.5 5-7.5-5-7.5-5zM3 3l12 12",
+  sleep:"M4 5h4l-4 5h4M10 9h3.5L10 13h3.5",
+  inbox:"M2.5 10.5h4l1 2h3l1-2h4M2.5 10.5l2-5h9l2 5v5h-13zM9 1.8v5.4M7 5.2L9 7.2l2-2",
+  box:"M2.5 5.5L9 2.5l6.5 3v7L9 15.5l-6.5-3zM2.5 5.5L9 8.5l6.5-3M9 8.5v7",
+  case:"M2.5 6h13v9h-13zM6.5 6V3.5h5V6M6 6v9M12 6v9",
+  party:"M3 15l3.5-9.5 6 6zM10 3.5l.5 1.5M14.5 7.5l-1.5.5M12.5 2.5l-1 2.5M15.5 4.5l-2.5 1",
+  mail:"M2.5 4h13v10h-13zM2.5 4.5L9 9.5l6.5-5",
+  chart:"M2.5 15.5h13M3.5 12l3.5-4 3 2.5 5-6M12 4.5h3v3",
+  wrench:"M11.5 2.6a3.6 3.6 0 0 0-3.2 5L3 12.9a1.5 1.5 0 0 0 2.1 2.1l5.3-5.3a3.6 3.6 0 0 0 5-3.2l-2.2 1.3-1.9-1.1-.1-2.2z",
+  moon:"M14.5 11.2A6 6 0 1 1 6.8 3.5a4.8 4.8 0 0 0 7.7 7.7z",
+  sun:IC_CIRC(9,9,3)+"M9 1.5v2M9 14.5v2M1.5 9h2M14.5 9h2M3.7 3.7l1.4 1.4M12.9 12.9l1.4 1.4M3.7 14.3l1.4-1.4M12.9 5.1l1.4-1.4",
+  keyboard:"M1.5 5h15v8.5h-15zM4 7.5h1M7 7.5h1M10 7.5h1M13 7.5h1M5 11h8",
+  rocket:"M9 2c3 2 4 5 3 9H6C5 7 6 4 9 2zM6 11l-2 3h3M12 11l2 3h-3M9 6.5v.1",
+  flag:"M4 16V2.5M4 3h10l-2 3.5 2 3.5H4",
+  scales:"M9 2.5v13M5.5 15.5h7M3 5h12M3 5L1.2 9.5a1.9 1.9 0 0 0 3.6 0zM15 5l-1.8 4.5a1.9 1.9 0 0 0 3.6 0z",
+  question:"M6.5 6.5a2.5 2.5 0 1 1 3.7 2.2c-.8.5-1.2 1-1.2 2M9 13.5v.1",
+  broom:"M13 2.5L9 8.5M6.5 8.5l5 3-2 4H3z",
+  web:"M2.5 2.5l13 13M15.5 2.5l-13 13M9 2v14M2 9h14",
+  stop:IC_CIRC(9,9,6)+"M5.8 9h6.4",
+  person:IC_CIRC(9,5.5,2.4)+"M3.5 15.5c.6-2.6 2.9-4 5.5-4s4.9 1.4 5.5 4",
+  search:IC_CIRC(7.5,7.5,4.5)+"M11 11l4.5 4.5",
+  ticket:"M2.5 5h13v2.5a1.5 1.5 0 0 0 0 3V13h-13v-2.5a1.5 1.5 0 0 0 0-3zM11 5v8",
+  puzzle:"M3 6h3a1.5 1.5 0 1 1 3 0h3v3a1.5 1.5 0 1 1 0 3v3H3z",
+  heart:"M9 15s-6-3.6-6-8a3.2 3.2 0 0 1 6-1.6A3.2 3.2 0 0 1 15 7c0 4.4-6 8-6 8z",
+  extinguisher:"M6.5 6.5h5v9h-5zM9 6.5v-3h3.5M7 3.5L5.5 2",
+  cap:"M1.5 7L9 3.5 16.5 7 9 10.5zM4.5 8.5v4c2.5 2 6.5 2 9 0v-4M16.5 7v4",
+  star:"M9 2l2.1 4.4 4.8.6-3.5 3.3.9 4.7L9 12.7 4.7 15l.9-4.7L2.1 7l4.8-.6z",
+  warn:"M9 2.5l7 12.5H2zM9 7v4M9 13.3v.1",
+  checkbox:"M3 3h12v12H3zM5.5 9.2l2.3 2.3 4.7-5",
+  box0:"M3 3h12v12H3z",
+  flagf:"M4.5 16V2.5M4.5 3h9l-1.8 3 1.8 3h-9",
+  books:"M3 3h3v12H3zM7 3h3v12H7zM11.2 3.6l2.9-.8 2.9 11.6-2.9.8z",
+  download:"M9 2.5v9M5.5 8L9 11.5 12.5 8M3 14.5h12",
+  upload:"M9 11.5v-9M5.5 6L9 2.5 12.5 6M3 14.5h12",
+  /* Team Desk's own */
+  mic:"M6.5 5a2.5 2.5 0 0 1 5 0v3.5a2.5 2.5 0 0 1-5 0zM4 8.5a5 5 0 0 0 10 0M9 13.5v2",
+  compass:IC_CIRC(9,9,6.5)+"M11.8 6.2L10 10l-3.8 1.8L8 8z",
+  barrier:"M2.5 6h13v4h-13zM5.5 6l3 4M9.5 6l3 4M4.5 10v5.5M13.5 10v5.5M4.5 6V3.5M13.5 6V3.5",
+  tie:"M7.2 2.5h3.6L10 5l1.8 7.5L9 15.5l-2.8-3L8 5z",
+  bell:"M4.5 12.5h9l-1.3-1.8V7.5a3.2 3.2 0 0 0-6.4 0v3.2zM7.5 14.5a1.6 1.6 0 0 0 3 0M9 2.5v1.3",
+  okcircle:IC_CIRC(9,9,6.5)+"M6 9.3l2.1 2.1 4-4.4",
+  bars:"M2.5 15.5h13M4.5 15.5v-5M8 15.5V5M11.5 15.5v-7M15 15.5V9",
+  gates:"M6 2.5h6v13H6z"+IC_CIRC(9,5.5,1.2)+IC_CIRC(9,9,1.2)+IC_CIRC(9,12.5,1.2),
+  clock:IC_CIRC(9,9,6.5)+"M9 5.5V9l2.5 1.5",
+  slider:"M4 2.5v13M9 2.5v13M14 2.5v13M2.5 11h3M7.5 6h3M12.5 9h3",
+  chartdown:"M2.5 15.5h13M3.5 5l3.5 4 3-2.5 5 6M12 12.5h3v-3"};
+const IC_OF={"🎙":"mic","🧭":"compass","🚧":"barrier","👔":"tie","🔔":"bell","✅":"okcircle","📊":"bars","🚥":"gates","🧊":"snow","🕰":"clock",
+  "🗣":"chat","💼":"case","🧑":"person","🛠":"wrench","🎚":"slider","📉":"chartdown","🕘":"clock",
+  "🗑":"trash","⏱":"timer","📋":"clipboard","👥":"people","🔒":"lock","🔓":"unlock","🔗":"link","⛓":"link","💡":"bulb","⏳":"hourglass","⏰":"alarm","📞":"phone",
+  "⏸":"pause","👷":"builder","🏖":"umbrella","🌴":"umbrella","🗂":"folders","📓":"notebook","🐞":"bug","❄":"snow","🔄":"refresh","🔁":"repeat","🏆":"trophy","⚙":"gear",
+  "🗓":"calendar","📅":"calendar","📌":"pin","📍":"pin","🖨":"printer","📷":"camera","🖼":"picture","💾":"disk","📝":"note","🗒":"note","✍":"pencil","🚚":"truck",
+  "📄":"doc","📁":"folder","📂":"folder","🔌":"plug","🎯":"target","💬":"chat","👁":"eye","🙈":"eyeoff","💤":"sleep","📥":"inbox","📦":"box","🧳":"case","🎉":"party",
+  "✉":"mail","📨":"mail","📈":"chart","🔧":"wrench","☾":"moon","🌙":"moon","☀":"sun","⌨":"keyboard","🚀":"rocket","🏁":"flag","⚖":"scales","❓":"question","🧹":"broom",
+  "🕸":"web","⛔":"stop","🙋":"person","👤":"person","🔍":"search","🎫":"ticket","🧩":"puzzle","🙏":"heart","🧯":"extinguisher","🎓":"cap","⭐":"star","⚠":"warn",
+  "☑":"checkbox","☐":"box0","⚑":"flagf","📚":"books","⬇":"download","⬆":"upload"};
+const IC_RE=new RegExp("("+Object.keys(IC_OF).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")+")\uFE0F?","gu");
+const icSvg=name=>`<svg class="ic ic-${name}" viewBox="0 0 18 18" aria-hidden="true"><path d="${IC_PATHS[name]}"/></svg>`;
+const IC_SKIP="textarea,select,option,script,style,svg,title,[contenteditable],.noic";
+function icText(n){const s=n.nodeValue;IC_RE.lastIndex=0;if(!IC_RE.test(s))return;const p=n.parentElement;if(!p||p.closest(IC_SKIP))return;
+  IC_RE.lastIndex=0;const f=document.createDocumentFragment();let last=0,m;
+  while((m=IC_RE.exec(s))){if(m.index>last)f.appendChild(document.createTextNode(s.slice(last,m.index)));
+    const sp=document.createElement("span");sp.className="icw";sp.innerHTML=icSvg(IC_OF[m[1]]);f.appendChild(sp);last=m.index+m[0].length;}
+  if(last<s.length)f.appendChild(document.createTextNode(s.slice(last)));p.replaceChild(f,n);}
+function iconize(root){if(!root)return;if(root.nodeType===3){icText(root);return;}if(root.nodeType!==1||root.closest&&root.closest(IC_SKIP))return;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),hits=[];let n;while((n=w.nextNode()))if(IC_RE.test(n.nodeValue)){IC_RE.lastIndex=0;hits.push(n);}else IC_RE.lastIndex=0;
+  hits.forEach(icText);}
+const icObs=new MutationObserver(ms=>{for(const m of ms){if(m.type==="characterData")icText(m.target);else m.addedNodes.forEach(iconize);}});
+icObs.observe(document.body,{childList:true,subtree:true,characterData:true});
+iconize(document.body);
+/* ===================== IN-APP DIALOGS, UNDO AND KEYS =====================
+   Ported from Demand Desk. The app's own questions instead of the browser's prompt and confirm
+   boxes: askBox (a title, a line of text, any fields), askOk and askText — they sit above any
+   open dialog and answer with a promise. Deletes don't ask any more: they happen, with
+   "Deleted · Undo" for a few seconds (everything as it was is kept that long). Only the
+   irreversible things still ask. And the keyboard: ? lists every key, G then a letter moves
+   between workspaces. */
+function askBox(o){return new Promise(res=>{const el=document.createElement("div"),fs=o.fields||[];el.className="ask-bg";
+  el.innerHTML=`<div class="modal ask" role="dialog" aria-modal="true" style="width:${o.width||440}px"><h2>${esc(o.title||"")}</h2>${o.text?`<p class="ask-t">${esc(o.text)}</p>`:""}
+    ${fs.map((f,i)=>`<div class="field"><label>${esc(f.label||"")}</label>${f.type==="textarea"?`<textarea data-i="${i}" rows="${f.rows||3}" placeholder="${esc(f.placeholder||"")}">${esc(f.value||"")}</textarea>`
+      :`<input data-i="${i}" type="${f.type||"text"}" value="${esc(f.value==null?"":f.value)}" placeholder="${esc(f.placeholder||"")}" autocomplete="off">`}${f.hint?`<div class="ask-h">${esc(f.hint)}</div>`:""}</div>`).join("")}
+    <div class="modal-foot"><button class="ghost" data-a="no">${esc(o.cancel||"Cancel")}</button><button class="primary${o.danger?" ask-danger":""}" data-a="ok">${esc(o.ok||"OK")}</button></div></div>`;
+  document.body.appendChild(el);
+  const vals=()=>{const r={};fs.forEach((f,i)=>{r[f.k||i]=el.querySelector(`[data-i="${i}"]`).value;});return r;};
+  const done=v=>{el.remove();document.removeEventListener("keydown",key,true);res(v);};
+  const ok=()=>{if(o.check){const m=o.check(vals());if(m){toast(m,true);return;}}done(fs.length?vals():true);};
+  const key=e=>{if(e.key==="Escape"){e.preventDefault();e.stopImmediatePropagation();done(null);}
+    else if(e.key==="Enter"&&(e.target.tagName!=="TEXTAREA"||e.ctrlKey||e.metaKey)&&e.target.tagName!=="BUTTON"){e.preventDefault();e.stopImmediatePropagation();ok();}};
+  document.addEventListener("keydown",key,true);
+  el.querySelector('[data-a="no"]').onclick=()=>done(null);el.querySelector('[data-a="ok"]').onclick=ok;
+  el.addEventListener("mousedown",e=>{if(e.target===el)done(null);});
+  setTimeout(()=>{const f=el.querySelector("[data-i]")||el.querySelector('[data-a="ok"]');if(f){f.focus();if(f.select)f.select();}},30);});}
+const askOk=(text,o={})=>askBox({title:o.title||"Are you sure?",text,ok:o.ok||"OK",danger:o.danger,cancel:o.cancel}).then(v=>!!v);
+const askText=(title,o={})=>askBox({title,text:o.text,ok:o.ok,fields:[{k:"v",label:o.label||"",value:o.value||"",placeholder:o.placeholder,type:o.type,hint:o.hint}],
+  check:o.check?v=>o.check(v.v):null}).then(v=>v?v.v:null);
+
+/* a delete you can take back: everything as it was is kept while the toast shows */
+const NAV_KEYS=()=>({view,activeId,activeTab,activeEpicId,activePersonId,activeSyncId,activeMeetingId,activeRiskId,activeMentionId,activePatternId,activeContactId,activeIncidentId,knowledgeTab,perfView});
+function deleteWithUndo(msg,fn){const snap=JSON.stringify(state),nav=NAV_KEYS();fn();purgeDeadLinks(state);markDirty();renderApp();
+  toastUndo(msg,()=>{state=JSON.parse(snap);
+    ({view,activeId,activeTab,activeEpicId,activePersonId,activeSyncId,activeMeetingId,activeRiskId,activeMentionId,activePatternId,activeContactId,activeIncidentId,knowledgeTab,perfView}=nav);
+    markDirty();setTimeout(()=>toast("Brought back"),30);});}
+
+/* ---------- keys ---------- */
+const GO_KEYS={t:["today","Today"],s:["sync","Sync"],e:["epics","Epics"],k:["tickets","Tickets"],p:["people","People"],f:["effort","Effort"],
+  l:["perf","Performance"],r:["risks","Risks"],i:["insights","Insights"],w:["knowledge","Knowledge"]};
+const KEY_SHEET=[["Anywhere",[["Ctrl S","Save to your data file"],["Ctrl K","Search everything"],["Alt N","New ticket"],["?","This list"]]],
+  ["Go to a workspace — G, then",Object.entries(GO_KEYS).map(([k,[,l]])=>[k.toUpperCase(),l])],
+  ["On a ticket",[["U","Write an update"],["↑ ↓","The ticket above / below in the list"],["1–5","Work · Updates · Hurdles · People · Resolution"]]],
+  ["In a sync",[["J K","Next / previous ticket (Alt ↓ ↑ while typing)"],["U","Type what they said"],["C","Mark covered (Ctrl Enter while typing)"],
+    ["E","New ETA"],["H","Add a hurdle"],["A","Add an action"],["R","Roll-call"],["L","Last time"],["N","Notes, points & actions"],["Esc","Leave a field so letters work"]]],
+  ["In a dialog",[["Enter","OK / Save"],["Ctrl Enter","Save, from a text box"],["Esc","Close"]]]];
+function openKeys(){const root=document.getElementById("modalRoot");
+  root.innerHTML=`<div class="modal-bg"><div class="modal keys" style="width:680px"><h2>⌨ Keyboard</h2><p class="faint" style="font-size:12px;margin-top:-8px">Letters work when you're not typing in a field.</p>
+    <div class="keys-g">${KEY_SHEET.map(([h,rows])=>`<div class="keys-s"><div class="keys-lb">${esc(h)}</div>${rows.map(([k,l])=>`<div class="keys-r"><span>${k.split(" ").map(x=>`<kbd>${esc(x)}</kbd>`).join(" ")}</span><span>${esc(l)}</span></div>`).join("")}</div>`).join("")}</div>
+    <div class="modal-foot"><button class="primary" id="keysClose">Close</button></div></div></div>`;
+  const close=()=>{root.innerHTML="";};root.querySelector("#keysClose").onclick=close;
+  root.querySelector(".modal-bg").onclick=e=>{if(e.target===root.querySelector(".modal-bg"))close();};}
+/* the sync's own sheet is now this one */
+openSyncKeys=openKeys;
+let goPending=0;
+document.addEventListener("keydown",e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||screenLocked||pendingEncrypted||document.getElementById("startLock"))return;
+  if(document.querySelector("#modalRoot .modal-bg,.ask-bg"))return;
+  const a=document.activeElement;if(a&&(/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a.isContentEditable))return;
+  const k=e.key,lk=k.toLowerCase();
+  if(goPending&&Date.now()-goPending<1500){goPending=0;const g=GO_KEYS[lk];if(g){e.preventDefault();e.stopImmediatePropagation();view=g[0];peopleMatrix=false;activeMeetingId=null;activeSyncId=null;syncSelectReset();renderApp();}return;}
+  goPending=0;
+  if(lk==="g"){e.preventDefault();goPending=Date.now();toast("Go to… T Today · S Sync · K Tickets · E Epics · P People · R Risks · I Insights · W Knowledge");return;}
+  /* inside a live call the sync's own keys (and its ?) take over */
+  if(view==="sync"&&!activeMeetingId&&activeSync())return;
+  if(k==="?"){e.preventDefault();openKeys();return;}
+  if(view!=="tickets"||!activeTicket())return;
+  if(lk==="u"){e.preventDefault();activeTab="updates";renderTicketDetail();setTimeout(()=>{const ta=document.getElementById("u-new");if(ta)ta.focus();},30);}
+  else if(/^[1-5]$/.test(k)){e.preventDefault();activeTab=["work","updates","hurdles","people","resolution"][+k-1];renderTicketDetail();enterPulse("detail");}
+  else if(k==="ArrowDown"||k==="ArrowUp"){const ids=[...document.querySelectorAll("#tkList .tcard")].map(c=>c.dataset.id),i=ids.indexOf(activeId),j=i+(k==="ArrowDown"?1:-1);
+    if(i>=0&&j>=0&&j<ids.length){e.preventDefault();activeId=ids[j];renderApp();const c=document.querySelector(`#tkList .tcard[data-id="${activeId}"]`);if(c)c.scrollIntoView({block:"nearest"});}}});
+/* ===================== MOTION =====================
+   Ported from Demand Desk. The "Full" motion level (⋯ → Motion). Everything here moves because
+   something happened or a value changed: the page powers on, a workspace sweeps in, readouts
+   roll to their new value, a covered ticket flies into the call's covered dots, a ticked agenda
+   item flies to the agenda's count, a save ripples across the dot grid. Calm and Off leave all
+   of it out. Replay — a period played back as a short film — is a button, so it works at any
+   level. Nothing here changes data. */
+const motionShow=()=>motionPref()==="show";
+const MO={boot:false,view:null,vals:new Map(),origin:null,cov:null,raf:0};
+
+/* ---------- power-on: the Today page draws itself, once per session ---------- */
+function moPowerOn(){const root=document.querySelector(".ck-in");if(!root)return;
+  const els=[...root.querySelectorAll(":scope>.ck-unit,:scope>.ck-sech,.ck-tiles>.ck-unit,.ck-grid>.ck-unit,.dash-grid>.dashcard")];
+  els.forEach((el,i)=>el.animate([{clipPath:"inset(0 100% 0 0)",opacity:.25},{clipPath:"inset(0 0 0 0)",opacity:1}],{duration:560,delay:Math.min(1500,85*i),easing:"cubic-bezier(.2,.8,.2,1)",fill:"backwards"}));
+  const m=document.getElementById("main");if(!m)return;const r=m.getBoundingClientRect(),l=document.createElement("i");l.className="mo-scanh";l.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px`;document.body.appendChild(l);
+  l.animate([{transform:"translateY(0)",opacity:.9},{transform:`translateY(${r.height}px)`,opacity:.15}],{duration:1300,easing:"cubic-bezier(.3,0,.3,1)"}).onfinish=()=>l.remove();}
+/* ---------- a workspace sweeps in behind a scan line ---------- */
+function moScan(){const m=document.getElementById("main");if(!m)return;const r=m.getBoundingClientRect(),l=document.createElement("i");l.className="mo-scanv";l.style.cssText=`left:${r.left}px;top:${r.top}px;height:${r.height}px`;document.body.appendChild(l);
+  l.animate([{transform:"translateX(0)",opacity:.9},{transform:`translateX(${r.width}px)`,opacity:.2}],{duration:440,easing:"cubic-bezier(.4,0,.2,1)"}).onfinish=()=>l.remove();
+  m.animate([{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0 0 0)"}],{duration:440,easing:"cubic-bezier(.4,0,.2,1)"});}
+/* ---------- readouts roll to their new value ---------- */
+const MO_ROLL="#main .bro-i .v,#main .ck-tile .ft>span:first-child,#main .ck-sub b,#main .sh-cov .v,#main .ck-sech .ck-lbl";
+function moRoll(boot){const ctx=[view,view==="tickets"?activeId:view==="epics"?activeEpicId:view==="sync"?activeSyncId:view==="people"?activePersonId:""].join("|");
+  document.querySelectorAll(MO_ROLL).forEach((el,i)=>{const tn=el.firstChild;if(!tn||tn.nodeType!==3||el._roll)return;const m=/^(\D*?)(\d+(?:\.\d+)?)(\s*\D*)$/.exec(tn.nodeValue);if(!m)return;
+    const lab=((el.parentElement.querySelector(".k")||{}).textContent||"")+(m[1]||""),key=ctx+"|"+lab+"|"+(lab?"":i),val=+m[2],prev=MO.vals.get(key);MO.vals.set(key,val);
+    const from=boot?0:prev;if(from==null||from===val)return;const dec=(m[2].split(".")[1]||"").length,t0=performance.now(),dur=boot?1100:560;el._roll=1;
+    const step=now=>{const p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,3);tn.nodeValue=m[1]+(from+(val-from)*e).toFixed(dec)+m[3];if(p<1)requestAnimationFrame(step);else el._roll=0;};requestAnimationFrame(step);});}
+/* ---------- a dot that flies from where something happened to where it counts ---------- */
+function moFly(x0,y0,to,col,done){if(!to)return;const r=to.getBoundingClientRect(),x1=r.left+r.width/2,y1=r.top+r.height/2,mx=(x0+x1)/2,my=Math.min(y0,y1)-70;
+  for(let i=0;i<6;i++){const d=document.createElement("i");d.className="mo-dot";d.style.cssText=`background:${col};width:${9-i}px;height:${9-i}px;opacity:${1-i*.15}`;document.body.appendChild(d);
+    d.animate([{transform:`translate(${x0}px,${y0}px)`},{transform:`translate(${mx}px,${my}px)`,offset:.5},{transform:`translate(${x1}px,${y1}px) scale(.6)`}],{duration:760,delay:i*42,easing:"cubic-bezier(.3,.1,.2,1)",fill:"both"})
+      .onfinish=()=>{d.remove();if(!i){to.classList.remove("mo-ping");void to.offsetWidth;to.classList.add("mo-ping");if(done)done();}};}}
+/* remember where a cover or a tick happened; fly once the page shows the result */
+function moMark(el,kind){if(!motionShow()||!el)return;const r=el.getBoundingClientRect(),dot=el.closest(".ag-row")&&el.closest(".ag-row").querySelector(":scope>i");
+  MO.origin={kind,x:r.left+Math.min(r.width/2,120),y:r.top+r.height/2,col:dot?getComputedStyle(dot).backgroundColor:"var(--good)",t:Date.now(),
+    cov:document.querySelectorAll(".sh-dots i.on").length,ag:document.querySelectorAll(".ag-row").length};}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#cap-save,[data-gecov],#ge-saveall,[data-agb]");if(!b||(b.id==="cap-save"&&b.dataset.covered==="1"))return;
+  moMark(b,b.dataset.agb!=null?"agenda":"cover");},true);
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.ctrlKey&&e.target&&e.target.id==="cap-said"){const b=document.getElementById("cap-save");if(b&&b.dataset.covered!=="1")moMark(b,"cover");}},true);
+function moLand(){const o=MO.origin;if(!o)return;if(Date.now()-o.t>8000){MO.origin=null;return;}if(document.querySelector("#modalRoot .modal-bg,.ask-bg"))return;
+  if(o.kind==="cover"){const on=[...document.querySelectorAll(".sh-dots i.on")];if(on.length<=o.cov)return;MO.origin=null;moFly(o.x,o.y,on[on.length-1],"var(--good)");}
+  else{if(document.querySelectorAll(".ag-row").length>=o.ag)return;MO.origin=null;const lb=[...document.querySelectorAll(".ck-sech .ck-lbl")].find(x=>/Agenda/.test(x.textContent));moFly(o.x,o.y,lb,o.col);}}
+/* ---------- a save sends one ring across the dot grid ---------- */
+function moRipple(el){if(!el||document.hidden)return;const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,cv=document.createElement("canvas"),W=innerWidth,H=innerHeight,dpr=window.devicePixelRatio||1;
+  cv.className="mo-rip";cv.width=W*dpr;cv.height=H*dpr;document.body.appendChild(cv);const c=cv.getContext("2d");c.scale(dpr,dpr);
+  const max=Math.hypot(Math.max(cx,W-cx),Math.max(cy,H-cy)),t0=performance.now(),P=20,band=38,col=DK.C["pen-2"]||"#1B4FA0";
+  const step=now=>{const p=(now-t0)/1200;if(p>=1){cv.remove();return;}const R=p*max;c.clearRect(0,0,W,H);c.fillStyle=col;
+    for(let x=Math.max(0,Math.floor((cx-R-band)/P)*P);x<=Math.min(W,cx+R+band);x+=P)for(let y=Math.max(0,Math.floor((cy-R-band)/P)*P);y<=Math.min(H,cy+R+band);y+=P){
+      const d=Math.hypot(x-cx,y-cy)-R;if(d>-band&&d<band){const k=1-Math.abs(d)/band;c.globalAlpha=k*(1-p)*.8;c.beginPath();c.arc(x,y,.8+k*2,0,6.2832);c.fill();}}
+    requestAnimationFrame(step);};requestAnimationFrame(step);}
+{const saved=markSaved;markSaved=function(){saved();if(motionShow())moRipple(document.getElementById("btnSave"));};}
+
+/* ---------- after anything is drawn ---------- */
+function motionAfterRender(){document.documentElement.classList.toggle("mo-show",motionShow());
+  if(!motionShow()){MO.view=view;MO.boot=true;return;}
+  const first=!MO.boot;if(first){MO.boot=true;if(view==="today"&&contentCount()>0&&document.querySelector(".ck-in"))moPowerOn();}else if(MO.view!==view)moScan();
+  MO.view=view;moRoll(first);moLand();}
+{const d=document.getElementById("main");if(d)new MutationObserver(()=>{if(!MO.raf)MO.raf=requestAnimationFrame(()=>{MO.raf=0;try{motionAfterRender();}catch(e){console.error(e);}});}).observe(d,{childList:true,subtree:true});}
+
+/* ===================== REPLAY — a period played back as a short film =====================
+   A dot per day, sized by what was captured that day (updates, ETAs, hurdles), coloured by the
+   team it was mostly about; the counters climb as the days pass; the last few events scroll by. */
+function replayData(from,to){if(to>todayStr())to=todayStr();const days=[];for(let d=from;d<=to&&days.length<800;d=addDays(1,d))days.push(d);
+  const act=new Map(),tm=new Map(),inP=d=>d&&d>=from&&d<=to,bump=(d,team,n)=>{act.set(d,(act.get(d)||0)+n);const m=tm.get(d)||{};m[team]=(m[team]||0)+n;tm.set(d,m);};
+  const ev=[];
+  state.tickets.forEach(t=>{const lbl=t.ticketId||clip(t.title,30);
+    t.updates.forEach(u=>{const d=dstr(new Date(u.ts));if(inP(d))bump(d,t.team,1);});
+    if(inP(t.raisedDate))ev.push({d:t.raisedDate,k:"new",tx:"Raised "+lbl+" — "+clip(t.title,50)});
+    if(isClosed(t)&&inP(t.closedDate))ev.push({d:t.closedDate,k:"done",tx:"Closed "+lbl});
+    promisesInOrder(t).forEach((p,i,arr)=>{if(!inP(p.givenOn))return;bump(p.givenOn,t.team,1);
+      if(i&&p.eta&&arr[i-1].eta&&p.eta>arr[i-1].eta)ev.push({d:p.givenOn,k:"slip",tx:lbl+" slipped to "+fmtDate(p.eta)});});
+    t.hurdles.forEach(h=>{if(inP(h.raisedOn)){bump(h.raisedOn,t.team,1);ev.push({d:h.raisedOn,k:"hurdle",tx:"Hurdle on "+lbl+" — "+clip(h.text||HURDLE_KINDS[h.kind].label,50)});}});});
+  /* a call counts: each ticket covered in it is something captured that day */
+  state.syncs.forEach(s=>{if(!inP(s.date))return;const n=s.covered.filter(c=>c.done).length;if(n)bump(s.date,s.team,n);
+    if(s.closed)ev.push({d:s.date,k:"sync",tx:(s.title||teamOf(s.team).name+" sync")+" — "+n+" covered"});});
+  state.mentions.forEach(m=>{if(inP(m.mentionedOn))ev.push({d:m.mentionedOn,k:"note",tx:"Incident — "+clip(m.title||"(unnamed)",60)});});
+  state.incidents.forEach(x=>{if(inP(x.date))ev.push({d:x.date,k:"fail",tx:"Failure logged — "+clip(x.title||"(untitled)",60)});});
+  const pen=new Map();tm.forEach((m,d)=>{const top=Object.entries(m).sort((a,b)=>b[1]-a[1])[0][0];pen.set(d,teamCk(top));});
+  ev.sort((a,b)=>a.d.localeCompare(b.d));return {days,act,pen,ev};}
+const RP_KIND={new:["pen-2","Raised"],done:["pen-3","Closed"],slip:["pen-1","ETAs slipped"],hurdle:["pen-4","Hurdles"],sync:["pen-5","Syncs held"],note:["pen-6","Incidents noted"]};
+function openReplay(from,to,title){const D=replayData(from,to),N=D.days.length;if(!N){toast("Nothing in that period yet",true);return;}
+  const ov=document.createElement("div");ov.className="rp-bg";
+  ov.innerHTML=`<canvas></canvas><div class="rp-bar"><span class="rp-t">Replay · ${esc(title)}</span><button class="sm" id="rpAgain">↻ Again</button><button class="sm primary" id="rpClose">Close</button></div>`;
+  document.body.appendChild(ov);const cv=ov.querySelector("canvas"),c=cv.getContext("2d"),C=DK.C,dur=Math.max(6500,Math.min(16000,N*48));let t0=performance.now(),raf=0,dead=false;
+  const max=Math.max(1,...D.act.values()),cum=[];{let a=0,i=0;const k={new:0,done:0,slip:0,hurdle:0,sync:0,note:0,fail:0};D.days.forEach(d=>{a+=D.act.get(d)||0;while(i<D.ev.length&&D.ev[i].d<=d){k[D.ev[i].k]++;i++;}cum.push({a,ei:i,...k});});}
+  const mono=DK.MONO,L=(tx,x,y,o)=>DK.label(c,tx,x,y,o),mon=d=>{const x=new Date(d+"T00:00:00");x.setDate(x.getDate()-((x.getDay()+6)%7));return dstr(x);};
+  const first=mon(D.days[0]),wkOf=d=>Math.floor(Math.round((new Date(d+"T00:00:00")-new Date(first+"T00:00:00"))/864e5)/7),weeks=wkOf(D.days[N-1])+1;
+  const draw=now=>{if(dead)return;const dpr=window.devicePixelRatio||1,W=ov.clientWidth,H=ov.clientHeight;if(cv.width!==W*dpr||cv.height!==H*dpr){cv.width=W*dpr;cv.height=H*dpr;}
+    c.setTransform(dpr,0,0,dpr,0,0);c.globalAlpha=1;c.fillStyle=C.paper;c.fillRect(0,0,W,H);
+    const p=Math.min(1,(now-t0)/dur),fp=p*N,di=Math.min(N-1,Math.floor(fp)),S=cum[di],pad=Math.max(36,W*.06),side=Math.min(300,W*.24),gx=pad,gw=W-pad*2-side-30,top=150;
+    L(String(title).toUpperCase(),pad,62,{size:10,spacing:2.4,align:"left",color:C["ink-3"]});
+    L(new Date(D.days[di]+"T00:00:00").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"long",year:"numeric"}),pad,100,{font:mono,size:30,weight:500,align:"left",color:C.ink});
+    const cell=Math.max(9,Math.min(gw/weeks,(H-top-230)/7,64)),ox=gx+(gw-cell*weeks)/2;
+    ["M","T","W","T","F","S","S"].forEach((d,r)=>L(d,ox-14,top+r*cell+cell/2,{size:8,color:C["ink-3"]}));
+    D.days.forEach((d,j)=>{const wk=wkOf(d),r=(new Date(d+"T00:00:00").getDay()+6)%7,x=ox+wk*cell+cell/2,y=top+r*cell+cell/2,age=fp-j,a=D.act.get(d)||0;
+      if(d.slice(8)==="01"||(j===0&&+d.slice(8)<=20))L(new Date(d+"T00:00:00").toLocaleDateString("en-GB",{month:"short"}).toUpperCase(),x,top-14,{size:8,spacing:1.4,color:C["ink-3"]});
+      if(age<0||!a){DK.dot(c,x,y,age<0?1:1.3,C["ink-4"],age<0?.7:1);return;}
+      const k=Math.min(1,age/1.6),e=1-Math.pow(1-k,3),R=Math.min(cell*.34,cell*.07+Math.sqrt(a/max)*cell*.27),col=C[D.pen.get(d)]||C["pen-2"];
+      DK.dot(c,x,y,R*(k<1?e*1.25-(e*.25*k):1),col,.92);if(k<1)DK.ring(c,x,y,R+10*k,col,(1-k)*.6);});
+    {const d=D.days[di],r=(new Date(d+"T00:00:00").getDay()+6)%7;DK.ring(c,ox+wkOf(d)*cell+cell/2,top+r*cell+cell/2,Math.min(cell*.5,14),C.ink,.9,1.2);}
+    const sx=W-pad-side;let sy=top+6;c.globalAlpha=1;
+    L("THINGS CAPTURED",sx,sy,{size:9,spacing:2,align:"left",color:C["ink-3"]});
+    {const prev=di?cum[di-1].a:0,v=prev+(S.a-prev)*(fp-di),str=String(Math.round(v)),cellM=Math.min(7,side/(V2.matrixLayout(str).cols+1));V2.matrixText(c,C,str,sx,sy+14,cellM,C.ink);sy+=14+cellM*8+22;}
+    Object.entries(RP_KIND).forEach(([k,[pn,lb]])=>{DK.dot(c,sx+4,sy,3.2,C[pn]);L(lb.toUpperCase(),sx+16,sy,{size:9,spacing:1.6,align:"left",color:C["ink-3"]});L(String(S[k]),sx+side-4,sy,{font:mono,size:20,weight:500,align:"right",color:C.ink});sy+=34;});
+    const ty=H-150;L("AS IT HAPPENED",pad,ty-22,{size:9,spacing:2,align:"left",color:C["ink-3"]});
+    for(let n=0;n<4;n++){const e=D.ev[S.ei-1-n];if(!e)break;const a=1-n*.24,kk=RP_KIND[e.k]||["pen-1"];DK.dot(c,pad+4,ty+n*24,3,C[kk[0]],a);
+      L(fmtDate(e.d).slice(0,5),pad+16,ty+n*24,{font:mono,size:10.5,weight:400,align:"left",color:C["ink-3"]});c.globalAlpha=a;L(e.tx,pad+68,ty+n*24,{size:13,weight:n?400:600,align:"left",color:C.ink});c.globalAlpha=1;}
+    for(let x=pad;x<W-pad;x+=8)DK.dot(c,x,H-36,x<pad+(W-pad*2)*p?1.6:.9,x<pad+(W-pad*2)*p?C.ink:C["ink-4"]);
+    if(p<1)raf=requestAnimationFrame(draw);else L(`${N} days · ${S.a} things captured · ${S.done} closed · ${S.slip} slips · ${S.sync} syncs`,W-pad,100,{font:mono,size:12,weight:400,align:"right",color:C["ink-2"]});};
+  const close=()=>{dead=true;cancelAnimationFrame(raf);document.removeEventListener("keydown",key,true);ov.remove();};
+  const key=e=>{if(e.key==="Escape"){e.preventDefault();e.stopImmediatePropagation();close();}};document.addEventListener("keydown",key,true);
+  ov.querySelector("#rpClose").onclick=close;ov.querySelector("#rpAgain").onclick=()=>{cancelAnimationFrame(raf);t0=performance.now();raf=requestAnimationFrame(draw);};
+  raf=requestAnimationFrame(draw);}
+/* ===================== MEMORY AND LOOKING BACK =====================
+   Ported from Demand Desk. Seen before: incident notes, meetings, syncs, decisions, failures and
+   roll-call lines that share a ticket's rarer words — the lookalike panel already finds tickets
+   and patterns; this finds what was SAID about the same thing. Also under an incident note.
+   A readable copy: everything as Markdown files in folders by year, readable in Notepad
+   without the app. */
+
+/* ---------- Seen before ---------- */
+const SB_STOP=new Set(("that this with from have will what when where which into been were they them their there then than also only just more most some such very your about after before again "+
+  "because being both down during each here once other over same should through under until while would could shall must does doing done make made need needs needed please thanks thank "+
+  "regards today tomorrow yesterday week weeks month days check checked call called mail email sent send team issue issues change changes changed ticket tickets note notes sync "+
+  "data report work working okay sure like still asked said told want wants given using used test tested testing fine good able already they're vendor").split(" "));
+function sbTokens(s){const out=new Set();String(s||"").toLowerCase().replace(/[a-z0-9_\/]{4,}/g,w=>{if(SB_STOP.has(w))return "";if(/^\d+$/.test(w)&&w.length<5)return "";out.add(w);return "";});return out;}
+const SB_PEN={Ticket:"pen-2","Incident note":"pen-6",Meeting:"pen-4",Sync:"pen-4",Decision:"pen-3",Failure:"pen-1","Roll-call":"pen-5"};
+/* the index is rebuilt only after the data changes (editSeq) */
+function sbIndex(){const c=sbIndex;if(c.docs&&c.seq===editSeq&&c.st===state)return c;const docs=[];
+  const add=(d,text)=>{d.tok=sbTokens(text);if(d.tok.size)docs.push(d);};
+  state.tickets.forEach(t=>add({k:"Ticket",id:t.id,label:ticketLabel(t),date:t.raisedDate||dstr(new Date(t.createdAt||Date.now())),go:()=>gotoTicket(t.id,"work")},
+    [t.title,t.description,t.updates.map(u=>u.text).join(" "),t.hurdles.map(h=>h.text+" "+(h.resolution||"")).join(" "),
+     t.resolution?[t.resolution.symptom,t.resolution.cause,t.resolution.steps].join(" "):""].join(" ")));
+  state.mentions.forEach(m=>add({k:"Incident note",id:m.id,label:m.title||"(unnamed incident)",date:m.mentionedOn,
+    go:()=>{activeMentionId=m.id;knowledgeTab="mentions";view="knowledge";renderApp();}},mentionText(m)+" "+(m.ref||"")));
+  state.meetings.forEach(m=>add({k:"Meeting",id:m.id,label:m.title||"Meeting",date:m.date,go:()=>openCall("meeting",m.id)},
+    [m.title,m.notes,m.points.map(p=>p.text).join(" "),m.actions.map(a=>a.text+" "+(a.resolution||"")).join(" ")].join(" ")));
+  state.syncs.forEach(s=>add({k:"Sync",id:s.id,label:s.title||teamOf(s.team).name+" sync",date:s.date,go:()=>openCall("sync",s.id)},
+    [s.notes,s.points.map(p=>p.text).join(" "),s.actions.map(a=>a.text+" "+(a.resolution||"")).join(" ")].join(" ")));
+  state.decisions.forEach(x=>add({k:"Decision",id:x.id,label:clip(x.text,80),date:x.date,go:()=>{knowledgeTab="decisions";view="knowledge";renderApp();}},x.text));
+  state.incidents.forEach(x=>add({k:"Failure",id:x.id,label:x.title||"(untitled failure)",date:x.date,go:()=>{activeIncidentId=x.id;perfView="log";view="perf";renderApp();}},
+    [x.title,x.narrative,x.inference,x.vendorResponse,x.timeline.map(s=>s.what).join(" ")].join(" ")));
+  state.rollcalls.forEach(r=>{if(r.incidents.items.length||r.note)add({k:"Roll-call",id:r.id,label:teamOf(r.team).name+" roll-call · "+fmtDate(r.date),date:r.date,
+    go:()=>{if(r.syncId)openCall("sync",r.syncId);else toast("That roll-call isn't tied to a sync");}},
+    [r.note,r.incidents.items.map(i=>i.text).join(" "),Object.values(r.incidents.followups).map(f=>f.answer).join(" ")].join(" "));});
+  const df=new Map();docs.forEach(d=>d.tok.forEach(w=>df.set(w,(df.get(w)||0)+1)));
+  Object.assign(c,{docs,df,N:docs.length,seq:editSeq,st:state});return c;}
+/* scored by shared rare words — the rarer, the more */
+function seenBefore(text,skip){const {docs,df,N}=sbIndex(),q=sbTokens(text),idf=w=>Math.log((N+1)/((df.get(w)||0)+.5)),cut=Math.log((N+1)/(Math.max(4,N*.03)+.5));
+  const rare=[...q].filter(w=>idf(w)>=cut),out=[];
+  docs.forEach(d=>{if(skip&&skip(d))return;let s=0;const why=[];
+    rare.forEach(w=>{if(d.tok.has(w)){s+=idf(w);if(why.length<4)why.push(w);}});
+    if(s>=Math.max(1.7*cut,2)&&why.length>=2)out.push({d,s,why});});
+  return out.sort((a,b)=>b.s-a.s||String(b.d.date).localeCompare(String(a.d.date))).slice(0,6);}
+function seenListHTML(hits,empty){if(!hits.length)return `<div class="bempty">${empty}</div>`;
+  return hits.map((h,i)=>`<div class="sb-r" data-sbi="${i}" style="--pen:var(--${SB_PEN[h.d.k]||"ink-3"})" title="${esc(h.d.k)} — shares ${esc(h.why.join(", "))}"><i></i>
+    <span class="t">${esc(h.d.label)}<span class="sb-why">${esc(h.d.k)} · ${fmtDate(h.d.date)} · ${h.why.map(w=>`<b>${esc(w)}</b>`).join(" ")}</span></span></div>`).join("");}
+function wireSeen(host,hits){host.querySelectorAll("[data-sbi]").forEach(el=>el.onclick=()=>{const h=hits[+el.dataset.sbi];if(h)h.d.go();});}
+/* on a ticket: what was said elsewhere about the same thing (tickets have their own lookalike panel) */
+function drawTicketSeen(host,t){if(!host)return;const hits=seenBefore([t.title,t.description,t.hurdles.map(h=>h.text).join(" ")].join(" "),d=>d.k==="Ticket"||(d.k==="Sync"&&false));
+  if(!hits.length){host.innerHTML="";return;}
+  host.innerHTML=`<div class="sec-title"><h3>Seen before in your notes</h3><div class="ln"></div><span class="faint" style="font-size:11px">incident notes, calls, decisions and failures that share its rarer words</span></div>
+    <div class="sb-list">${seenListHTML(hits,"")}</div>`;wireSeen(host,hits);}
+/* under an incident note: tickets and other notes that share its words */
+function drawMentionSeen(host,m){if(!host)return;const hits=seenBefore(mentionText(m),d=>d.id===m.id||d.k==="Incident note");
+  host.innerHTML=hits.length?`<div class="lookwrap"><div class="lk-h">Seen before — tickets, calls and failures that share its words</div><div class="sb-list">${seenListHTML(hits,"")}</div></div>`:"";wireSeen(host,hits);}
+
+/* ---------- a readable copy: Markdown by year ---------- */
+const rcSafe=s=>String(s||"").replace(/[\\/:*?"<>|\r\n\t]+/g," ").replace(/\s+/g," ").trim().slice(0,80)||"untitled";
+const rcYear=d=>/^\d{4}/.test(d||"")?String(d).slice(0,4):"undated";
+function rcFiles(){const F={},put=(p,lines)=>{let k=p,i=2;while(F[k])k=p.replace(/\.md$/,` (${i++}).md`);F[k]=lines.filter(x=>x!==null).join("\n")+"\n";};
+  const L=(k,v)=>v?`- **${k}:** ${String(v).replace(/\n/g," ")}`:null,ts=x=>fmtTs(x);
+  state.tickets.forEach(t=>{const ps=promisesInOrder(t);
+    put(`${rcYear(t.raisedDate)}/Tickets/${rcSafe((t.ticketId?t.ticketId+" ":"")+t.title)}.md`,[`# ${t.ticketId?t.ticketId+" — ":""}${t.title||"(untitled)"}`,"",
+      L("Team",teamOf(t.team).name),L("Source",t.source),L("My status",MY_STATUS[t.myStatus].label),L("Their status",t.theirStatus),L("Priority",t.priority),
+      L("Raised",t.raisedDate&&fmtDate(t.raisedDate)),L("Due",t.dueDate&&fmtDate(t.dueDate)),L("Closed",t.closedDate&&fmtDate(t.closedDate)),
+      L("People",t.assignees.map(personName).join(", ")),L("Epic",t.epicId&&(epicById(t.epicId)||{}).name),L("Tags",t.tags.join(", ")),L("Evidence",t.evidence),"",
+      t.description?"## Description\n\n"+t.description+"\n":null,
+      ps.length?"## ETAs they gave\n\n"+ps.map((p,i)=>`- ${fmtDate(p.eta)} — given ${fmtDate(p.givenOn)}${i&&p.eta>ps[i-1].eta?" (pushed later)":""}${p.note?" · "+p.note:""}`).join("\n")+"\n":null,
+      t.updates.length?"## Updates\n\n"+t.updates.slice().sort((a,b)=>a.ts-b.ts).map(u=>`- **${ts(u.ts)}** — ${u.text.replace(/\n/g," ")}`).join("\n")+"\n":null,
+      t.hurdles.length?"## Hurdles\n\n"+t.hurdles.map(h=>`- ${HURDLE_KINDS[h.kind].label}: ${h.text}${h.owner?" ("+h.owner+")":""} — raised ${fmtDate(h.raisedOn)}${h.resolvedOn?", cleared "+fmtDate(h.resolvedOn)+(h.resolution?": "+h.resolution:""):", still open"}`).join("\n")+"\n":null,
+      t.subtasks.length?"## Steps\n\n"+t.subtasks.map(x=>`- [${x.done?"x":" "}] ${x.title}${x.note?" — "+x.note:""}`).join("\n")+"\n":null,
+      t.resolution?"## Resolution\n\n"+[L("Symptom",t.resolution.symptom),L("Cause",t.resolution.cause),L("Steps",t.resolution.steps),L("Notes",t.resolution.notes)].filter(Boolean).join("\n")+"\n":null]);});
+  state.syncs.forEach(s=>{const said=[];state.tickets.forEach(t=>t.updates.forEach(u=>{if(u.syncId===s.id)said.push(`- **${t.ticketId||t.title}** — ${u.text.replace(/\n/g," ")}`);}));
+    const rc=rollcallForSync(s.id),decs=state.decisions.filter(d=>d.syncId===s.id);
+    put(`${rcYear(s.date)}/Syncs/${s.date} ${rcSafe(s.title||teamOf(s.team).name+" sync")}.md`,[`# ${s.title||teamOf(s.team).name+" sync"} — ${fmtDate(s.date)}`,"",L("Team",teamOf(s.team).name),L("Attendees",s.attendees),
+      L("Length",s.startedAt&&s.closedAt?durTxt(s.closedAt-s.startedAt):""),"",said.length?"## What they said\n\n"+said.join("\n")+"\n":null,
+      rc?"## Their numbers\n\n"+rollSummaryLine(rc).replace(/&amp;/g,"&")+(rc.incidents.items.length?"\n\nIncidents:\n"+rc.incidents.items.map(i=>"- "+i.text).join("\n"):"")+(rc.note?"\n\nThey said: "+rc.note:"")+"\n":null,
+      s.points.length?"## Points raised\n\n"+s.points.map(p=>`- ${p.text}${p.by?" ("+p.by+")":""}`).join("\n")+"\n":null,
+      s.actions.length?"## Action points\n\n"+s.actions.map(a=>`- [${a.done?"x":" "}] ${a.text}${a.owner?" — "+a.owner:""}${a.due?" · due "+fmtDate(a.due):""}${a.resolution?" → "+a.resolution:""}`).join("\n")+"\n":null,
+      decs.length?"## Decided\n\n"+decs.map(d=>"- "+d.text).join("\n")+"\n":null,s.notes?"## Notes\n\n"+s.notes+"\n":null]);});
+  state.meetings.forEach(m=>put(`${rcYear(m.date)}/Meetings/${m.date} ${rcSafe(m.title||"Meeting")}.md`,[`# ${m.title||"Meeting"} — ${fmtDate(m.date)}`,"",L("Kind",MEETING_KINDS[m.kind].label),L("Attendees",m.attendees),"",
+    m.points.length?"## Points\n\n"+m.points.map(p=>"- "+p.text).join("\n")+"\n":null,
+    m.actions.length?"## Action points\n\n"+m.actions.map(a=>`- [${a.done?"x":" "}] ${a.text}${a.owner?" — "+a.owner:""}${a.resolution?" → "+a.resolution:""}`).join("\n")+"\n":null,m.notes?"## Notes\n\n"+m.notes+"\n":null]));
+  state.mentions.forEach(m=>put(`${rcYear(m.mentionedOn)}/Incident notes/${m.mentionedOn} ${rcSafe(m.title)}.md`,[`# ${m.title||"(unnamed incident)"}`,"",L("Team",teamOf(m.team).name),L("Mentioned",fmtDate(m.mentionedOn)),
+    L("Where it stands",MENTION_STATUS[m.status].label),L("Their reference",m.ref),L("Area",m.area),"",L("What happened",m.what),L("What they did",m.action),L("What would stop it",m.prevent)]));
+  state.incidents.forEach(x=>put(`${rcYear(x.date)}/Failures/${x.date} ${rcSafe(x.title)}.md`,[`# ${x.title||"(untitled failure)"}`,"",L("Team",x.team&&teamOf(x.team).name),L("Date",fmtDate(x.date)),
+    L("Failure modes",x.kinds.map(k=>FAIL_KINDS[k].label).join(" · ")),"",x.narrative?"## What happened\n\n"+x.narrative+"\n":null,x.inference?"## My reading (not a documented fact)\n\n"+x.inference+"\n":null]));
+  state.epics.forEach(e=>put(`Epics/${rcSafe((e.code?e.code+" ":"")+e.name)}.md`,[`# ${e.name}`,"",L("Code",e.code),L("Owner",e.owner),L("Target",e.targetDate&&fmtDate(e.targetDate)),L("Health",EPIC_HEALTH[e.health].label),
+    L("Headline",e.headline.text),"",e.description?"## Description\n\n"+e.description+"\n":null,"## Tickets\n\n"+(ticketsForEpic(e.id).map(t=>`- ${ticketLabel(t)} — ${MY_STATUS[t.myStatus].label}`).join("\n")||"_none_")+"\n"]));
+  state.people.forEach(p=>put(`People/${rcSafe(p.name)}.md`,[`# ${p.name}`,"",L("Team",teamOf(p.team).name),L("Role",p.role),p.note?"\n"+p.note+"\n":null,
+    p.skills.length?"## Skills\n\n"+p.skills.map(s=>`- ${s.skill}: ${s.history.map(h=>h.rating+" ("+fmtDate(h.on)+")").join(" → ")}`).join("\n")+"\n":null,
+    p.observations.length?"## Observations\n\n"+p.observations.slice().sort((a,b)=>a.date<b.date?-1:1).map(o=>`- ${fmtDate(o.date)} · ${OBS_KINDS[o.kind].label} — ${o.text}`).join("\n")+"\n":null]));
+  if(state.decisions.length)put("Decisions.md",["# Decisions","",...state.decisions.slice().sort((a,b)=>a.date<b.date?-1:1).map(d=>`- **${fmtDate(d.date)}** — ${d.text}${d.by?" ("+d.by+")":""}`)]);
+  if(state.risks.length)put("Risks.md",["# Risks","",...state.risks.map(r=>`## ${r.title}\n\n${[L("Severity",RISK_SEV[r.severity].label),L("Status",RISK_STATUS[r.status].label),L("Owner",r.owner),L("What it is",r.detail),L("What we're doing",r.mitigation)].filter(Boolean).join("\n")}\n`)]);
+  state.patterns.forEach(p=>put(`Patterns/${rcSafe(p.title)}.md`,[`# ${p.title}`,"",L("Symptom",p.symptom),L("Cause",p.cause),"",p.steps?"## Fix\n\n"+p.steps+"\n":null]));
+  if(state.contacts.length)put("Contacts.md",["# Contacts","",...state.contacts.map(c=>`- **${c.name}**${c.stack?" — "+c.stack:""}${c.org?" · "+c.org:""}${c.contact?" · "+c.contact:""}`)]);
+  put("README.md",["# Team Desk — a readable copy",`_Written ${fmtDate(todayStr())}._`,"","Everything in your Team Desk file, as plain text, so it can be read in Notepad without the app.",
+    "Tickets, syncs, meetings, incident notes and failures are in folders by year; epics, people, patterns and the registers are at the top.","",
+    "This is a copy for reading. Your data still lives in your Team Desk file — nothing here is read back."]);
+  return F;}
+function readableCopyDue(today){const t=today||todayStr(),m=+t.slice(5,7),d=+t.slice(8,10),yr=m===12?+t.slice(0,4):+t.slice(0,4)-1;
+  if(!(m===12&&d>=15)&&m!==1)return null;return uiPref("rcYear","")===String(yr)?null:yr;}
+async function openReadableCopy(){const F=rcFiles(),n=Object.keys(F).length,years=[...new Set(Object.keys(F).map(k=>k.split("/")[0]).filter(x=>/^\d{4}$/.test(x)))].sort();
+  const go=await askOk(`${n} Markdown files — tickets, syncs, meetings, incident notes and failures in folders by year${years.length?" ("+years.join(", ")+")":""}, plus epics, people, patterns and the registers. `+
+    "Pick a folder and Team Desk writes them there; files from an earlier copy are overwritten. Your data file isn't changed.",{title:"A readable copy",ok:"Choose a folder…"});
+  if(!go)return;if(window.MOCKUP||SELFTEST){toast("Mockup — nothing is written to disk");return;}
+  if(!window.showDirectoryPicker){toast("This browser can't write to a folder — use Edge or Chrome",true);return;}
+  try{const root=await showDirectoryPicker({mode:"readwrite"});let done=0;markWorking(true);
+    for(const [path,text] of Object.entries(F)){const parts=path.split("/"),file=parts.pop();let dir=root;for(const p of parts)dir=await dir.getDirectoryHandle(p,{create:true});
+      const fh=await dir.getFileHandle(file,{create:true}),w=await fh.createWritable();await w.write(text);await w.close();done++;}
+    markWorking(false);const due=readableCopyDue();if(due)setUiPref("rcYear",String(due));toast(`Wrote ${done} files to ${root.name}`);if(view==="today")renderApp();}
+  catch(e){markWorking(false);if(e.name!=="AbortError")toast("Couldn't write the copy: "+e.message,true);}}
 /* ---------- Today cockpit ---------- */
 const PIPE_ST=["new","progress","review","done"];   /* blocked tickets sit at In progress, drawn red */
 const PIPE_LBL={new:"NEW",progress:"IN PROGRESS",review:"REVIEW",done:"DONE 30D"};
@@ -8613,7 +9311,7 @@ function cockpitHTML(agHtml){const c=cockpitCounts(),worst=c.missed.reduce((m,t)
         <div class="ck-sub"><b>${c.open.length}</b> open &nbsp;·&nbsp; <b class="${c.blocked.length?"bad":""}">${c.blocked.length}</b> blocked &nbsp;·&nbsp; <b class="${c.missed.length?"bad":""}">${c.missed.length}</b> past ETA &nbsp;·&nbsp; ${ns?`next sync <b>${ns.nx.inDays===0?"today":ns.nx.inDays===1?"tomorrow":"in "+ns.nx.inDays+" d"}</b> (${esc(ns.tm.name)})`:"no sync days set"}</div>
         <button class="ck-search" id="ckSearch"><span class="caret"></span>Find a ticket, a person, an update, a hurdle…<kbd>Ctrl K</kbd></button>
         <div class="ck-acts"><button class="primary" id="ckNew">＋ New ticket</button><button id="ckSync">🎙 ${live.length?"Resume sync":"Start a sync"}</button><button id="ckAgenda">Point to raise</button><button id="ckBrief">Boss brief</button><button id="ckScore">Scorecard</button></div></div>
-      <div class="ck-clock"><div class="ck-lbl" style="text-align:right">local · offline · ${state.settings.autosave?"autosave on":"autosave off"}</div><div class="big" id="ckClock"></div></div></div>
+      <div class="ck-clock"><div class="ck-lbl" style="text-align:right">local · offline · ${state.settings.autosave?"autosave on":"autosave off"}</div><div class="big"><canvas id="ckClockM" title="The time — the minutes wipe in as they change"></canvas><small id="ckClock"></small></div></div></div>
     <div class="ck-banners">${state.settings.encryption?"":`<div class="banner" id="encBanner">
       <span>🔓 <b>Not encrypted.</b> This file holds named colleagues, skill ratings and commitment history — worth protecting on a work laptop.</span>
       <button class="primary sm" id="bnEnc">Set master password</button></div>`}
@@ -8647,8 +9345,12 @@ function mountCockpit(host){const {dot,ring,dotArc,dotRing,label,C,scope,rng,TAU
   const br=q("#bnResume");if(br)br.onclick=()=>openCall("sync",c.live[0].id);
   q("#ckPipeU").onclick=()=>goTickets(OPEN_STATUSES.slice());
   host.querySelectorAll(".ck-ep").forEach(el=>el.onclick=()=>{activeEpicId=el.dataset.e;view="epics";renderApp();});
-  const bc=q("#ckClock");if(bc){const d=new Date();bc.innerHTML=`${p2(d.getHours())}:${p2(d.getMinutes())}<small>:${p2(d.getSeconds())}</small>`;}
+  const bc=q("#ckClock");if(bc){const d=new Date();bc.textContent=":"+p2(d.getSeconds());}
   const mv=motionOn(),today=todayStr();
+  /* the clock: HH:MM in the dot-matrix font; the colon blinks; a new minute wipes in */
+  {const cv=q("#ckClockM");if(cv)scope(cv,(ctx,w,h,t,dt,s)=>{const d=new Date(),hm=p2(d.getHours())+":"+p2(d.getMinutes()),str=mv&&d.getSeconds()%2?hm.replace(":",";"):hm;
+    if(s.cur!==hm){s.from=s.cur||hm;s.cur=hm;s.t0=t;}const cell=h/7,x=w-V2.matrixLayout(hm).cols*cell;
+    if(s.from!==hm&&t-s.t0<900)V2.matrixWipe(ctx,C,s.from,hm,x,0,cell,t-s.t0,C.ink,C["pen-2"]);else V2.matrixText(ctx,C,str,x,0,cell,C.ink);});}
   /* hero: a flow field, one stream colour per status, denser where more tickets sit */
   {const N=mv?520:0,P=[],r=rng(7);
     const ws=(()=>{const k={new:0,progress:0,blocked:0,review:0,done:0};state.tickets.forEach(t=>{if(k[t.myStatus]!=null)k[t.myStatus]++;});
@@ -8988,6 +9690,8 @@ function stTexts(o,k,out){out=out||[];
 function stPanel(){let p=document.getElementById("stPanel");if(!p){p=document.createElement("div");p.id="stPanel";document.body.appendChild(p);}return p;}
 async function runSelfTest(){
   const R=[],sec=n=>R.push({sec:n}),ok=(name,pass,detail)=>{R.push({name,pass:!!pass,detail:pass?"":String(detail==null?"":detail)});};
+  const popups=[],wc=window.confirm,wp=window.prompt,wa=window.alert;
+  window.confirm=m=>{popups.push("confirm: "+m);return false;};window.prompt=m=>{popups.push("prompt: "+m);return null;};window.alert=m=>{popups.push("alert: "+m);};
   const errs=[],onErr=e=>errs.push(String((e&&(e.message||(e.reason&&(e.reason.message||e.reason))))||"error"));
   window.addEventListener("error",onErr);window.addEventListener("unhandledrejection",onErr);
   const sleep=ms=>new Promise(r=>setTimeout(r,ms)),clone=o=>JSON.parse(JSON.stringify(o)),panel=stPanel(),t0=Date.now();
@@ -9090,6 +9794,46 @@ async function runSelfTest(){
    ok("Search results drop down over the page, not under it",(+h.zIndex||0)>(+m.zIndex||0),`header ${h.zIndex} · page ${m.zIndex}`);}
   ok("One look: only Bench (Paper / Backlit) is offered",Object.keys(THEME_OPTS).every(k=>k.startsWith("bench"))&&benchOn());
 
+  prog("checking the look…");
+  sec("Instrument v2, one look, memory, motion");
+  fresh();
+  {const p1=askText("Self-test question",{value:"a"});await sleep(40);const inp=document.querySelector(".ask-bg input");if(inp)inp.value="Self-test answer";
+   const okb=document.querySelector('.ask-bg [data-a="ok"]');if(okb)okb.click();const v1=await p1;
+   const p2=askOk("Self-test?");await sleep(40);document.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true}));const v2=await p2;
+   ok("In-app dialogs: OK answers, Esc cancels",v1==="Self-test answer"&&v2===false&&!document.querySelector(".ask-bg"),JSON.stringify([v1,v2]));}
+  {view="tickets";activeId="st-e";renderApp();const n=state.tickets.length;const del=document.getElementById("tkDel");if(del)del.click();
+   const gone=state.tickets.length===n-1&&!state.tickets.some(t=>t.id==="st-e");const ub=undoBtn();if(ub)ub.click();
+   ok("Delete with Undo: a ticket goes without a question, and Undo brings it back",gone&&!!ub&&state.tickets.some(t=>t.id==="st-e"));}
+  {view="today";renderApp();document.activeElement&&document.activeElement.blur&&document.activeElement.blur();
+   key("g");key("k");const went=view==="tickets";activeId="st-a";renderApp();key("2");const tab=activeTab==="updates";
+   key("?");const ks=!!document.querySelector("#modalRoot .keys");document.getElementById("modalRoot").innerHTML="";activeTab="work";
+   ok("Keys: G then a letter moves between workspaces, 1–5 switch a ticket's tabs, ? lists them",went&&tab&&ks,`go ${went} · tab ${tab} · ? ${ks}`);}
+  {view="tickets";activeId="st-a";activeTab="work";renderApp();await sleep(60);const d=document.getElementById("detail"),left=(d.textContent.match(/🗑|📌|🚥|⛓/g)||[]).length;
+   ok("Line icons: the page's emoji are drawn as line icons",!!document.querySelector("svg.ic")&&!left,`emoji left: ${left}`);
+   ok("A ticket's ETAs drawn as a rail when there's more than one",!!d.querySelector("canvas#w-rail"));
+   ok("The Work tab: no second status control, fields in groups",!d.querySelector("#w-my")&&d.querySelectorAll(".mg").length>=2);
+   ok("Status segments carry a sliding indicator",(await sleep(40),!!document.querySelector("#tk-seg .sgi")));}
+  {const d0=dirty;dirty=true;renderSaveState();const lit=!!document.querySelector("#saveState .vic.nm,#saveState .vic.stale");dirty=d0;renderSaveState();
+   ok("Instrument v2: the save light shows its state",lit);
+   ok("Instrument v2: the matrix font lays out a clock",V2.matrixLayout("12:34").cols===25);}
+  {const m=normMention({id:"st-mq",team:"portal",title:"Sample posting quokka job overran",what:"wombat rerun"}),mt=normMeeting({id:"st-mtq",date:addDays(-9),title:"Sample review",notes:"the quokka posting job and the wombat rerun"});
+   state.mentions.push(m);state.meetings.push(mt);markDirty();const hits=seenBefore(mentionText(m),d=>d.id===m.id);
+   ok("Seen before: a meeting that shares an incident note's rarer words is found",hits.some(h=>h.d.id==="st-mtq"),JSON.stringify(hits.map(h=>[h.d.k,h.why])));
+   state.mentions=state.mentions.filter(x=>x!==m);state.meetings=state.meetings.filter(x=>x!==mt);markDirty();}
+  {const F=rcFiles(),keys=Object.keys(F),y=state.tickets[0].raisedDate.slice(0,4);
+   ok("A readable copy: Markdown by year — tickets, syncs, people — with a README",!!F["README.md"]&&keys.some(k=>k.startsWith(y+"/Tickets/ST-1"))&&keys.some(k=>/\/Syncs\//.test(k))&&keys.some(k=>k.startsWith("People/")),keys.slice(0,6).join(" · "));
+   ok("The readable copy is asked for once a year, around New Year only",readableCopyDue("2030-12-20")===2030&&readableCopyDue("2031-01-10")===2030&&!readableCopyDue("2030-07-01"));}
+  {const T=todayStr(),D=replayData(addDays(-30),T),n0=document.querySelectorAll(".rp-bg").length;openReplay(addDays(-30),T,"Self-test");await sleep(60);const up=document.querySelectorAll(".rp-bg").length===n0+1;
+   document.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true}));
+   ok("Replay: a period plays back day by day, and Esc closes it",D.days.length===31&&D.act.size>0&&D.ev.length>0&&up&&!document.querySelector(".rp-bg"),`days ${D.days.length} · active ${D.act.size} · events ${D.ev.length}`);}
+  {const p0=motionPref();try{localStorage.setItem(MOTION_KEY,"show");}catch(e){}applyMotion();const on=document.documentElement.classList.contains("mo-show")&&motionOn();
+   try{localStorage.setItem(MOTION_KEY,p0);}catch(e){}applyMotion();ok("Motion: Full is its own level, on top of Calm",on);}
+  {view="people";activePersonId="st-p1";peopleMatrix=false;renderApp();const ph=!!document.querySelector("#detail .bhead #pnName")&&!!document.querySelector("#detail .bh-fields.hide #pn-role")&&document.querySelectorAll("#detail .bro-i").length>=6;
+   view="sync";activeSyncId=null;activeMeetingId="st-mt1";renderApp();const mh=!!document.querySelector(".bhead #mt-title")&&!!document.querySelector(".bh-fields #mt-date");
+   activeMeetingId=null;renderApp();const cal=!!document.querySelector("canvas.callcal");
+   ok("People and meetings have the Bench header, fields under Details; the Sync page shows 26 weeks of calls",ph&&mh&&cal,`person ${ph} · meeting ${mh} · calendar ${cal}`);
+   view="today";renderApp();}
+
   sec("Screens");
   fresh();
   const views=["today","sync","epics","tickets","people","effort","perf","insights","knowledge","risks"];
@@ -9117,6 +9861,8 @@ async function runSelfTest(){
     for(const [nm,fn] of modals){prog(`screens — ${L} · ${++n}/${total}`);await step(`${L} · ${nm}`,()=>{pick();view="tickets";renderApp();fn();});closeAll();}}
   applyTheme(currentTheme());lastTind=null;fresh();
   window.removeEventListener("error",onErr);window.removeEventListener("unhandledrejection",onErr);
+  window.confirm=wc;window.prompt=wp;window.alert=wa;
+  R.splice(R.findIndex(r=>r.sec==="Screens"),0,{name:"No browser pop-ups anywhere in the run — only the app's own dialogs",pass:!popups.length,detail:popups.slice(0,3).join(" | ")});
   dirty=false;renderSaveState();stReport(R,Date.now()-t0);}
 function stReport(R,ms){const panel=stPanel(),tests=R.filter(r=>r.name),bad=tests.filter(r=>!r.pass);
   const groups=[];R.forEach(r=>{if(r.sec)groups.push({sec:r.sec,rows:[]});else groups[groups.length-1].rows.push(r);});
@@ -9136,6 +9882,359 @@ function stReport(R,ms){const panel=stPanel(),tests=R.filter(r=>r.name),bad=test
   q("#stAgain").onclick=()=>location.reload();
   q("#stBack").onclick=()=>{location.href=location.pathname;};
   q("#stHide").onclick=e=>{e.stopPropagation();panel.classList.add("min");panel.onclick=()=>panel.classList.remove("min");};}
+/* ===================== SIGNAL — Instrument v3 =====================
+   Team Desk listens to two teams, so it is drawn as a two-channel receiver: Portal is
+   channel A (a filled dot), P&C IT is channel B (a ring). Everything here is drawn from
+   the data file — a trace is real activity, a pad is a real ticket in the call, a body in
+   orbit is a real ETA. Motion levels: Off = still pictures; Calm = things draw themselves
+   once and the cursor lens works; Full = the scope sweeps, orbits turn, the field ripples.
+   Nothing here changes data. */
+const sgLive=()=>benchOn()&&motionOn();
+const sgFull=()=>benchOn()&&motionPref()==="show";
+const sgDark=()=>document.documentElement.getAttribute("data-mode")==="dark";
+const SG={voice:new Float32Array(160),vi:0,energy:0,seq:new Map(),orbit:{},tip:null};
+
+/* ---------- tooltip shared by every Signal instrument ---------- */
+function sgTip(html,x,y){let t=SG.tip;if(!t){t=SG.tip=document.createElement("div");t.className="sg-tip";document.body.appendChild(t);}
+  if(!html){t.style.display="none";return;}t.innerHTML=html;t.style.display="block";
+  const r=t.getBoundingClientRect(),X=Math.min(innerWidth-r.width-10,x+16),Y=y+r.height+20>innerHeight?y-r.height-12:y+14;t.style.left=X+"px";t.style.top=Y+"px";}
+function sgGlow(ctx,col,b){if(sgDark()){ctx.shadowColor=col;ctx.shadowBlur=b;}}
+function sgNoGlow(ctx){ctx.shadowBlur=0;ctx.shadowColor="transparent";}
+const sgTeams=()=>state.settings.teams.slice(0,2);
+const sgChName=i=>i===0?"CH A":"CH B";
+
+/* =============== 1 · THE MARK — "Two channels" =============== */
+/* A 1:2 Lissajous figure: two loops, one per team — Portal's loop in dots, P&C's in rings.
+   It holds still at rest and rolls (the phase turns) only while something real is working. */
+function sgDrawMark(ctx,S,ph,C){const c=S/2,{dot,ring}=DK,A=C["team-portal"]||"#1B4FA0",B=C["team-pnc"]||"#B07500",ink=C.ink||"#111";
+  ctx.clearRect(0,0,S,S);
+  {const n=16,R=S*.42,r=Math.max(.8,S*.052);
+    for(let i=0;i<n;i++){const u=i/n*DK.TAU,x=c+Math.sin(u+ph)*R,y=c+Math.sin(2*u)*R*.62,left=Math.cos(u)>0===(Math.sin(ph+Math.PI/2)>=0)?1:0,
+        z=(Math.cos(u+ph)+1)/2;   /* depth: the near half of the figure draws a little larger */
+      if(Math.sin(u+ph)<0)dot(ctx,x,y,r*(.8+.4*z),A,.55+.45*z);else ring(ctx,x,y,r*(.85+.4*z),B,.55+.45*z,Math.max(.8,S*.045));}
+    dot(ctx,c,c,r*.7,ink,.9);}
+  ctx.globalAlpha=1;}
+const SGM={ph:0,last:0,drawn:""};
+function sgMarkTick(t){requestAnimationFrame(sgMarkTick);if(document.hidden)return;const cv=document.querySelector("#mark.sg canvas");if(!cv)return;
+  const working=(markWork>0||Date.now()<markUntil)&&sgLive(),dpr=devicePixelRatio||1,S=20;
+  if(cv.width!==S*dpr){cv.width=cv.height=S*dpr;SGM.drawn="";}
+  if(working){if(t-SGM.last<33)return;SGM.ph+=.09;SGM.drawn="";}
+  else{const k=document.documentElement.getAttribute("data-mode");if(k===SGM.drawn)return;SGM.ph=Math.PI/2;SGM.drawn=k;}
+  SGM.last=t;const ctx=cv.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);sgDrawMark(ctx,S,SGM.ph,DK.C);}
+requestAnimationFrame(sgMarkTick);
+function sgMountMark(){const m=document.getElementById("mark");if(!m)return;SGM.drawn="";if(m.classList.contains("sg")&&m.querySelector("canvas"))return;
+  m.innerHTML="";m.classList.add("sg");m.appendChild(document.createElement("canvas"));m.title="Team Desk — two channels";sgFavicon();}
+/* the same mark is the tab icon */
+function sgFavicon(){const cv=document.createElement("canvas");cv.width=cv.height=64;const ctx=cv.getContext("2d");
+  ctx.fillStyle=sgDark()?"#0E0F12":"#FFFFFF";ctx.beginPath();ctx.roundRect?ctx.roundRect(0,0,64,64,12):ctx.rect(0,0,64,64);ctx.fill();
+  ctx.translate(6,6);sgDrawMark(ctx,52,Math.PI/2,DK.C);
+  let l=document.querySelector("link[rel=icon]");if(!l){l=document.createElement("link");l.rel="icon";document.head.appendChild(l);}l.href=cv.toDataURL("image/png");}
+
+/* =============== 2 · THE FIELD — the dot grid becomes a lens =============== */
+/* The page's dot grid is drawn live: dots near the cursor swell and part like a lens; in
+   Full motion every click sends a ring through the grid. At rest it is exactly the old grid. */
+const SGF={cv:null,mx:-999,my:-999,rip:[],need:true,dot:"#DEDDD6",lastMove:0};
+function sgFieldOn(){return sgLive();}
+function sgMountField(){if(SGF.cv)return;const cv=SGF.cv=document.createElement("canvas");cv.id="sgField";const app=document.getElementById("app");app.insertBefore(cv,app.firstChild);
+  addEventListener("pointermove",e=>{SGF.mx=e.clientX;SGF.my=e.clientY;SGF.lastMove=performance.now();SGF.need=true;},{passive:true});
+  document.addEventListener("pointerleave",()=>{SGF.mx=SGF.my=-999;SGF.need=true;});
+  addEventListener("pointerdown",e=>{if(sgFull()){SGF.rip.push({x:e.clientX,y:e.clientY,t0:performance.now()});SGF.need=true;}},{passive:true,capture:true});
+  addEventListener("resize",()=>SGF.need=true);
+  let last=0;const P=22;
+  const frame=t=>{requestAnimationFrame(frame);const on=sgFieldOn();document.documentElement.classList.toggle("sg-field",on);
+    if(!on||document.hidden)return;if(!SGF.need&&!SGF.rip.length&&t-SGF.lastMove>600)return;if(t-last<30)return;last=t;SGF.need=false;
+    const dpr=devicePixelRatio||1,W=innerWidth,H=innerHeight;if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);}
+    const c=cv.getContext("2d");c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);
+    SGF.dot=getComputedStyle(document.documentElement).getPropertyValue("--grid-dot").trim()||SGF.dot;
+    const lensR=150,mx=SGF.mx,my=SGF.my,rips=SGF.rip=SGF.rip.filter(r=>t-r.t0<1100),pen=DK.C["pen-2"]||"#1B4FA0",inkc=DK.C["ink-3"]||"#999";
+    for(let x=1;x<W;x+=P)for(let y=1;y<H;y+=P){
+      const er=Math.hypot((x-W/2)/(1.3*W),y/H),fade=Math.max(0,Math.min(1,(.92-er)/.62));if(fade<=0)continue;
+      let dx=x,dy=y,r=1,a=.45*fade,col=SGF.dot;
+      const d=Math.hypot(x-mx,y-my);if(d<lensR){const k=Math.pow(1-d/lensR,2);dx+=(x-mx)/(d||1)*k*7;dy+=(y-my)/(d||1)*k*7;r=1+k*1.7;a=Math.max(a,.25+k*.6);if(k>.15)col=inkc;}
+      for(const rp of rips){const p=(t-rp.t0)/1100,R=p*420,dd=Math.hypot(x-rp.x,y-rp.y)-R;if(Math.abs(dd)<30){const k=(1-Math.abs(dd)/30)*(1-p);r+=k*1.6;a=Math.max(a,k*.9);col=pen;}}
+      c.globalAlpha=a;c.fillStyle=col;c.beginPath();c.arc(dx,dy,r,0,6.2832);c.fill();}
+    c.globalAlpha=1;};
+  requestAnimationFrame(frame);}
+
+/* =============== 3 · TODAY — interference hero, activity scope, channel strips =============== */
+/* per day, per team: what was captured (updates, ETAs, hurdles raised and cleared, closures)
+   plus every ticket covered in a call that day. The tooltip lists what it was. */
+function sgActivity(days){const teams=sgTeams().map(t=>t.id),idx=new Map(),D=[];
+  for(let i=0;i<days;i++){const d=addDays(-(days-1-i));idx.set(d,i);D.push({d,v:teams.map(()=>0),ev:[],sync:teams.map(()=>"")});}
+  const add=(d,team,n,tx)=>{const i=idx.get(d),k=teams.indexOf(team);if(i==null||k<0||!n)return;D[i].v[k]+=n;if(tx)D[i].ev.push({k,tx});};
+  state.tickets.forEach(t=>{const id=t.ticketId||clip(t.title,24);
+    t.updates.forEach(u=>add(dstr(new Date(u.ts)),t.team,1,id+" · update"));
+    promisesInOrder(t).forEach((p,i,a)=>{if(p.eta)add(p.givenOn,t.team,1,id+(i&&a[i-1].eta&&p.eta>a[i-1].eta?" · slipped to "+fmtDate(p.eta):" · ETA "+fmtDate(p.eta)));});
+    t.hurdles.forEach(h=>{add(h.raisedOn,t.team,1,id+" · hurdle raised");if(h.resolvedOn)add(h.resolvedOn,t.team,1,id+" · hurdle cleared");});
+    if(isClosed(t))add(t.closedDate,t.team,1,id+" · closed");});
+  state.syncs.forEach(s=>{const i=idx.get(s.date),k=teams.indexOf(s.team);if(i==null||k<0)return;D[i].sync[k]=s.title||"Sync";
+    const n=s.covered.filter(c=>c.done).length;add(s.date,s.team,n,(s.title||"Sync")+" · "+n+" covered");});
+  return {teams,D};}
+/* the hero: two emitters (one per team) and the interference between them; each wave is as
+   strong as that team's last seven days */
+function sgHero(cv){const A=sgActivity(7),amp=A.teams.map((_,k)=>A.D.reduce((n,d)=>n+d.v[k],0)),mx=Math.max(1,...amp),a=amp.map(v=>.5+.5*v/mx);
+  const t0=performance.now();
+  DK.scope(cv,(ctx,w,h,t)=>{const {C}=DK,live=sgLive(),full=sgFull(),tt=live?(t-t0)*(full?1:.35):900,P=12,kx=.06,om=.0024;
+    const S=[{x:w*.34,y:h*1.25,a:a[0],col:C["team-portal"]},{x:w*.86,y:-h*.35,a:a[1]||0,col:C["team-pnc"]}];
+    for(let x=P/2;x<w;x+=P)for(let y=P/2;y<h;y+=P){let v=0,dom=0,best=-1;
+      S.forEach((s,i)=>{const d=Math.hypot(x-s.x,y-s.y),wv=s.a*Math.sin(d*kx-tt*om)*(1-Math.min(.6,d/w*.5));v+=wv;if(Math.abs(wv)>best){best=Math.abs(wv);dom=i;}});
+      const q=Math.max(0,v)/(S[0].a+S[1].a),fadeL=Math.min(1,Math.max(.12,(x/w-.18)/.42));
+      if(q<.08){ctx.globalAlpha=.25*fadeL;ctx.fillStyle=C["ink-4"];ctx.fillRect(x-.5,y-.5,1,1);continue;}
+      ctx.globalAlpha=Math.min(1,.18+q*.95)*fadeL;ctx.fillStyle=S[dom].col;ctx.beginPath();ctx.arc(x,y,.5+q*2.3,0,6.2832);ctx.fill();}
+    /* emitter labels sit at the edges where each wave starts */
+    ctx.globalAlpha=1;},{still:sgLive()?null:600});}
+/* the activity scope: 12 weeks, two traces, a beam that draws them */
+function sgScopeHTML(){const A=sgActivity(84),T=sgTeams(),tot=T.map((_,k)=>A.D.reduce((n,d)=>n+d.v[k],0));
+  return `<div class="ck-unit sg-scope-u" style="--pen:var(--pen-2)"><div class="ck-head"><h2>Activity scope</h2><span class="ck-meta">12 weeks · what you captured each day, per team</span></div>
+    <div class="sg-legend">${T.map((tm,i)=>`<span><i class="${i?"ring":"dot"}" style="--c:var(--team-${i?"pnc":"portal"})"></i>${sgChName(i)} · ${esc(tm.name)} <b>${tot[i]}</b></span>`).join("")}
+      <span class="faint">${T[1]?"dashed trace = "+esc(T[1].name):""} · marks = a call that day</span></div>
+    <canvas class="sg-scope" id="sgScope"></canvas></div>`;}
+function sgMountScope(cv){if(!cv)return;const A=sgActivity(84),D=A.D,n=D.length,K=A.teams.length;
+  const sm=A.teams.map((_,k)=>D.map((x,i)=>{let s=0,w=0;for(let j=-1;j<=1;j++){const y=D[i+j];if(!y)continue;const ww=j?1:2;s+=y.v[k]*ww;w+=ww;}return s/w;}));
+  const top=Math.max(4,Math.ceil(Math.max(...sm.flat())*1.2)),st={hover:-1,t0:null};
+  const peak=D.reduce((b,d,i)=>{const v=d.v.reduce((a,c)=>a+c,0);return v>b.v?{v,i}:b;},{v:0,i:-1});
+  const PAD={l:30,r:72,t:24,b:24};
+  const s=DK.scope(cv,(ctx,w,h,t,dt)=>{const {C,label,dot,ring}=DK;if(st.t0==null)st.t0=t;
+    const x0=PAD.l,x1=w-PAD.r,y0=PAD.t,y1=h-PAD.b,X=i=>x0+(x1-x0)*i/(n-1),Y=v=>y1-(y1-y0)*Math.min(v,top)/top;
+    /* graticule: one division a week, four rows, minor ticks on the centre lines like a scope */
+    for(let wk=0;wk<=12;wk++){const x=x0+(x1-x0)*wk/12;for(let y=y0;y<=y1;y+=4)dot(ctx,x,y,.55,C["ink-4"],wk%4?.7:1);}
+    for(let r=0;r<=4;r++){const y=y0+(y1-y0)*r/4;for(let x=x0;x<=x1;x+=4)dot(ctx,x,y,.55,C["ink-4"],r===4?1:.7);}
+    for(let x=x0;x<=x1;x+=(x1-x0)/60){ctx.globalAlpha=.8;ctx.fillStyle=C["ink-4"];ctx.fillRect(x-.5,(y0+y1)/2-2,1,4);}
+    label(ctx,String(top),x0-6,y0,{font:DK.MONO,size:8.5,weight:400,align:"right"});label(ctx,"0",x0-6,y1,{font:DK.MONO,size:8.5,weight:400,align:"right"});
+    label(ctx,"/DAY",x0-6,y0+11,{size:7,align:"right",spacing:1});
+    for(let wk=0;wk<12;wk+=2){const i=wk*7;label(ctx,fmtDate(D[i].d).slice(0,5),X(i),y1+12,{font:DK.MONO,size:8.5,weight:400,align:"left"});}
+    label(ctx,"TODAY",x1,y1+12,{size:7.5,spacing:1.5,align:"right",color:C["ink-2"]});
+    /* the beam: Calm draws the traces once; Full keeps a bright beam sweeping over them */
+    const live=sgLive(),full=sgFull(),age=t-st.t0,rev=live?Math.min(1,age/1500):1,reveal=rev*(n-1);
+    const bx=full&&rev>=1?((age-1500)%5200)/5200*(n-1):reveal;
+    const pens=[C["team-portal"],C["team-pnc"]];
+    for(let k=0;k<K;k++){const ys=sm[k],col=pens[k];ctx.save();ctx.lineJoin="round";ctx.lineCap="round";ctx.strokeStyle=col;ctx.lineWidth=2;if(k)ctx.setLineDash([6,4]);
+      sgGlow(ctx,col,full?7:4);ctx.globalAlpha=full?.5:.95;ctx.beginPath();
+      for(let i=0;i<=Math.min(n-1,Math.ceil(reveal));i++){const f=Math.min(1,reveal-i+1),x=X(i-1+f),yv=i?ys[i-1]+(ys[i]-ys[i-1])*f:ys[0];if(!i)ctx.moveTo(X(0),Y(ys[0]));else ctx.lineTo(x,Y(yv));}
+      ctx.stroke();
+      if(full){/* afterglow trailing the beam */for(let i=Math.max(1,Math.floor(bx-16));i<=Math.min(n-1,Math.ceil(bx));i++){const g=1-(bx-i)/16;if(g<=0)continue;
+        ctx.globalAlpha=Math.min(1,g*1.1);ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(X(i-1),Y(ys[i-1]));const f=Math.min(1,bx-i+1);ctx.lineTo(X(i-1+f),Y(ys[i-1]+(ys[i]-ys[i-1])*f));ctx.stroke();}}
+      ctx.restore();sgNoGlow(ctx);
+      /* a call that day: Portal's in dots, P&C's in rings */
+      D.forEach((d,i)=>{if(!d.sync[k]||i>reveal)return;const x=X(i),y=Y(ys[i]);if(k)ring(ctx,x,y,3,col,1,1.3);else dot(ctx,x,y,2.8,col);});
+      /* beam head */
+      if(live&&(full||rev<1)){const i=Math.floor(bx),f=bx-i,yv=ys[i]+((ys[i+1]??ys[i])-ys[i])*f;sgGlow(ctx,col,14);dot(ctx,X(bx),Y(yv),3.2,col,1);sgNoGlow(ctx);}
+      /* direct label at the end of the trace (kept apart from the other) */
+      if(rev>=1){const ly=Y(ys[n-1])+(k?9:-9)*(Math.abs(Y(sm[0][n-1])-Y((sm[1]||sm[0])[n-1]))<16?1:0);
+        if(k)ring(ctx,x1+9,ly,3,col,1,1.3);else dot(ctx,x1+9,ly,3,col);
+        label(ctx,String(sgTeams()[k].name).toUpperCase().slice(0,9),x1+16,ly,{size:7.5,spacing:1.2,align:"left",color:C["ink-2"]});}}
+    if(full&&rev>=1){ctx.globalAlpha=.18;ctx.fillStyle=C.ink;ctx.fillRect(X(bx)-.5,y0,1,y1-y0);}
+    /* measurements, as a scope prints them */
+    label(ctx,`${n} D · 1 DIV = 1 WK${peak.i>=0?" · PEAK "+fmtDate(D[peak.i].d).slice(0,5)+" ("+peak.v+")":""}`,x1,y0-12,{font:DK.MONO,size:8.5,weight:400,align:"right",color:C["ink-3"]});
+    /* crosshair */
+    if(st.hover>=0){const i=st.hover,x=X(i);ctx.globalAlpha=.55;ctx.strokeStyle=C["ink-2"];ctx.lineWidth=1;ctx.setLineDash([2,3]);ctx.beginPath();ctx.moveTo(x,y0);ctx.lineTo(x,y1);ctx.stroke();ctx.setLineDash([]);
+      for(let k=0;k<K;k++){if(k)ring(ctx,x,Y(sm[k][i]),4.5,pens[k],1,1.6);else dot(ctx,x,Y(sm[k][i]),4,pens[k]);}}
+    ctx.globalAlpha=1;},{still:sgFull()?null:1800});
+  const pick=e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,x0=PAD.l,x1=r.width-PAD.r;return Math.max(0,Math.min(n-1,Math.round((x-x0)/(x1-x0)*(n-1))));};
+  cv.onmousemove=e=>{const i=pick(e);if(i!==st.hover){st.hover=i;DK.wake(cv);}const d=D[i],T=sgTeams();
+    const dd=new Date(d.d+"T00:00:00");
+    sgTip(`<b>${dd.toLocaleDateString("en-GB",{weekday:"short"})} ${fmtDate(d.d)}</b>
+      ${T.map((tm,k)=>`<div class="r"><i class="${k?"ring":"dot"}" style="--c:var(--team-${k?"pnc":"portal"})"></i>${esc(tm.name)}<span>${d.v[k]}</span></div>`).join("")}
+      ${d.ev.length?`<ul>${d.ev.slice(0,5).map(x=>`<li>${esc(x.tx)}</li>`).join("")}${d.ev.length>5?`<li class="faint">+ ${d.ev.length-5} more</li>`:""}</ul>`:`<div class="faint">nothing captured</div>`}`,e.clientX,e.clientY);};
+  cv.onmouseleave=()=>{st.hover=-1;DK.wake(cv);sgTip(null);};}
+/* channel strips: a mixing-desk strip per team — LED ladders for what needs attention, and a
+   fader for the vendor's hours (or, for an in-house team, the calls held in four weeks) */
+function sgChannel(tm,i){const ts=state.tickets.filter(t=>t.team===tm.id),open=ts.filter(isOpen),sc=Math.max(6,open.length);
+  const m=[{k:"OPEN",v:open.length,max:Math.max(12,open.length),pen:"team"},
+    {k:"BLOCK",v:open.filter(t=>t.myStatus==="blocked"||openHurdles(t).length).length,max:sc,pen:"pen-1"},
+    {k:"LATE",v:open.filter(promiseMissed).length,max:sc,pen:"pen-1"},
+    {k:"STILL",v:open.filter(isStalled).length,max:sc,pen:"pen-4"},
+    {k:"SLIP×2",v:open.filter(t=>slipCount(t)>=2).length,max:sc,pen:"pen-4"}];
+  let fd;if(tm.outsourced){const r=quarterRollup(tm.id,curQuarter()),cap=r.contracted;fd={k:"HRS",frac:cap?r.total/cap:0,txt:cap?Math.round(r.total/cap*100)+"%":"—",sub:cap?Math.round(r.total)+" of "+cap+" h":"no contract"};}
+  else{const n=state.syncs.filter(s=>s.team===tm.id&&s.date>=addDays(-28)).length;fd={k:"CALLS",frac:n/8,txt:String(n),sub:"of ~8"};}
+  const live=state.syncs.some(s=>s.team===tm.id&&!s.closed);
+  return {tm,i,m,fd,live};}
+function sgStripsHTML(){return `<div class="ck-unit sg-strips-u" style="--pen:var(--pen-4)"><div class="ck-head"><h2>Channel strips</h2><span class="ck-meta">now · click a strip for its open tickets</span></div>
+  <div class="sg-strips">${sgTeams().map((tm,i)=>{const ch=sgChannel(tm,i);return `<div class="sg-ch" data-sgch="${esc(tm.id)}" title="${esc(tm.name)} — open tickets">
+    <div class="sg-chh"><i class="${i?"ring":"dot"}" style="--c:var(--team-${i?"pnc":"portal"})"></i><span>${sgChName(i)}</span><b>${esc(tm.name)}</b>${ch.live?`<em class="sg-onair">on air</em>`:""}</div>
+    <canvas data-sgstrip="${i}"></canvas><div class="sg-chf">${tm.outsourced?esc(tm.vendorName||"vendor"):"in-house"}</div></div>`;}).join("")}</div></div>`;}
+function sgMountStrip(cv,ch){const n=m=>m.length,SEG=16,st={lv:ch.m.map(()=>0),pk:ch.m.map(()=>0),hold:ch.m.map(()=>0),fd:0,t0:null};
+  DK.scope(cv,(ctx,w,h,t,dt)=>{const {C,label,dot}=DK;if(st.t0==null)st.t0=t;const live=sgLive(),full=sgFull(),cols=n(ch.m)+1,gw=w/cols,y0=8,y1=h-34,sh=(y1-y0)/SEG;
+    const teamCol=C[i2k(ch.i)];
+    ch.m.forEach((m,j)=>{const tgt=m.v/m.max*SEG;
+      if(live){const age=t-st.t0;const over=age<500?tgt*1.35+1:tgt;st.lv[j]+=(over-st.lv[j])*DK.ease(dt,.14);
+        if(st.lv[j]>st.pk[j]){st.pk[j]=st.lv[j];st.hold[j]=t;}else if(t-st.hold[j]>700)st.pk[j]=Math.max(tgt,st.pk[j]-dt*.012);}
+      else{st.lv[j]=tgt;st.pk[j]=tgt;}
+      const cx=gw*j+gw/2,lw=Math.min(16,gw*.55),col=m.pen==="team"?teamCol:C[m.pen];
+      for(let s=0;s<SEG;s++){const y=y1-sh*(s+1)+1,lit=s<Math.round(st.lv[j])&&m.v>0;
+        ctx.globalAlpha=lit?(full?.82+.18*Math.sin(t*.004+s*.5+j):1):.55;ctx.fillStyle=lit?col:C["rule-strong"];
+        if(lit)sgGlow(ctx,col,6);ctx.fillRect(cx-lw/2,y,lw,Math.max(2,sh-2.2));sgNoGlow(ctx);}
+      const pk=Math.round(st.pk[j]);if(m.v>0&&pk>0){ctx.globalAlpha=1;ctx.fillStyle=col;ctx.fillRect(cx-lw/2,y1-sh*pk-1.5,lw,1.5);}
+      label(ctx,String(m.v),cx,y1+11,{font:DK.MONO,size:13,weight:600,color:m.v&&m.pen!=="team"?col:C.ink});
+      label(ctx,m.k,cx,y1+25,{size:6.5,spacing:.8,color:C["ink-3"]});});
+    /* the fader */
+    {const j=ch.m.length,cx=gw*j+gw/2,f=Math.min(1.2,ch.fd.frac);st.fd=live?st.fd+(f-st.fd)*DK.ease(dt,.06):f;
+      const Yf=v=>y1-(y1-y0)*v/1.2;ctx.globalAlpha=1;ctx.fillStyle=C["rule-strong"];ctx.fillRect(cx-1,y0,2,y1-y0);
+      ctx.globalAlpha=.16;ctx.fillStyle=C["pen-1"];ctx.fillRect(cx-7,y0,14,Yf(1)-y0);
+      [0,.25,.5,.75,1].forEach(v=>{ctx.globalAlpha=1;ctx.fillStyle=C["ink-3"];ctx.fillRect(cx+6,Yf(v)-.5,v===1?6:3,1);});
+      label(ctx,"100",cx+14,Yf(1),{font:DK.MONO,size:7,weight:400,align:"left"});
+      const y=Yf(st.fd),over=ch.fd.frac>1;ctx.globalAlpha=1;ctx.fillStyle=C.paper;ctx.strokeStyle=over?C["pen-1"]:C.ink;ctx.lineWidth=1.2;
+      ctx.beginPath();ctx.rect(cx-9,y-5,18,10);ctx.fill();ctx.stroke();ctx.fillStyle=over?C["pen-1"]:C.ink;ctx.fillRect(cx-6,y-.5,12,1);
+      label(ctx,ch.fd.txt,cx,y1+11,{font:DK.MONO,size:13,weight:600,color:over?C["pen-1"]:C.ink});label(ctx,ch.fd.k,cx,y1+25,{size:6.5,spacing:.8});}
+    ctx.globalAlpha=1;},{still:sgFull()?null:2200});
+  cv.title=ch.m.map(m=>m.k.toLowerCase()+" "+m.v).join(" · ")+" · "+ch.fd.k.toLowerCase()+" "+ch.fd.txt+" ("+ch.fd.sub+")";}
+const i2k=i=>i?"team-pnc":"team-portal";
+{const orig=mountCockpit;mountCockpit=function(host){orig(host);if(!benchOn())return;
+  /* swap the flow field for the interference field */
+  const fl=host.querySelector("#ckFlow");if(fl){DK.scopes.forEach(s=>{if(s.cv===fl)s.dead=true;});const nf=document.createElement("canvas");nf.className="flow sg-hero";nf.id="sgHero";fl.replaceWith(nf);sgHero(nf);
+    const hero=host.querySelector(".ck-hero");if(hero&&!hero.querySelector(".sg-emit")){const e=document.createElement("span");e.className="sg-emit";
+      e.innerHTML=sgTeams().map((tm,i)=>`<i class="${i?"ring":"dot"}" style="--c:var(--team-${i?"pnc":"portal"})"></i>${sgChName(i)} · ${esc(tm.name)}`).join("&nbsp;&nbsp;&nbsp;")+`&nbsp;&nbsp;&nbsp;<span>wave strength = each team's last 7 days</span>`;hero.appendChild(e);}}
+  const anchor=host.querySelector(".ck-banners");if(!anchor||host.querySelector(".sg-deck"))return;
+  const wrap=document.createElement("div");wrap.innerHTML=`<div class="ck-sech"><span class="ck-lbl">Signal · two channels</span></div><div class="sg-deck">${sgScopeHTML()}${sgStripsHTML()}</div>`;
+  anchor.after(...wrap.childNodes);
+  sgMountScope(host.querySelector("#sgScope"));
+  host.querySelectorAll("canvas[data-sgstrip]").forEach(cv=>{const i=+cv.dataset.sgstrip;sgMountStrip(cv,sgChannel(sgTeams()[i],i));});
+  host.querySelectorAll("[data-sgch]").forEach(el=>el.onclick=()=>{const f=renderTicketSidebar;f._team=el.dataset.sgch;f._sts=OPEN_STATUSES.slice();view="tickets";renderApp();});};}
+
+/* =============== 4 · SYNC — on air: the voice trace and the sequencer =============== */
+/* the voice trace: a rolling level meter fed by your typing in the call — it shows the call's
+   rhythm, nothing is recorded. A cover drops a green spike into it. */
+setInterval(()=>{SG.voice[SG.vi=(SG.vi+1)%SG.voice.length]=Math.min(1,SG.energy+(Math.random()*.04));SG.energy*=.82;},60);
+document.addEventListener("keydown",e=>{if(e.target&&e.target.closest&&e.target.closest("#syncwrap")&&e.key.length===1)SG.energy=Math.min(1,SG.energy+.22+Math.random()*.18);},true);
+function sgMountVoice(cv){DK.scope(cv,(ctx,w,h,t)=>{const {C}=DK,N=SG.voice.length,mid=h/2,full=sgFull(),col=C["pen-4"];
+  ctx.globalAlpha=.5;ctx.fillStyle=C["ink-4"];ctx.fillRect(0,mid-.5,w,1);
+  for(let i=0;i<N;i++){const v=SG.voice[(SG.vi+1+i)%N],x=i/(N-1)*w,a=Math.max(.04,v)*(mid-1)*(full?1:.85);if(a<1.2)continue;
+    ctx.globalAlpha=.35+.65*i/N;ctx.fillStyle=v>.98?C.good:col;ctx.fillRect(x,mid-a,1.4,a*2);}ctx.globalAlpha=1;});}
+function sgSeqSteps(s){const O=queueOrder(s);return [...O.done.map(x=>({t:x.t,on:true})),...O.ids.map(id=>({t:ticketByRef(id),on:false})).filter(x=>x.t)];}
+function sgMountSeq(cv,s){const steps=sgSeqSteps(s),N=steps.length,cov=steps.filter(x=>x.on).length,prev=SG.seq.get(s.id),cur=steps.findIndex(x=>x.t.id===syncFocusId);
+  const st={ph:prev?prev.ph:0,flash:prev&&cov>prev.cov?{i:cov-1,t0:null}:null,hover:-1};SG.seq.set(s.id,{cov,ph:st.ph});
+  if(st.flash)SG.energy=1.2;  /* the green spike in the voice trace */
+  /* a sequencer row of 16 steps (or 32, 48…): the queue fills it from the left, unused steps stay dark */
+  const slots=Math.max(16,Math.ceil(N/16)*16),geo=w=>{const pad=14,gap=slots>16?3:6,sw=(w-pad*2-90)/slots,pw=Math.max(6,sw-gap);return {pad,gap,sz:pw,ph:20,sw,X:i=>pad+i*sw};};
+  DK.scope(cv,(ctx,w,h,t,dt)=>{const {C,label,dot,ring}=DK,live=sgLive(),full=sgFull(),g=geo(w),y=18;if(st.flash&&st.flash.t0==null)st.flash.t0=t;
+    if(!N){label(ctx,"Nothing queued for this team.",w/2,h/2,{size:11,weight:400});return;}
+    /* bar ruler: a tick every step, a longer one and a number every four; unused steps dark */
+    for(let i=0;i<slots;i++){const x=g.X(i)+g.sz/2;ctx.globalAlpha=1;ctx.fillStyle=C[i%4?"ink-4":"ink-3"];ctx.fillRect(x-.5,8,1,i%4?3:6);
+      if(!(i%4))label(ctx,String(i/4+1),g.X(i),5,{font:DK.MONO,size:7,weight:400,align:"left",color:C["ink-3"]});
+      if(i>=N){ctx.globalAlpha=.5;ctx.fillStyle=C["rule"];ctx.fillRect(g.X(i),y,g.sz,g.ph);}}
+    /* the playhead glides to the ticket on screen */
+    const tgt=cur>=0?cur:cov;st.ph=live?st.ph+(tgt-st.ph)*DK.ease(dt,.12):tgt;SG.seq.get(s.id).ph=st.ph;
+    steps.forEach((x,i)=>{const X=g.X(i),col=C[teamCk(x.t.team)],on=x.on,isCur=i===cur;
+      ctx.globalAlpha=1;
+      if(on){sgGlow(ctx,col,8);ctx.fillStyle=col;ctx.fillRect(X,y,g.sz,g.ph);sgNoGlow(ctx);
+        if(full){/* the covered run plays back, one pad at a time */const beat=Math.floor(t/300)%Math.max(1,cov);if(beat===i){ctx.globalAlpha=.5;ctx.fillStyle=C.paper;ctx.fillRect(X+2,y+2,g.sz-4,g.ph-4);}}}
+      else{ctx.strokeStyle=isCur?C.ink:C["rule-strong"];ctx.lineWidth=isCur?1.6:1;ctx.strokeRect(X+.5,y+.5,g.sz-1,g.ph-1);
+        if(isCur&&live){ctx.globalAlpha=.12+.1*Math.sin(t*.006);ctx.fillStyle=C.ink;ctx.fillRect(X,y,g.sz,g.ph);ctx.globalAlpha=1;}
+        if(promiseMissed(x.t))dot(ctx,X+g.sz/2,y+g.ph/2,2.2,C["pen-1"]);else if(openHurdles(x.t).length)ring(ctx,X+g.sz/2,y+g.ph/2,2.6,C["pen-1"],1,1.2);}
+      /* team tick under the pad — a dot for Portal, a ring for P&C */
+      teamMark(ctx,X+4,y+g.ph+7,x.t.team,2);
+      if(st.hover===i){ctx.globalAlpha=1;ctx.strokeStyle=C["ink-2"];ctx.lineWidth=1;ctx.strokeRect(X-2.5,y-2.5,g.sz+5,g.ph+5);}
+      if(g.sz>=34)label(ctx,(x.t.ticketId||"").slice(-7),X+10,y+g.ph+7,{font:DK.MONO,size:8,weight:400,align:"left",color:on?C["ink-3"]:C["ink-2"]});});
+    if(st.flash){const p=(t-st.flash.t0)/700;if(p<1){const X=g.X(st.flash.i)+g.sz/2;ring(ctx,X,y+g.ph/2,g.ph/2+p*30,C.good,(1-p)*.8,2);}else st.flash=null;}
+    const px=g.X(0)+st.ph*g.sw+g.sz/2;ctx.globalAlpha=.9;ctx.fillStyle=C.ink;ctx.beginPath();ctx.moveTo(px-4,1);ctx.lineTo(px+4,1);ctx.lineTo(px,6);ctx.fill();
+    ctx.globalAlpha=.25;ctx.fillRect(px-.5,6,1,y-6);
+    label(ctx,`${cov}/${N}`,w-14,y+8,{font:DK.MONO,size:15,weight:600,align:"right",color:C.ink});label(ctx,"COVERED",w-14,y+24,{size:7,spacing:1.5,align:"right"});ctx.globalAlpha=1;},{still:sgFull()?null:1200});
+  const hit=e=>{const r=cv.getBoundingClientRect(),g=geo(r.width),x=e.clientX-r.left,i=Math.floor((x-g.pad)/g.sw);return i>=0&&i<N?i:-1;};
+  cv.onmousemove=e=>{const i=hit(e);if(i!==st.hover){st.hover=i;DK.wake(cv);}if(i<0){sgTip(null);cv.style.cursor="";return;}cv.style.cursor="pointer";const x=steps[i].t;
+    sgTip(`<b>${esc(x.ticketId||"—")}</b> <span class="faint">${steps[i].on?"covered":"to cover"}</span><div>${esc(clip(x.title||"",70))}</div>`,e.clientX,e.clientY);};
+  cv.onmouseleave=()=>{st.hover=-1;DK.wake(cv);sgTip(null);};
+  cv.onclick=e=>{const i=hit(e);if(i>=0){sgTip(null);syncSelect("ticket",steps[i].t.id);}};}
+{const orig=renderSync;renderSync=function(){orig();if(!benchOn())return;const wrap=document.getElementById("syncwrap"),s=activeSync();
+  if(!wrap||!s||activeMeetingId)return;const head=wrap.querySelector(".shead");if(!head)return;
+  const live=head.querySelector(".sh-live");if(live){live.classList.add("sg-air");live.innerHTML=`<i></i>on air`;}
+  const tm=head.querySelector(".sh-time");if(tm&&!tm.querySelector(".sg-voice")){const v=document.createElement("canvas");v.className="sg-voice";v.title="The call's rhythm — fed by your typing; a green spike is a ticket covered. Nothing is recorded.";tm.appendChild(v);sgMountVoice(v);}
+  const sq=document.createElement("div");sq.className="sg-seq";sq.innerHTML=`<canvas title="The call as a sequencer — one pad per ticket in the queue; filled = covered"></canvas>`;head.after(sq);sgMountSeq(sq.firstChild,s);};}
+
+/* =============== 5 · EPICS — the orbit =============== */
+/* every ticket of the epic is a body: the distance from the centre is the days to its ETA,
+   inside the red ring means past it, landed tickets sit in the core. Portal's tickets orbit on
+   the left, P&C's on the right; a dashed line is "waits on". Orbits turn in Full motion,
+   nearer ones faster, as orbits do. */
+function sgOrbitBodies(e){const s=epicSignals(e),T=sgTeams().map(t=>t.id),by={};s.ts.forEach(t=>{(by[t.team]=by[t.team]||[]).push(t);});
+  const out=[];Object.entries(by).forEach(([team,list])=>{const side=T.indexOf(team)===1?0:Math.PI;list.forEach((t,k)=>{const eta=ticketETA(t)||t.dueDate,dd=eta?daysUntil(eta):null;
+    out.push({t,team,done:!isOpen(t),dd,a0:side-Math.PI/2+.35+(Math.PI-.7)*(list.length>1?k/(list.length-1):.5)});});});return {s,out};}
+function sgMountOrbit(cv,e){const {s,out}=sgOrbitBodies(e),st={hover:-1,pos:[],t0:null};
+  DK.scope(cv,(ctx,w,h,t,dt)=>{const {C,label,dot,ring,dotRing}=DK,live=sgLive(),full=sgFull();if(st.t0==null)st.t0=t;
+    const cx=w/2,cy=h/2,Rmax=Math.min(h/2-26,w/2-60),Rnow=Rmax*.3,Rc=Rmax*.12,grow=live?Math.min(1,(t-st.t0)/1100):1,e1=1-Math.pow(1-grow,3);
+    const rOf=b=>b.done?Rc:b.dd==null?Rmax+14:b.dd<0?Rnow*(1-Math.min(.62,-b.dd/60)):Rnow+(Rmax-Rnow)*Math.sqrt(Math.min(b.dd,120)/120);
+    /* rings: today, 7, 30, 90 days, the no-ETA belt */
+    [[0,"TODAY"],[7,"7 D"],[30,"30 D"],[90,"90 D"]].forEach(([d,l])=>{const r=Rnow+(Rmax-Rnow)*Math.sqrt(d/120);
+      for(let i=0;i<120;i++){const a=i/120*DK.TAU;dot(ctx,cx+Math.cos(a)*r,cy+Math.sin(a)*r,d?.6:.9,d?C["ink-4"]:C["pen-1"],d?1:.8);}
+      label(ctx,l,cx,cy-r-6,{size:7,spacing:1.2,color:d?C["ink-3"]:C["pen-1"]});});
+    {const r=Rmax+14;for(let i=0;i<90;i+=2){const a=i/90*DK.TAU;dot(ctx,cx+Math.cos(a)*r,cy+Math.sin(a)*r,.5,C["ink-4"]);}label(ctx,"NO ETA",cx,cy+r+9,{size:7,spacing:1.2});}
+    ctx.globalAlpha=.06;ctx.fillStyle=C["pen-1"];ctx.beginPath();ctx.arc(cx,cy,Rnow,0,DK.TAU);ctx.fill();
+    /* team halves */
+    label(ctx,"◄ "+String(sgTeams()[0]?sgTeams()[0].name:"").toUpperCase(),14,14,{size:7.5,spacing:1.5,align:"left"});
+    if(sgTeams()[1])label(ctx,String(sgTeams()[1].name).toUpperCase()+" ►",w-14,14,{size:7.5,spacing:1.5,align:"right"});
+    /* positions */
+    st.pos=out.map((b,i)=>{const r=rOf(b)*e1,sp=full?.00022*Math.pow(Rnow/Math.max(r,Rc),1.5):0,a=b.a0+(t-st.t0)*sp;return {x:cx+Math.cos(a)*r,y:cy+Math.sin(a)*r,b};});
+    /* waits-on lines */
+    st.pos.forEach(p=>{(p.b.t.blockedBy||[]).forEach(id=>{const q=st.pos.find(z=>z.b.t.id===id);if(!q)return;const open=isOpen(q.b.t);
+      ctx.globalAlpha=open?.7:.3;ctx.strokeStyle=open?C["pen-1"]:C["ink-3"];ctx.lineWidth=1.1;ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.quadraticCurveTo(cx+(p.x+q.x-2*cx)*.15,cy+(p.y+q.y-2*cy)*.15,q.x,q.y);ctx.stroke();ctx.setLineDash([]);});});
+    /* core: the epic, its share done */
+    dotRing(ctx,cx,cy,Rc+7,s.ts.length?s.done/s.ts.length:0,36,C["pen-3"]);
+    label(ctx,"◆",cx,cy-4,{size:13,color:C["pen-5"]});label(ctx,`${s.done}/${s.ts.length}`,cx,cy+9,{font:DK.MONO,size:9,weight:600,color:C.ink});
+    /* bodies */
+    st.pos.forEach((p,i)=>{const b=p.b,col=C[teamCk(b.team)],late=!b.done&&b.dd!=null&&b.dd<0,blk=!b.done&&(b.t.myStatus==="blocked"||openHurdles(b.t).length);
+      if(b.done){dot(ctx,p.x,p.y,2.2,C["pen-3"],.85);return;}
+      if(full&&(late||blk)){const q=((t*.0011)+i*.3)%1;ring(ctx,p.x,p.y,5+q*12,C["pen-1"],(1-q)*.6,1.2);}
+      sgGlow(ctx,col,late?10:5);if(teamCk(b.team)==="team-pnc")ring(ctx,p.x,p.y,4.4,col,1,1.8);else dot(ctx,p.x,p.y,4.4,col);sgNoGlow(ctx);
+      if(blk)ring(ctx,p.x,p.y,7.5,C["pen-1"],.9,1.2);
+      if(st.hover===i)ring(ctx,p.x,p.y,10,C.ink,.8,1);
+      label(ctx,(b.t.ticketId||clip(b.t.title,10)).slice(-8),p.x+(p.x<cx?-9:9),p.y-8,{font:DK.MONO,size:8,weight:400,align:p.x<cx?"right":"left",color:late?C["pen-1"]:C["ink-2"]});});
+    ctx.globalAlpha=1;},{still:sgFull()?null:1400});
+  cv.onmousemove=ev=>{const r=cv.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top;let bi=-1,bd=14;st.pos.forEach((p,i)=>{const d=Math.hypot(p.x-x,p.y-y);if(d<bd){bd=d;bi=i;}});
+    if(bi!==st.hover){st.hover=bi;DK.wake(cv);}cv.style.cursor=bi>=0?"pointer":"";if(bi<0){sgTip(null);return;}const b=st.pos[bi].b,t=b.t;
+    sgTip(`<b>${esc(t.ticketId||"—")}</b> <span class="faint">${esc(teamOf(t.team).name)} · ${esc(MY_STATUS[t.myStatus].label)}</span><div>${esc(clip(t.title||"",80))}</div>
+      <div class="faint">${b.done?"landed":b.dd==null?"no ETA given":b.dd<0?(-b.dd)+" d past its ETA":"ETA in "+b.dd+" d"}${slipCount(t)?" · slipped "+slipCount(t)+"×":""}${openHurdles(t).length?" · "+openHurdles(t).length+" open hurdle":""}</div>`,ev.clientX,ev.clientY);};
+  cv.onmouseleave=()=>{st.hover=-1;DK.wake(cv);sgTip(null);};
+  cv.onclick=()=>{if(st.hover<0)return;const t=st.pos[st.hover].b.t;sgTip(null);activeId=t.id;view="tickets";renderApp();};}
+{const orig=renderEpicDetail;renderEpicDetail=function(){orig();if(!benchOn())return;const e=activeEpic(),main=document.querySelector("#detail .ep-main");if(!e||!main)return;
+  const sec=document.createElement("div");sec.className="sg-orbit-w";
+  sec.innerHTML=`<div class="sec-title"><h3>Orbit</h3><div class="ln"></div><span class="faint" style="font-size:11px">distance = days to ETA · red ring = today</span></div><canvas class="sg-orbit"></canvas>`;
+  main.prepend(sec);sgMountOrbit(sec.querySelector("canvas"),e);};}
+
+/* =============== 6 · TICKETS — the slip seismograph =============== */
+/* each new ETA is a tremor: up = pushed later, down = pulled in, the height is the days moved
+   (labelled). The pen writes it across a strip of chart paper the first time you look. */
+{const orig=mountEtaRail;mountEtaRail=function(host,t,id){orig(host,t,id);if(id!=="w-rail"||!benchOn())return;
+  const ps=promisesInOrder(t).filter(p=>p.eta);if(ps.length<2)return;const cv=host.querySelector("#"+id);if(!cv||host.querySelector(".sg-seis"))return;
+  const w=document.createElement("div");w.className="sg-seis-w";w.innerHTML=`<div class="sg-seis-k"><span>Slip seismograph</span><span class="faint">each new ETA as a tremor — up = later, height = days moved</span></div><canvas class="sg-seis"></canvas>`;
+  cv.after(w);sgMountSeis(w.querySelector("canvas"),ps);};}
+function sgMountSeis(cv,ps){const d0=ps[0].givenOn,d1=todayStr(),span=Math.max(7,(new Date(d1)-new Date(d0))/864e5),st={t0:null};
+  const ev=ps.slice(1).map((p,i)=>({d:p.givenOn,delta:Math.round((new Date(p.eta)-new Date(ps[i].eta))/864e5),eta:p.eta}));
+  const maxD=Math.max(5,...ev.map(e=>Math.abs(e.delta)));
+  DK.scope(cv,(ctx,w,h,t)=>{const {C,label,dot}=DK;if(st.t0==null)st.t0=t;const live=sgLive(),x0=10,x1=w-10,mid=h/2+4,A=h/2-16,X=d=>x0+(x1-x0)*((new Date(d)-new Date(d0))/864e5)/span;
+    /* chart paper: a line a week, finer every day */
+    for(let k=0;k<=span;k++){const x=x0+(x1-x0)*k/span;ctx.globalAlpha=k%7?.25:.7;ctx.fillStyle=C["ink-4"];ctx.fillRect(x,8,1,h-14);}
+    ctx.globalAlpha=.8;ctx.fillStyle=C["ink-4"];ctx.fillRect(x0,mid,x1-x0,1);
+    const prog=live?Math.min(1,(t-st.t0)/1800):1,px=x0+(x1-x0)*prog;
+    /* the trace: quiet hum, then a damped ring-down after every new ETA */
+    ctx.globalAlpha=1;ctx.strokeStyle=C.ink;ctx.lineWidth=1.3;ctx.beginPath();
+    for(let x=x0;x<=px;x+=1){let y=0;ev.forEach(e=>{const ex=X(e.d),dx=x-ex;if(dx<0||dx>90)return;const amp=e.delta/maxD*A;y+=-amp*Math.exp(-dx/22)*Math.cos(dx*.42);});
+      y+=Math.sin(x*1.7)*.6;if(x===x0)ctx.moveTo(x,mid+y);else ctx.lineTo(x,mid+y);}ctx.stroke();
+    ev.forEach(e=>{const ex=X(e.d);if(ex>px)return;const col=e.delta>0?C["pen-1"]:e.delta<0?C["pen-3"]:C["ink-3"],yy=mid-e.delta/maxD*A;
+      dot(ctx,ex,yy,2.4,col);label(ctx,(e.delta>0?"+":"")+e.delta+" d",ex+5,yy+(e.delta>=0?-6:8),{font:DK.MONO,size:9,weight:600,align:"left",color:col});
+      label(ctx,fmtDate(e.d).slice(0,5),ex,h-3,{font:DK.MONO,size:7.5,weight:400,base:"bottom"});});
+    label(ctx,fmtDate(d0).slice(0,5),x0,h-3,{font:DK.MONO,size:7.5,weight:400,align:"left",base:"bottom"});
+    if(prog<1){dot(ctx,px,mid,2.5,C["pen-1"]);ctx.globalAlpha=.3;ctx.fillStyle=C["pen-1"];ctx.fillRect(px,6,1,h-10);}
+    ctx.globalAlpha=1;},{still:2000});}
+
+/* =============== 7 · MOTION — power-on, channel change =============== */
+/* the first open: the screen comes on like a tube — a line of light that opens to the page */
+{const orig=moPowerOn;moPowerOn=function(){const o=document.createElement("div");o.className="sg-crt";o.innerHTML="<i></i>";document.body.appendChild(o);
+  o.firstChild.animate([{transform:"scaleX(0)",opacity:1},{transform:"scaleX(1)",opacity:1,offset:.4},{transform:"scaleX(1) scaleY(60)",opacity:0}],{duration:700,easing:"cubic-bezier(.5,0,.2,1)"});
+  o.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:760,easing:"ease-out"}).onfinish=()=>o.remove();setTimeout(orig,280);};}
+/* changing workspace is changing channel: a burst of static, then the page tunes in and its
+   heading decodes */
+moScan=function(){const m=document.getElementById("main");if(!m)return;const r=m.getBoundingClientRect(),o=document.createElement("div");o.className="sg-static";
+  o.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
+  for(let i=0;i<9;i++){const b=document.createElement("i");b.style.top=(Math.random()*100)+"%";b.style.height=(1+Math.random()*5)+"px";b.style.left=(Math.random()*30)+"%";b.style.width=(30+Math.random()*70)+"%";o.appendChild(b);
+    b.animate([{transform:"translateX(-12%)",opacity:.9},{transform:"translateX(14%)",opacity:0}],{duration:200+Math.random()*180,easing:"steps(4)"});}
+  document.body.appendChild(o);setTimeout(()=>o.remove(),420);
+  m.animate([{clipPath:"inset(49.5% 0 49.5% 0)",filter:"brightness(1.6) contrast(1.2)"},{clipPath:"inset(0 0 0 0)",filter:"none"}],{duration:380,easing:"cubic-bezier(.2,.9,.2,1)"});
+  const hd=m.querySelector("h1");if(hd&&typeof V2!=="undefined"&&hd.childElementCount===0&&hd.textContent.length<70)V2.decode(hd,hd.textContent,22);};
+
+/* =============== start =============== */
+{const go=()=>{if(!benchOn())return;sgMountMark();sgMountField();};
+  const d=document.getElementById("main");if(d)new MutationObserver(()=>{if(!SGF.cv||!document.querySelector("#mark.sg"))go();}).observe(d,{childList:true});setTimeout(go,0);
+  /* a theme change redraws the mark and the tab icon in the new ink */
+  new MutationObserver(()=>{setTimeout(()=>{SGM.drawn="";if(benchOn())sgFavicon();go();SGF.need=true;},30);}).observe(document.documentElement,{attributes:true,attributeFilter:["data-mode","data-theme"]});}
 /* ===================== WIRE UP ===================== */
 document.querySelectorAll(".navbtn,.rb[data-view]").forEach(b=>b.onclick=()=>{view=b.dataset.view;peopleMatrix=false;activeMeetingId=null;activeSyncId=null;syncSelectReset();renderApp();});
 document.getElementById("railMenu").onclick=()=>openMenu();
@@ -9172,7 +10271,7 @@ document.addEventListener("keydown",e=>{
   if(e.altKey&&!e.ctrlKey&&!e.metaKey&&e.key.toLowerCase()==="n"){e.preventDefault();openQuickAdd();}
   if(e.key==="Escape"&&!e.defaultPrevented){const root=document.getElementById("modalRoot");
     if(root.firstElementChild&&!root.querySelector("#pw1")){
-      if(modalEdited(root)&&!confirm("Close this and discard what you've typed?"))return;
+      if(modalEdited(root)){askOk("What you've typed in this dialog is lost.",{title:"Close and discard it?",ok:"Discard",danger:true}).then(y=>{if(y)root.innerHTML="";});return;}
       root.innerHTML="";}}
 });
 window.addEventListener("beforeunload",e=>{if(!pendingEncrypted)flushEdits();flushBackup();if(dirty){e.preventDefault();e.returnValue="";}});

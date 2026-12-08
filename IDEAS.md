@@ -82,7 +82,7 @@ slices of it at 300, 600 and 1,200 tickets.
    flushed when the window hides (Demand Desk v45).
 6. ✓ The calmer animation loop (Demand Desk v45).
 
-## Signal — Instrument v3 — MOCKUP BUILT 7 Dec 2026, not applied yet
+## Signal — Instrument v3 — APPLIED 8 Dec 2026 (he liked all of it; mark = Two channels)
 
 His ask: "spruce up the app with exceptional motion graphics, a new update to Instrument/Bench
 … feel free to go crazy." `mockups/signal.html`, stacked on Look v2. The idea: Team Desk listens
@@ -93,7 +93,7 @@ hover, channel strips (LED ladders + hours fader), a sync ON AIR with a voice tr
 16-step sequencer, an orbit per epic, a slip seismograph per ticket, channel-change and tube
 power-on transitions. Waiting on: approve Look v2 + Signal (or parts), and the mark.
 
-## Look v2 — what Demand Desk got in v44–v50 — MOCKUP BUILT 21 Nov 2026, not applied yet
+## Look v2 — what Demand Desk got in v44–v50 — APPLIED 8 Dec 2026 with Signal
 
 `mockups/look-v2.html` (compare `mockups/look-current.html`); the change is the overlay in
 `mockups/look-v2/`. No data change (still v3). It covers, from the phases below: 9 (own dialogs

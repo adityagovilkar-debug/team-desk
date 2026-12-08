@@ -180,9 +180,7 @@ function renderIncidentDetail(det){
   const q=s=>det.querySelector(s);
   q("#in-back").onclick=()=>{activeIncidentId=null;renderApp();};
   q("#in-title").onclick=e=>editInline(e.target,x.title,v=>{x.title=v;touch(x);renderApp();});
-  q("#in-del").onclick=()=>{if(!confirm("Delete this failure and its evidence?"))return;
-    state.incidents=state.incidents.filter(y=>y.id!==x.id);purgeDeadLinks(state);
-    activeIncidentId=null;markDirty();renderApp();};
+  q("#in-del").onclick=()=>deleteWithUndo("Failure deleted",()=>{state.incidents=state.incidents.filter(y=>y.id!==x.id);activeIncidentId=null;});
   q("#in-date").onchange=e=>{x.date=e.target.value;touch(x);renderApp();};
   q("#in-team").onchange=e=>{x.team=e.target.value;touch(x);renderApp();};
   q("#in-sev").onchange=e=>{x.severity=e.target.value;touch(x);renderApp();};

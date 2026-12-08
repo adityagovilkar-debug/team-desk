@@ -68,8 +68,7 @@ function renderDecisionLedger(det){
   det.querySelectorAll("[data-dcby]").forEach(i=>i.onchange=e=>{
     state.decisions.find(d2=>d2.id===i.dataset.dcby).by=e.target.value;markDirty();});
   det.querySelectorAll("[data-dcdel]").forEach(b=>b.onclick=()=>{
-    if(!confirm("Delete this decision record?"))return;
-    state.decisions=state.decisions.filter(d2=>d2.id!==b.dataset.dcdel);markDirty();renderApp();});
+    deleteWithUndo("Decision deleted",()=>{state.decisions=state.decisions.filter(d2=>d2.id!==b.dataset.dcdel);});});
   det.querySelectorAll("[data-dcgo]").forEach(c=>c.onclick=()=>gotoTicket(c.dataset.dcgo));
   det.querySelectorAll("[data-dcep]").forEach(c=>c.onclick=()=>{
     activeEpicId=c.dataset.dcep;view="epics";renderApp();});

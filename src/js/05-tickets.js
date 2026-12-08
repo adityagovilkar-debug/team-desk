@@ -202,11 +202,8 @@ function renderTicketDetail(){
   det.querySelectorAll("#tk-seg [data-s]").forEach(b=>b.onclick=()=>setTicketStatusBench(t,b.dataset.s,b));
   det.querySelectorAll("[data-goep]").forEach(a=>a.onclick=()=>{activeEpicId=a.dataset.goep;view="epics";renderApp();});
   det.querySelector("#tkTitle").onclick=e=>editInline(e.target,t.title,v=>{t.title=v;touch(t);renderApp();});
-  det.querySelector("#tkDel").onclick=()=>{
-    if(!confirm("Delete "+(t.ticketId||"this ticket")+" and everything on it?"))return;
-    state.tickets=state.tickets.filter(x=>x.id!==t.id);
-    purgeDeadLinks(state);
-    activeId=null;markDirty();renderApp();toast("Deleted");};
+  det.querySelector("#tkDel").onclick=()=>deleteWithUndo("Deleted "+(t.ticketId||"the ticket"),()=>{
+    state.tickets=state.tickets.filter(x=>x.id!==t.id);activeId=null;});
   det.querySelector("#tkDup").onclick=()=>duplicateTicket(t);
   const body=det.querySelector("#tkBody");
   if(activeTab==="work")tabWork(body,t);
@@ -249,9 +246,7 @@ function renderGateStrip(host,t,onChange){
           title="${st.done?"passed "+fmtDate(st.doneOn)+" — click to undo":"click when passed"}">
           ${st.done?"✓ ":""}${esc(st.text)}${st.done&&st.doneOn?` <span class="gs-on">${fmtDate(st.doneOn).slice(0,5)}</span>`:""}</span>`).join("")}
     </div></div>`;
-  host.querySelector("#gate-del").onclick=()=>{
-    if(!confirm("Detach the gate checklist from this ticket? Its history goes with it."))return;
-    t.gates=null;touch(t);onChange();};
+  host.querySelector("#gate-del").onclick=()=>deleteWithUndo("Gate checklist detached",()=>{t.gates=null;t.updatedAt=Date.now();});
   host.querySelectorAll("[data-gs]").forEach(el=>el.onclick=()=>{
     const st=t.gates.steps.find(x=>x.id===el.dataset.gs);
     st.done=!st.done;st.doneOn=st.done?todayStr():"";
@@ -270,33 +265,34 @@ function tabWork(body,t){
         ${xt.length?`${xt.length} of them sit${xt.length===1?"s":""} with <b>another team</b> — that's a handoff worth chasing directly.`:""}
         <div class="db-links">${ob.map(b=>`<span class="depchip ${b.team!==t.team?"cross":""}" data-depgo="${esc(b.id)}">${esc(b.ticketId||"ticket")} · ${esc(teamOf(b.team).name)}${slipCount(b)?" · "+slipCount(b)+"× slipped":""}</span>`).join("")}</div></div></div>`;})()}
     <div id="w-look"></div>
+    <div id="w-seen"></div>
     ${patternForTicket(t.id)?`<div class="lookwrap">
       <div class="lk-h">⟲ Part of a known pattern</div>
       <div class="lookrow" id="w-gopat"><div class="lr-top"><span class="patbadge">PATTERN</span>
         <span class="lr-t">${esc(patternForTicket(t.id).title)}</span>
         <span class="seenbadge">seen ${patternForTicket(t.id).ticketIds.length}×</span></div>
         <div class="lr-why">click to open the write-up</div></div></div>`:""}
-    <div class="grid3">
-      <div class="field"><label>My status</label><select id="w-my">${Object.entries(MY_STATUS).map(([k,v])=>`<option value="${k}" ${t.myStatus===k?"selected":""}>${v.label}</option>`).join("")}</select></div>
+    <div class="mg"><div class="mg-h">What</div><div class="grid3">
       <div class="field"><label>Their status (JIRA / SNOW)</label><input id="w-their" value="${esc(t.theirStatus)}" list="dl-their" placeholder="In Progress"><datalist id="dl-their">${theirStatusOptions()}</datalist></div>
       <div class="field"><label>Priority</label><select id="w-prio">${PRIORITIES.map(p=>`<option ${t.priority===p?"selected":""}>${p}</option>`).join("")}</select></div>
-    </div>
-    <div id="w-gates"></div>
-    <div class="grid3">
-      <div class="field"><label>Raised</label><input type="date" id="w-raised" value="${esc(t.raisedDate)}"></div>
-      <div class="field"><label>Due</label><input type="date" id="w-due" value="${esc(t.dueDate)}"></div>
-      <div class="field"><label>Closed</label><input type="date" id="w-closed" value="${esc(t.closedDate)}"></div>
-    </div>
-    <div class="field"><label>Evidence of completion ${t.myStatus==="done"&&!t.evidence?`<span style="color:var(--amber);text-transform:none">— closed without evidence; a transport number or test result makes this checkable later</span>`:""}</label>
-      <input id="w-evid" class="${t.myStatus==="done"&&!t.evidence?"evid-missing":""}" value="${esc(t.evidence)}" placeholder="e.g. H03K900812 → H02 21.06 · tested by Priya · screenshot dd-20260721.png">
-      ${linkChips(t.evidence)}</div>
-    <div class="grid3">
       <div class="field"><label>Team</label><select id="w-team">${state.settings.teams.map(x=>`<option value="${esc(x.id)}" ${t.team===x.id?"selected":""}>${esc(x.name)}</option>`).join("")}</select></div>
       <div class="field"><label>Epic</label><select id="w-epic"><option value="">— none —</option>
         ${state.epics.map(x=>`<option value="${esc(x.id)}" ${t.epicId===x.id?"selected":""}>${esc(x.name)}</option>`).join("")}</select></div>
-      <div class="field"><label>Estimated hours</label><input id="w-est" value="${esc(t.estHours)}" placeholder="8"></div>
-      <div class="field"><label>Actual hours</label><input id="w-act" value="${esc(t.actHours)}" placeholder="14"></div>
-    </div>
+    </div></div>
+    <div id="w-gates"></div>
+    <div class="mg"><div class="mg-h">When</div><div class="grid3">
+      <div class="field"><label>Raised</label><input type="date" id="w-raised" value="${esc(t.raisedDate)}"></div>
+      <div class="field"><label>Due</label><input type="date" id="w-due" value="${esc(t.dueDate)}"></div>
+      <div class="field"><label>Closed</label><input type="date" id="w-closed" value="${esc(t.closedDate)}"></div>
+    </div></div>
+    ${(()=>{const ev=t.myStatus==="done"||t.evidence,hrs=t.estHours||t.actHours;
+      const evHTML=`<div class="field"><label>Evidence of completion ${t.myStatus==="done"&&!t.evidence?`<span style="color:var(--amber);text-transform:none">— closed without evidence; a transport number or test result makes this checkable later</span>`:""}</label>
+      <input id="w-evid" class="${t.myStatus==="done"&&!t.evidence?"evid-missing":""}" value="${esc(t.evidence)}" placeholder="e.g. H03K900812 → H02 21.06 · tested by Priya · screenshot dd-20260721.png">
+      ${linkChips(t.evidence)}</div>`,hrsHTML=`<div class="grid3"><div class="field"><label>Estimated hours</label><input id="w-est" value="${esc(t.estHours)}" placeholder="8"></div>
+      <div class="field"><label>Actual hours</label><input id="w-act" value="${esc(t.actHours)}" placeholder="14"></div></div>`;
+      /* furniture only once it's used: evidence once the ticket is done (or has some), hours once there are any */
+      return (ev||hrs?`<div class="mg"><div class="mg-h">Delivery</div>${ev?evHTML:""}${hrs?hrsHTML:""}</div>`:"")+
+        (!ev||!hrs?`<details class="mg mg-more"><summary class="mg-h">More <span class="faint">${[!ev?"evidence":"",!hrs?"estimated & actual hours":""].filter(Boolean).join(" · ")}</span></summary>${!ev?evHTML:""}${!hrs?hrsHTML:""}</details>`:"");})()}
 
     <div class="ledger">
       <div class="lh"><b style="color:var(--txt);font-size:12.5px">📌 Commitment ledger</b>
@@ -304,8 +300,9 @@ function tabWork(body,t){
         ${promiseMissed(t)?`<span class="warnchip bad">latest ETA missed</span>`:""}
         <span style="margin-left:auto"></span>
         <button class="sm" id="w-addp">＋ Log an ETA</button></div>
+      ${etaRailHTML(t,"w-rail")}
       ${t.promises.length?`
-        ${t.promises.length>1?`<div class="slipline" style="margin-bottom:8px">${promisesInOrder(t).map((p,i)=>`${i?'<span class="arw">→</span>':""}<span>${p.eta?fmtDate(p.eta):"?"}</span>`).join("")}</div>`:""}
+        ${t.promises.length>1&&!etaRailHTML(t,"x")?`<div class="slipline" style="margin-bottom:8px">${promisesInOrder(t).map((p,i)=>`${i?'<span class="arw">→</span>':""}<span>${p.eta?fmtDate(p.eta):"?"}</span>`).join("")}</div>`:""}
         ${promisesInOrder(t).map((p,i)=>`<div class="promise ${i===t.promises.length-1?"latest":""} ${p.eta&&daysUntil(p.eta)<0&&t.myStatus!=="done"?"missed":""}" data-pid="${p.id}">
           <span class="pe">${p.eta?fmtDate(p.eta):"—"}</span>
           <span class="pg">told ${fmtDate(p.givenOn)}</span>
@@ -371,6 +368,7 @@ function tabWork(body,t){
         ${a.status==="pending"?`<button class="sm go" data-wapok="${a.id}">Approve</button>`:""}</div>`).join(""):""}`:""}`;
 
   const on=(sel,ev,fn)=>{const el=body.querySelector(sel);if(el)el[ev]=fn;};
+  mountEtaRail(body,t,"w-rail");drawTicketSeen(body.querySelector("#w-seen"),t);
   /* only worth surfacing while it's still unsolved and not already filed under a pattern */
   if(!t.resolution&&!patternForTicket(t.id)){
     renderLookalikes(body.querySelector("#w-look"),
@@ -414,8 +412,9 @@ function tabWork(body,t){
   body.querySelectorAll("[data-subow]").forEach(i=>i.onchange=e=>{
     t.subtasks.find(y=>y.id===i.dataset.subow).owner=e.target.value;touch(t);});
   body.querySelectorAll("[data-subnote]").forEach(b=>b.onclick=()=>{
-    const x=t.subtasks.find(y=>y.id===b.dataset.subnote);const v=prompt("Note / findings for this step:",x.note||"");
-    if(v===null)return;x.note=v;touch(t);renderTicketDetail();});
+    const x=t.subtasks.find(y=>y.id===b.dataset.subnote);
+    askText("Note on this step",{label:x.title||"",value:x.note||"",type:"textarea",placeholder:"What was found, what's left…"}).then(v=>{
+      if(v===null)return;x.note=v;touch(t);renderTicketDetail();});});
   body.querySelectorAll("[data-subnx]").forEach(el=>el.onclick=()=>{
     const x=t.subtasks.find(y=>y.id===el.dataset.subnx);editInline(el,x.note,v=>{x.note=v;touch(t);renderApp();},true);});
   body.querySelectorAll("[data-subdel]").forEach(b=>b.onclick=()=>{
@@ -628,8 +627,7 @@ function tabResolution(body,t){
   const on=(s,f)=>{body.querySelector(s).onchange=e=>{f(e.target.value);touch(t);};};
   on("#r-sym",v=>r.symptom=v);on("#r-cause",v=>r.cause=v);on("#r-steps",v=>r.steps=v);
   on("#r-time",v=>r.timeTaken=v);on("#r-notes",v=>r.notes=v);
-  body.querySelector("#r-del").onclick=()=>{if(!confirm("Discard this resolution record?"))return;
-    t.resolution=null;touch(t);renderTicketDetail();};
+  body.querySelector("#r-del").onclick=()=>deleteWithUndo("Resolution discarded",()=>{t.resolution=null;t.updatedAt=Date.now();});
   const pb=body.querySelector("#r-promote");
   if(pb)pb.onclick=()=>openPatternModal(t);
   const rg=body.querySelector("#r-gopat");

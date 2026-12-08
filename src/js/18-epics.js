@@ -80,9 +80,7 @@ function renderEpicDetail(){
   q("#ep-link").onclick=()=>openEpicLinkModal(e);
   q("#epSum").onclick=()=>openEpicSummary(e);
   q("#epDel").onclick=()=>{
-    if(!confirm("Delete the epic “"+e.name+"”?\n\nIts tickets stay — they're just unlinked."))return;
-    state.epics=state.epics.filter(x=>x.id!==e.id);purgeDeadLinks(state);
-    activeEpicId=null;markDirty();renderApp();};
+    deleteWithUndo("Epic deleted — its tickets stay, unlinked",()=>{state.epics=state.epics.filter(x=>x.id!==e.id);activeEpicId=null;});};
   det.querySelectorAll("[data-goto2]").forEach(d=>d.onclick=()=>gotoTicket(d.dataset.goto2));
   det.querySelectorAll("[data-goh]").forEach(d=>d.onclick=()=>gotoTicket(d.dataset.goh,"hurdles"));
   q("#ep-meet").onclick=()=>openMeetingModal({kind:"epic",epicId:e.id,title:e.name+" — check-in"});

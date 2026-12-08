@@ -294,6 +294,8 @@ function agendaItems(){
     out.push({k:"note",ord:age>=MENTION_CHASE_DAYS?1:4,d:-age,pen:"var(--watch)",when:age+" d",late:age>=MENTION_CHASE_DAYS,
       text:m.title||"(unnamed incident)",sub:"incident note · "+teamOf(m.team).name+" · no close-out yet",btn:"Open",
       go:()=>{activeMentionId=m.id;knowledgeTab="mentions";view="knowledge";renderApp();}});});
+  {const yr=readableCopyDue();if(yr)out.push({k:"copy",ord:3,d:0,pen:"var(--ink-3)",when:"once a year",text:"A readable copy of "+yr,
+    sub:"everything as plain Markdown files, readable without the app",btn:"Make it",go:()=>openReadableCopy()});}
   return out.sort((a,b)=>a.ord-b.ord||(a.d||0)-(b.d||0)||(b.mine?1:0)-(a.mine?1:0));
 }
 function agendaBlockHTML(items){
@@ -312,6 +314,8 @@ function wireAgenda(host,items){
 /* ---- keys during a call ---- */
 document.addEventListener("keydown",e=>{
   if(view!=="sync"||activeMeetingId||screenLocked||pendingEncrypted)return;
+  if(typeof goPending!=="undefined"&&goPending&&Date.now()-goPending<1500)return;
+  if(e.key.toLowerCase()==="g"&&!e.ctrlKey&&!e.altKey&&!/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;
   const s=activeSync();if(!s)return;
   if(document.getElementById("modalRoot").firstElementChild)return;
   const tg=e.target,typing=/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName)||tg.isContentEditable;
@@ -439,9 +443,8 @@ function renderSync(){
     if(!owner)return;
     const a=owner.actions.find(x=>x.id===aid);
     /* capture the outcome while it is being said, not later */
-    const res=prompt("Closing this out. What was the outcome?",a.resolution||"");
-    if(res===null)return;
-    a.done=true;a.resolution=res;touch(owner);renderSync();toast("Closed ✓");});
+    askText("Closing this out",{label:"What was the outcome?",value:a.resolution||"",type:"textarea",ok:"Close it out"}).then(res=>{
+      if(res===null)return;a.done=true;a.resolution=res;touch(owner);renderSync();toast("Closed ✓");});});
   wrap.querySelectorAll("[data-carry]").forEach(r=>r.onclick=()=>{syncSelect(null);
     setTimeout(()=>{const el=document.getElementById("act-"+r.dataset.carry);if(el)el.scrollIntoView({block:"center"});},30);});
 
@@ -485,6 +488,7 @@ function renderCapture(host,s,t){
       <button class="sm" id="cap-open" title="Open the full ticket">Full ticket ↗</button>
     </div>
     ${etaLedgerHTML(t)}
+    ${etaRailHTML(t,"cap-rail")}
     ${lastUp?`<div class="lastsaid"><div class="ls-h">Last time they said · ${fmtTs(lastUp.ts)}</div>${linkify(lastUp.text)}</div>`:""}
     ${oh.length?`<div class="caph">${oh.map(h=>`<div class="caph-row">
         <span class="kindtag">${esc(HURDLE_KINDS[h.kind].label)}</span>
@@ -523,6 +527,7 @@ function renderCapture(host,s,t){
     <p class="faint" style="font-size:11.5px;margin-top:12px">Marking covered writes your note and any new ETA to the ticket, then moves to the next one. Moving between tickets never marks anything covered.</p>`;
 
   const q=x=>host.querySelector(x);
+  mountEtaRail(host,t,"cap-rail");
   renderGateStrip(q("#cap-gates"),t,()=>{draftSave();renderSync();});
   const said=q("#cap-said");
   if(!syncKeyNav)said.focus();
@@ -811,9 +816,7 @@ function renderRollcallCapture(host,s){
   q("#rc-note").onchange=e=>{r.note=e.target.value;mark();};
   q("#rc-save").onclick=()=>{r.recorded=!r.recorded;touch(r);refresh();
     toast(r.recorded?"Roll-call recorded ✓":"Un-recorded — it won't appear in the trend");};
-  q("#rc-del").onclick=()=>{
-    if(!confirm("Discard this roll-call? The numbers for this call are lost."))return;
-    state.rollcalls=state.rollcalls.filter(x=>x.id!==r.id);markDirty();syncSelect(null);};
+  q("#rc-del").onclick=()=>{syncSelectReset();deleteWithUndo("Roll-call discarded",()=>{state.rollcalls=state.rollcalls.filter(x=>x.id!==r.id);});};
   wireRollLines(host,r);
 }
 function openRollStatusModal(team,laneKey,after){
@@ -894,6 +897,7 @@ function mentionFormHtml(m){
         <label style="display:flex;align-items:center;gap:8px;text-transform:none;font-size:12.5px;letter-spacing:0;color:var(--muted);margin-top:6px">
           <input type="checkbox" id="mn-rec" style="width:auto" ${m.recurring?"checked":""}> This keeps happening — surface it to the boss brief</label></div>
     </div>
+    <div id="mn-seen"></div>
     ${sim.length?`<div class="lookwrap"><div class="lk-h">⟲ Similar to ${sim.length} earlier note${sim.length===1?"":"s"}</div>
       ${sim.map(x=>`<div class="lookrow" data-mnsim="${esc(x.m.id)}">
         <div class="lr-top"><span class="lr-t">${esc(x.m.title||"(unnamed)")}</span>
@@ -910,6 +914,7 @@ function mentionFormHtml(m){
 }
 function wireMentionForm(host,m,rerender){
   const q=x=>host.querySelector(x);
+  drawMentionSeen(q("#mn-seen"),m);
   const on=(sel,f,re)=>{const el=q(sel);if(el)el.onchange=e=>{f(e.target.value);touch(m);if(re)rerender();};};
   on("#mn-title",v=>m.title=v.trim());
   on("#mn-area",v=>m.area=v.trim());
@@ -937,8 +942,7 @@ function wireMentionForm(host,m,rerender){
   const gi=q("#mn-goinc");
   if(gi)gi.onclick=()=>{activeIncidentId=m.incidentId;perfView="log";view="perf";renderApp();};
   q("#mn-del").onclick=()=>{
-    if(!confirm("Delete this incident note?"))return;
-    state.mentions=state.mentions.filter(x=>x.id!==m.id);markDirty();rerender(true);};
+    deleteWithUndo("Incident note deleted",()=>{state.mentions=state.mentions.filter(x=>x.id!==m.id);});};
 }
 function renderMentionCapture(host,s,m){
   if(!m){syncSelect(null);return;}
@@ -1000,9 +1004,7 @@ function renderSyncNotes(host,s){
   host.querySelector("#sn-addact").onclick=()=>{s.actions.push(normAction({owner:"Me",fromSyncId:s.id}));touch(s);renderSync();};
   host.querySelector("#sn-adddec").onclick=()=>openDecisionModal({syncId:s.id});
   host.querySelector("#sn-del").onclick=()=>{
-    if(!confirm("Delete this sync record? Updates already written onto tickets stay."))return;
-    state.syncs=state.syncs.filter(x=>x.id!==s.id);purgeDeadLinks(state);
-    activeSyncId=null;syncSelectReset();markDirty();renderSync();};
+    deleteWithUndo("Sync record deleted — what's on the tickets stays",()=>{state.syncs=state.syncs.filter(x=>x.id!==s.id);activeSyncId=null;syncSelectReset();});};
   const c=host.querySelector("#sn-close");if(c)c.onclick=()=>closeSync(s);
   const r=host.querySelector("#sn-reopen");if(r)r.onclick=()=>{s.closed=false;touch(s);renderSync();};
   host.querySelectorAll("[data-pby]").forEach(i=>i.onchange=e=>{
@@ -1043,7 +1045,7 @@ function wireActionRows(host){
     toast(a.carry?"Will carry into every sync":"Muted from the sync queue");
     if(view==="sync")renderSync();else renderApp();});
   host.querySelectorAll("[data-ares]").forEach(b=>b.onclick=()=>{const{s,a}=find(b);
-    const v=prompt("Record the answer / outcome:",a.resolution||"");if(v===null)return;a.resolution=v;touch(s);renderSync();});
+    askText("The answer / outcome",{value:a.resolution||"",type:"textarea",label:a.text||""}).then(v=>{if(v===null)return;a.resolution=v;touch(s);renderSync();});});
   host.querySelectorAll("[data-aresx]").forEach(el=>el.onclick=()=>{const{s,a}=find(el);
     editInline(el,a.resolution,v=>{a.resolution=v;touch(s);renderSync();},true);});
   host.querySelectorAll("[data-adel2]").forEach(b=>b.onclick=()=>{const{s,a}=find(b);
@@ -1099,13 +1101,14 @@ function renderSyncPicker(wrap){
     .sort((a,b)=>a.date<b.date?1:-1).slice(0,18);
   wrap.innerHTML=`<div class="capture" style="width:100%">
     <div class="dash-head"><h1>Calls</h1><span class="faint">syncs &amp; meetings</span>
-      <span style="flex:1"></span><button class="primary" id="sp-newmeeting">＋ Log a meeting</button></div>
+      <span style="flex:1"></span><button id="sp-replay" title="The last 12 weeks played back">Replay 12 weeks</button><button class="primary" id="sp-newmeeting">＋ Log a meeting</button></div>
     <p class="muted" style="max-width:640px;line-height:1.7"><b>Syncs</b> are the structured status calls — start one and Team Desk builds the ask-about list.
       <b>Meetings</b> are everything else: effort/governance talks, epic reviews, 1:1s — logged with points, actions and decisions that flow into Today and the Boss Brief.</p>
     <div class="dash-grid" style="margin-top:20px">
       ${state.settings.teams.map(tm=>{const q=queueFor(tm.id);const nx=nextSyncFor(tm.id);const live=state.syncs.find(s=>!s.closed&&s.team===tm.id);
         return `<div class="dashcard"><h3>${esc(tm.name)}<span class="cnt">${q.length} open</span></h3>
           <p class="faint" style="font-size:12px;margin:0 0 10px">${esc(tm.note||"")}${nx?" · next "+esc(nx.dow)+" ("+fmtDate(nx.date)+")":""}</p>
+          <div class="cc-h">Calls in 26 weeks</div>${callsCalHTML(tm.id)}
           ${q.slice(0,4).map(x=>`<div class="dashitem"><span class="di-main">${esc(ticketLabel(x.t))}</span>
             <span class="di-sub">${x.rs.length?esc(x.rs[0].txt):""}</span></div>`).join("")||`<div class="dash-empty">Nothing open.</div>`}
           ${(()=>{const ag=agendaFor(tm.id);return ag.length?`<div style="margin-top:9px">
@@ -1123,6 +1126,8 @@ function renderSyncPicker(wrap){
         <span class="cc-sub">${fmtDate(c.date)} · ${esc(c.sub)}</span></div>`).join("")}`:""}
   </div>`;
   wrap.querySelectorAll("[data-start]").forEach(b=>b.onclick=()=>startSync(b.dataset.start));
+  mountCallCals(wrap);
+  {const rp=wrap.querySelector("#sp-replay");if(rp)rp.onclick=()=>openReplay(addDays(-83),todayStr(),"The last 12 weeks");}
   wrap.querySelectorAll("[data-agadd]").forEach(b=>b.onclick=()=>openAgendaModal(b.dataset.agadd));
   wrap.querySelectorAll("[data-open]").forEach(d=>d.onclick=()=>openCall("sync",d.dataset.open));
   const nm=wrap.querySelector("#sp-newmeeting");if(nm)nm.onclick=()=>openMeetingModal();
@@ -1150,22 +1155,26 @@ function openMeetingModal(pre){
     openCall("meeting",m.id);};
   root.querySelector("#mm-title").focus();
 }
+let mtDetails=false;
 function renderMeetingDetail(wrap){
   const m=activeMeeting();
   if(!m){activeMeetingId=null;renderSync();return;}
   const decs=state.decisions.filter(x=>x.meetingId===m.id).sort((a,b)=>a.date<b.date?1:-1);
   const ep=m.epicId?epicById(m.epicId):null;
+  const mOpen=m.actions.filter(a=>!a.done).length;
   wrap.innerHTML=`<div class="capture" style="width:100%">
-    <div class="capture-head">
-      <div style="flex:1;min-width:0">
-        <div class="dh-id"><span class="mkind">${MEETING_KINDS[m.kind].icon} ${esc(MEETING_KINDS[m.kind].label)}</span>
-          <span class="faint" style="font-weight:400">${fmtDate(m.date)}</span>
-          ${m.team?teamPill(m.team):""}${ep?`<span class="chip" data-mgoep="1" style="padding:1px 8px;font-size:11px">◆ ${esc(ep.name)}</span>`:""}</div>
-        <h2 id="mt-title" style="cursor:text">${esc(m.title||"(untitled meeting)")}</h2></div>
-      <button class="sm" id="mt-back">← Calls</button>
-      <button class="ghost" id="mt-del" title="Delete this meeting">🗑</button>
+    <div class="detail-head bhead mt-head" style="--pen:var(--pen-4)">
+      <div class="bh-top"><div class="bh-l">
+        <div class="bh-no"><span>${esc(MEETING_KINDS[m.kind].label)} · ${fmtDate(m.date)}</span>${m.team?teamPill(m.team):""}${ep?`<a data-mgoep="1" title="Open the epic">◆ ${esc(ep.code||ep.name)}</a>`:""}</div>
+        <h1 id="mt-title" style="cursor:text">${esc(m.title||"(untitled meeting)")}</h1>
+        <div class="bh-sub">${m.attendees?esc(m.attendees):"no attendees noted"}${m.personIds.length?" · "+esc(m.personIds.map(personName).join(", ")):""}</div></div>
+        <div class="bh-acts"><div class="bh-btns"><button class="sm ${mtDetails||!m.title?"on":""}" id="mt-det" title="Kind, date, team, epic, attendees">Details</button>
+          <button class="sm" id="mt-back">← Calls</button><button class="ghost danger" id="mt-del">Delete</button></div></div></div>
+      <div class="bro">${roHTML("Points",m.points.length)}${roHTML("Actions open",mOpen,"",mOpen?"warn":"")}${roHTML("Done",m.actions.length-mOpen,"","")}
+        ${roHTML("Decisions",decs.length)}${roHTML("Tickets",m.ticketIds.length)}${roHTML("People",m.personIds.length)}</div>
     </div>
-    <div class="grid3" style="margin-top:12px">
+    <div class="bh-fields ${mtDetails||!m.title?"":"hide"}" id="mt-fields">
+    <div class="grid3">
       <div class="field"><label>Kind</label><select id="mt-kind">${Object.entries(MEETING_KINDS).map(([k,v])=>`<option value="${k}" ${m.kind===k?"selected":""}>${v.icon} ${v.label}</option>`).join("")}</select></div>
       <div class="field"><label>Date</label><input type="date" id="mt-date" value="${esc(m.date)}"></div>
       <div class="field"><label>Team (optional)</label><select id="mt-team"><option value="">— none —</option>${state.settings.teams.map(t=>`<option value="${esc(t.id)}" ${m.team===t.id?"selected":""}>${esc(t.name)}</option>`).join("")}</select></div>
@@ -1173,7 +1182,7 @@ function renderMeetingDetail(wrap){
     <div class="grid2">
       <div class="field"><label>About an epic (optional)</label><select id="mt-epic"><option value="">— none —</option>${state.epics.map(e=>`<option value="${esc(e.id)}" ${m.epicId===e.id?"selected":""}>${esc(e.name)}</option>`).join("")}</select></div>
       <div class="field"><label>Attendees</label><input id="mt-att" value="${esc(m.attendees)}" placeholder="e.g. Portal lead, me"></div>
-    </div>
+    </div></div>
     <div class="field"><label>People involved</label>
       <div class="chiprow">
         ${m.personIds.map(id=>`<span class="chip" data-mpdel="${esc(id)}">${esc(personName(id))} <span class="x">✕</span></span>`).join("")}
@@ -1202,9 +1211,8 @@ function renderMeetingDetail(wrap){
   </div>`;
   const q=s=>wrap.querySelector(s);
   q("#mt-back").onclick=()=>{activeMeetingId=null;renderSync();};
-  q("#mt-del").onclick=()=>{if(!confirm("Delete this meeting and its action points?\n\nDecisions made in it stay in the decision log — a decision outlives the call it was made in."))return;
-    state.meetings=state.meetings.filter(x=>x.id!==m.id);purgeDeadLinks(state);
-    activeMeetingId=null;markDirty();renderSync();};
+  q("#mt-det").onclick=()=>{mtDetails=!mtDetails;q("#mt-fields").classList.toggle("hide",!mtDetails);q("#mt-det").classList.toggle("on",mtDetails);};
+  q("#mt-del").onclick=()=>deleteWithUndo("Meeting deleted — its decisions stay in the log",()=>{state.meetings=state.meetings.filter(x=>x.id!==m.id);activeMeetingId=null;});
   q("#mt-title").onclick=e=>editInline(e.target,m.title,v=>{m.title=v;touch(m);renderSync();});
   q("#mt-kind").onchange=e=>{m.kind=e.target.value;touch(m);renderSync();};
   q("#mt-date").onchange=e=>{m.date=e.target.value;touch(m);renderSync();};
